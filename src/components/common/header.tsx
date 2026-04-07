@@ -5,12 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import {
-  Menu,
-  X,
-  ChevronRight,
-} from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
   { label: "Giải pháp", href: "#giai-phap" },
@@ -22,6 +19,7 @@ const navItems = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -54,6 +52,7 @@ export default function Header() {
   };
 
   return (
+    <>
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-500",
@@ -135,7 +134,7 @@ export default function Header() {
             {/* Action Buttons - Flex 1 to push nav to center */}
             <div className="flex-1 hidden lg:flex items-center justify-end gap-3">
               <Button 
-                onClick={() => {}} 
+                onClick={() => setIsVideoOpen(true)} 
                 className={cn(
                   "rounded-full font-extrabold px-7 py-2 h-10 transition-all shadow-xl duration-300 overflow-hidden border",
                   scrolled
@@ -190,12 +189,57 @@ export default function Header() {
                 </Link>
               );
             })}
-            <Button className="w-full mt-4 rounded-2xl py-7 text-lg bg-primary text-black font-black shadow-2xl shadow-primary/30" onClick={() => setIsOpen(false)}>
+            <Button 
+              className="w-full mt-4 rounded-2xl py-7 text-lg bg-primary text-black font-black shadow-2xl shadow-primary/30" 
+              onClick={() => {
+                setIsOpen(false);
+                setIsVideoOpen(true);
+              }}
+            >
               XEM DEMO NGAY
             </Button>
           </nav>
         </div>
       </div>
     </header>
+
+    {/* Premium Video Lightbox */}
+    <AnimatePresence>
+      {isVideoOpen && (
+        <motion.div
+          key="video-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-10"
+          onClick={() => setIsVideoOpen(false)}
+        >
+          <motion.div
+            key="video-modal-card"
+            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.9, opacity: 0, y: 20 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="relative w-full max-w-6xl aspect-video bg-black rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(212,175,55,0.2)] border border-white/10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <iframe
+              src="https://drive.google.com/file/d/1D1NxYbqK5Wz80oTgQxrXavOHcg9C9Scp/preview"
+              className="absolute inset-0 w-full h-full border-none"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+            
+            <button
+              onClick={() => setIsVideoOpen(false)}
+              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-10 border border-white/10 group/close"
+            >
+              <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
+            </button>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }
