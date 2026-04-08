@@ -3,8 +3,9 @@ import baseConfig from "@/configs/base";
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
 export const SITE_NAME = "MeU Solutions";
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://vcci-showcase.meucorp.com/";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://vcci-showcase.meucorp.com"
+).replace(/\/$/, "");
 export const TWITTER_HANDLE = "@meusolutions";
 
 export const DEFAULT_VIEWPORT: Viewport = {
@@ -58,7 +59,7 @@ export function constructMetadata({
   const imageUrl = image.startsWith("http")
     ? image
     : image.startsWith("/")
-      ? `${baseUrl}${image}`
+      ? image
       : `${baseConfig.imageDomain}/${image}`;
 
   const fullUrl = url.startsWith("http") ? url : `${baseUrl}${url}`;
@@ -107,8 +108,8 @@ export function constructMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          width: 640,
+          height: 342,
           alt: `${title} | ${SITE_NAME}`,
         },
       ],
