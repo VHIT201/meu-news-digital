@@ -30,7 +30,7 @@ export default function Footer({ className }: FooterProps) {
           
           {/* Brand Column */}
           <div className="md:col-span-2 lg:col-span-5 flex flex-col max-md:items-center max-md:text-center">
-            <div className="mb-8 transform hover:scale-105 transition-all duration-500">
+            <div className="mb-8">
               <Link href="/">
                 <Image 
                   src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
@@ -47,7 +47,7 @@ export default function Footer({ className }: FooterProps) {
             <div className="flex gap-5">
               {[
                 { icon: Facebook, href: "https://www.facebook.com/meusolutions" },
-                { icon: Youtube, href: "https://www.youtube.com/@meusolutions" },
+                { icon: Youtube, href: "https://youtube.com/@meusolutions857?si=OZAo_IGIUSd6uHeN" },
                 { icon: Linkedin, href: "https://www.linkedin.com/company/meu-solutions" }
               ].map((social, i) => (
                 <a 

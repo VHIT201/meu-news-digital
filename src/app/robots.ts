@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE_URL = process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://ceovcci.com';
+const BASE_URL = process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://vcci-showcase.meucorp.com';
 
 export default function robots(): MetadataRoute.Robots {
   return {

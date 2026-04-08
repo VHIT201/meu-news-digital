@@ -4,7 +4,7 @@ import baseConfig from "@/configs/base";
 // ─── Site-wide constants ────────────────────────────────────────────────────
 export const SITE_NAME = "MeU Solutions";
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://hoivien-vcci.vercel.app/";
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://vcci-showcase.meucorp.com/";
 export const TWITTER_HANDLE = "@meusolutions";
 
 export const DEFAULT_VIEWPORT: Viewport = {
@@ -15,16 +15,16 @@ export const DEFAULT_VIEWPORT: Viewport = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "Giải pháp quản trị doanh nghiệp toàn diện cho VCCI và các tổ chức hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.";
+  "Giải pháp quản trị doanh nghiệp toàn diện cho MEU và các tổ chức hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.";
 
 const DEFAULT_KEYWORDS = [
   "MeU Solutions",
   "quản trị doanh nghiệp",
   "quản lý hội viên",
-  "VCCI",
+  "MEU",
   "CEO 4.0",
   "số hóa dữ liệu",
-  "VCCI-HCM",
+  "MEU SOLUTIONS",
   "hiệp hội doanh nghiệp",
 ];
 

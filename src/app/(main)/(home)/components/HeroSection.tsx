@@ -157,7 +157,7 @@ export function HeroSection() {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 font-medium leading-relaxed"
           >
-            Giải pháp chuyên sâu cho VCCI và các hiệp hội. Hiện đại hóa quy trình, bảo mật tối đa, nâng cao trải nghiệm hội viên.
+            Giải pháp quản trị doanh nghiệp toàn diện cho MEU và các hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.
           </motion.p>
 
           {/* Premium Gold Buttons */}

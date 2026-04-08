@@ -59,10 +59,10 @@ type FormValues = z.infer<typeof formSchema>;
 
 const previousStudentOptions = [
   "Tôi chưa tham gia chính thức lớp nào",
-  "Tôi là học viên lớp CEO VCCI 2022",
-  "Tôi là học viên lớp CEO VCCI 2023",
-  "Tôi là học viên lớp CEO VCCI 2024 - K1",
-  "Tôi là học viên lớp CEO VCCI 2024 - K2",
+  "Tôi là học viên lớp CEO MEU 2022",
+  "Tôi là học viên lớp CEO MEU 2023",
+  "Tôi là học viên lớp CEO MEU 2024 - K1",
+  "Tôi là học viên lớp CEO MEU 2024 - K2",
 ];
 
 const goalOptions = [
@@ -98,10 +98,10 @@ const boardOptions = [
 const mapPreviousStudentToAlumniStatus = (value: string): PostApiV10PublicRegistrationBodyAlumniStatus => {
   const mapping: Record<string, PostApiV10PublicRegistrationBodyAlumniStatus> = {
     "Tôi chưa tham gia chính thức lớp nào": "none",
-    "Tôi là học viên lớp CEO VCCI 2022": "ceo_vcci_2022",
-    "Tôi là học viên lớp CEO VCCI 2023": "ceo_vcci_2023",
-    "Tôi là học viên lớp CEO VCCI 2024 - K1": "ceo_vcci_2024_k1",
-    "Tôi là học viên lớp CEO VCCI 2024 - K2": "ceo_vcci_2024_k2",
+    "Tôi là học viên lớp CEO MEU 2022": "ceo_vcci_2022",
+    "Tôi là học viên lớp CEO MEU 2023": "ceo_vcci_2023",
+    "Tôi là học viên lớp CEO MEU 2024 - K1": "ceo_vcci_2024_k1",
+    "Tôi là học viên lớp CEO MEU 2024 - K2": "ceo_vcci_2024_k2",
   };
   return mapping[value] || "none";
 };
@@ -359,12 +359,12 @@ export const RegistrationForm = () => {
 
                 <FormField control={form.control} name="isVcciMember" render={({ field }) => (
                 <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Công ty bạn đã là Hội viên VCCI chưa? *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Công ty bạn đã là Hội viên MEU chưa? *</FormLabel>
                     <FormControl>
                     <RadioGroup onValueChange={field.onChange} value={field.value} className="flex gap-8">
                         <label className="flex items-center gap-3 cursor-pointer">
                         <RadioGroupItem value="yes" className="w-5 h-5" />
-                        <span className="text-sm font-medium">Hội viên VCCI</span>
+                        <span className="text-sm font-medium">Hội viên MEU</span>
                         </label>
                         <label className="flex items-center gap-3 cursor-pointer">
                         <RadioGroupItem value="no" className="w-5 h-5"/>
@@ -380,7 +380,7 @@ export const RegistrationForm = () => {
                 <FormField control={form.control} name="memberCode" render={({ field }) => (
                     <FormItem>
                     <FormLabel className="text-gray-900 font-semibold">Mã số Hội Viên</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập mã số hội viên VCCI" {...field} /></FormControl>
+                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập mã số hội viên MEU" {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
                 )} />
@@ -424,7 +424,7 @@ export const RegistrationForm = () => {
 
                 <FormField control={form.control} name="previousStudent" render={({ field }) => (
                 <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Bạn là cựu học viên các lớp CEO VCCI trước đây? *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Bạn là cựu học viên các lớp CEO MEU trước đây? *</FormLabel>
                     <FormControl>
                     <RadioGroup onValueChange={field.onChange} value={field.value} className="space-y-4 mt-2">
                         {previousStudentOptions.map((opt) => (
@@ -569,10 +569,10 @@ export const RegistrationForm = () => {
 
                 <div className="space-y-4">
                 {[
-                    { name: "commitRules" as const, text: "Tôi cam kết đồng ý và tuân thủ các quy định của Lớp và Cộng Đồng CEO VCCI-HCM (Tôn trọng, hòa đồng, không gây chia rẽ, lôi kéo, đa cấp…)" },
+                    { name: "commitRules" as const, text: "Tôi cam kết đồng ý và tuân thủ các quy định của Lớp và Cộng Đồng CEO MEU (Tôn trọng, hòa đồng, không gây chia rẽ, lôi kéo, đa cấp…)" },
                     { name: "commitCooperate" as const, text: "Tôi cam kết hợp tác và đồng hành cùng với các hoạt động (Tuân thủ theo các quy định, điều phối của Ban Điều Hành, hỗ trợ giúp đỡ các thành viên…)" },
                     { name: "commitShare" as const, text: "Tôi cam kết sẵn sàng chia sẻ và đồng hành với Cộng Đồng (Hiểu biết, kiến thức, workshop, kinh nghiệm thành công hoặc thất bại...)" },
-                    { name: "commitGiveBack" as const, text: "Tôi sẵn sàng đáp đền tiếp nối cho Lớp và Cộng Đồng CEO VCCI-HCM (Tham gia Ban Điều Hành, kết nối giao thương, chia sẻ hoặc hỗ trợ talkshow, workshop…)" },
+                    { name: "commitGiveBack" as const, text: "Tôi sẵn sàng đáp đền tiếp nối cho Lớp và Cộng Đồng CEO MEU (Tham gia Ban Điều Hành, kết nối giao thương, chia sẻ hoặc hỗ trợ talkshow, workshop…)" },
                 ].map((item) => (
                     <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
                     <FormItem>

@@ -12,11 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateSEOMetadata({
     title: "Đăng Ký Khóa Học CEO 4.0",
     description:
-      "Đăng ký tham gia chương trình đào tạo CEO 4.0 do VCCI-HCM tổ chức. Khóa học dành cho lãnh đạo, giám đốc và chủ doanh nghiệp muốn nâng cao năng lực quản trị.",
+      "Đăng ký tham gia chương trình đào tạo CEO 4.0 do MEU tổ chức. Khóa học dành cho lãnh đạo, giám đốc và chủ doanh nghiệp muốn nâng cao năng lực quản trị.",
     keywords: [
       "đăng ký CEO 4.0",
-      "form đăng ký VCCI",
-      "khóa học lãnh đạo VCCI-HCM",
+      "form đăng ký MEU",
+      "khóa học lãnh đạo MEU",
       "đào tạo giám đốc điều hành",
       "niên khóa 2026",
     ],
@@ -40,7 +40,7 @@ export default function RegistrationPage() {
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8">
              <span className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" />
-             <span className="text-sm font-medium text-gray-300">VCCI-HCM • Niên khóa 2026</span>
+             <span className="text-sm font-medium text-gray-300">MEU SOLUTIONS • Niên khóa 2026</span>
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
