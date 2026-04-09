@@ -14,7 +14,8 @@ import type { Metadata } from 'next';
 // File: app/layout.tsx
 export async function generateMetadata1(): Promise<Metadata> {
   return generateSEOMetadata();
-  // Uses: site_name, seo_description, site_favicon, site_og_image from API
+  // Uses: site_name, seo_description, site_favicon from API
+  // Uses: /og-image.png as default social image
 }
 
 // ============================================
@@ -26,7 +27,8 @@ export async function generateMetadata2(): Promise<Metadata> {
     title: 'Về chúng tôi',
     description: 'Tìm hiểu về chương trình đào tạo CEO VCCI'
   });
-  // Site settings (favicon, og_image) auto-loaded from API
+  // Site settings (favicon) auto-loaded from API
+  // Social image defaults to /og-image.png
 }
 
 // ============================================
@@ -107,7 +109,8 @@ export async function generateMetadata6(): Promise<Metadata> {
 // ============================================
 // Key Benefits:
 // ============================================
-// ✅ Auto-fetches site_name, seo_description, site_favicon, site_og_image from API
+// ✅ Auto-fetches site_name, seo_description, site_favicon from API
+// ✅ Uses stable default social image: /og-image.png
 // ✅ Consistent SEO across all pages with site settings
 // ✅ Fallback to default values if API fails
 // ✅ Override any field as needed per page
@@ -121,4 +124,4 @@ export async function generateMetadata6(): Promise<Metadata> {
 // - seo_description: Default meta description
 // - seo_title: SEO title override
 // - site_favicon: Favicon URL
-// - site_og_image: Open Graph image for social sharing
+// - social image: /og-image.png by default, or custom via options.image

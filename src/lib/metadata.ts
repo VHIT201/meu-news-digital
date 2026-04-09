@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { constructMetadata } from './seo';
 import { getApiV10PublicSiteSettings } from '@/api/endpoints/public';
 
+const DEFAULT_SOCIAL_IMAGE = '/og-image.png';
 
 export async function generateSEOMetadata(options?: {
   title?: string;
@@ -26,7 +27,9 @@ export async function generateSEOMetadata(options?: {
     return constructMetadata({
       title: options?.title || settings?.seo_title || 'MeU Solutions',
       description: options?.description || settings?.seo_description || undefined,
-      image: options?.image || (settings?.site_og_image ? settings.site_og_image : undefined),
+      // Keep social sharing stable: use the static OG image by default.
+      // Per-page metadata can still override this via options.image.
+      image: options?.image || DEFAULT_SOCIAL_IMAGE,
       url: options?.url,
       type: options?.type,
       keywords: options?.keywords,
@@ -45,7 +48,7 @@ export async function generateSEOMetadata(options?: {
     return constructMetadata({
       title: options?.title || 'MeU Solutions',
       description: options?.description,
-      image: options?.image,
+      image: options?.image || DEFAULT_SOCIAL_IMAGE,
       url: options?.url,
       type: options?.type,
       keywords: options?.keywords,
