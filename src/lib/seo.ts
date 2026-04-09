@@ -59,7 +59,7 @@ export function constructMetadata({
   const imageUrl = image.startsWith("http")
     ? image
     : image.startsWith("/")
-      ? image
+      ? `${baseUrl}${image}`
       : `${baseConfig.imageDomain}/${image}`;
 
   const fullUrl = url.startsWith("http") ? url : `${baseUrl}${url}`;
@@ -79,8 +79,9 @@ export function constructMetadata({
 
     icons: {
       icon: siteFavicon
-        ? `${baseConfig.imageDomain}/${siteFavicon}`
-        // : "/favicon.ico",
+        ? siteFavicon.startsWith("http")
+          ? siteFavicon
+          : `${baseConfig.imageDomain}/${siteFavicon}`
         : "/imgs/meu-logo.png",
       apple: "/imgs/meu-logo.png",
     },
@@ -108,8 +109,8 @@ export function constructMetadata({
       images: [
         {
           url: imageUrl,
-          width: 640,
-          height: 342,
+          width: 1200,
+          height: 630,
           alt: `${title} | ${SITE_NAME}`,
         },
       ],

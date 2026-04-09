@@ -29,7 +29,7 @@ export default function DashboardLayout({
     }
   }, [pathname]);
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="dark min-h-screen bg-background flex flex-col">
         {/* <AuthGuard fallback={<FallbackSpinner />}> */}
         {/* <AbilityProvider> */}
           <Header />

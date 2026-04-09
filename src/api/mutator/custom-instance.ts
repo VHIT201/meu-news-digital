@@ -99,13 +99,14 @@ AXIOS_INSTANCE.interceptors.request.use(
 
     // Skip auth for public endpoints
     const publicEndpoints = [
-      "/api/auth/login",
-      "/api/auth/register",
-      "/api/auth/forgot-password",
-      "/api/auth/refresh-token",
+      "/api/v1.0/auth/login",
+      "/api/v1.0/auth/register",
+      "/api/v1.0/auth/forgot-password",
+      "/api/v1.0/auth/refresh",
+      "/api/v1.0/public",
     ];
     const isPublicEndpoint = publicEndpoints.some((endpoint) =>
-      config.url?.includes(endpoint),
+      config.url?.startsWith(endpoint) || config.url?.includes(endpoint),
     );
 
     if (isPublicEndpoint) return config;
@@ -167,9 +168,9 @@ AXIOS_INSTANCE.interceptors.response.use(
     // Handle 401 — token expired
     if (error.response?.status === 401) {
       const authEndpoints = [
-        "/api/auth/login",
-        "/api/auth/register",
-        "/api/auth/refresh-token",
+        "/api/v1.0/auth/login",
+        "/api/v1.0/auth/register",
+        "/api/v1.0/auth/refresh",
       ];
       if (
         authEndpoints.some((endpoint) =>

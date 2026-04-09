@@ -26,12 +26,12 @@ export async function generateSEOMetadata(options?: {
     return constructMetadata({
       title: options?.title || settings?.seo_title || 'MeU Solutions',
       description: options?.description || settings?.seo_description || undefined,
-      image: options?.image || settings?.site_og_image || undefined,
+      image: options?.image || (settings?.site_og_image ? settings.site_og_image : undefined),
       url: options?.url,
       type: options?.type,
       keywords: options?.keywords,
       noIndex: options?.noIndex,
-      siteFavicon: options?.siteFavicon || settings?.site_favicon || undefined,
+      siteFavicon: options?.siteFavicon || (settings?.site_favicon ? settings.site_favicon : undefined),
     });
   } catch (error) {
     clearTimeout(timeoutId);
