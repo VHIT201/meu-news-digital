@@ -1,7 +1,6 @@
 const backendDomain =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   "http://103.57.222.79:8105";
-  "https://giangvien.org/ceovcci-backend";
 
 const baseConfig = {
   backendDomain,
