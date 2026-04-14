@@ -1,245 +1,149 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import ContactDrawer from "./ContactDrawer";
 
 const navItems = [
-  { label: "Giải pháp", href: "#giai-phap" },
-  { label: "Tính năng", href: "#tinh-nang" },
-  { label: "Về chúng tôi", href: "#ve-chung-toi" },
-  { label: "Liên hệ", href: "#lien-he" },
+  { label: "Trang chủ", href: "/" },
+  { label: "Tin tức", href: "/news" },
+  { label: "Sản phẩm", href: "/features" },
+  { label: "Về chúng tôi", href: "/about" },
 ];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = () => {
     setIsOpen(false);
-    if (pathname === "/") {
-      if (href.startsWith("#")) {
-        e.preventDefault();
-        const targetId = href.replace("#", "");
-        const element = document.getElementById(targetId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    } else {
-      if (href.startsWith("#")) {
-        e.preventDefault();
-        router.push("/" + href);
-      }
-    }
   };
 
   return (
     <>
-    <header
-      className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-500",
-        !scrolled && "bg-gradient-to-b from-black/40 via-black/10 to-transparent"
-      )}
-    >
+      <ContactDrawer isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      {/* Normal Full-Width Header with Subtle Transparency */}
+      <header className="fixed top-0 left-0 z-50 w-full h-16 md:h-22 bg-white/90 backdrop-blur-md border-b border-slate-200/50 shadow-sm transition-all duration-300">
+        <div className="container mx-auto h-full px-6 flex items-center justify-between">
 
-      {/* Main Bar - Adaptive */}
-      <div
-        className={cn(
-          "transition-all duration-300 ease-in-out border-b will-change-transform",
-          scrolled
-            ? "bg-[#1A1608]/90 backdrop-blur-3xl shadow-2xl py-3 border-primary/20 shadow-primary/5"
-            : "bg-transparent py-5 border-transparent"
-        )}
-      >
-        <div className="container mx-auto px-4 md:px-10 lg:px-20">
-          <div className="flex items-center">
-            {/* Logo Section - Flex 1 to push nav to center */}
-            <div className="flex-1 flex justify-start">
-              <Link 
-                href="/" 
-                className="group flex items-center gap-2"
-                onClick={(e) => {
-                  if (pathname === "/") {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }
-                }}
-              >
-                <div className="relative transform-gpu">
-                  <div className="absolute -inset-2 bg-primary/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                  <div className={cn(
-                    "relative z-10 transition-transform duration-300 ease-in-out",
-                    scrolled ? "scale-90" : "scale-100"
-                  )}>
-                    <Image 
-                      src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
-                      alt="MeU Solutions Logo" 
-                      width={160} 
-                      height={65} 
-                      className="w-auto h-12 md:h-14 lg:h-16 object-contain group-hover:scale-105 transition-transform"
-                      priority
-                    />
-                  </div>
-                </div>
-              </Link>
-            </div>
+          {/* Left: Logo Section */}
+          <div className="flex-1 flex items-center justify-start">
+            <Link
+              href="/"
+              className="flex items-center gap-4 group/logo"
+              onClick={(e) => {
+                if (pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+            >
+              <div className="flex items-center justify-center">
+                <Image
+                  src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png"
+                  alt="Headline Logo"
+                  width={80}
+                  height={80}
+                  className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl md:text-2xl font-black tracking-tighter text-slate-900 leading-none">
+                  Head<span className="text-[#F59E0B] italic">line</span>
+                </span>
+                <span className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold text-slate-600 mt-1">
+                  Media & Leadership Platform
+                </span>
+              </div>
+            </Link>
+          </div>
 
-            {/* Desktop Navigation - Perfect Center */}
-            <nav className={cn(
-              "hidden lg:flex items-center gap-1 p-1 rounded-full transition-all duration-300",
-              scrolled
-                ? "bg-transparent border-transparent"
-                : "bg-white/5 border border-white/10 backdrop-blur-md"
-            )}>
-              {navItems.map((link) => {
-                const isActive = pathname === "/" && typeof window !== "undefined" && window.location.hash === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={pathname === "/" ? link.href : `/${link.href}`}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className={cn(
-                      "relative group px-5 py-2 rounded-full transition-all duration-300",
-                      isActive
-                        ? "bg-primary text-black shadow-lg shadow-primary/20"
-                        : "hover:bg-white/10 text-white/80 hover:text-primary transition-colors"
-                    )}
-                  >
-                    <span className="text-sm font-bold tracking-tight">
-                      {link.label}
-                    </span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Action Buttons - Flex 1 to push nav to center */}
-            <div className="flex-1 hidden lg:flex items-center justify-end gap-3">
-              <Button 
-                onClick={() => setIsVideoOpen(true)} 
+          {/* Center: Desktop Navigation */}
+          <nav className="hidden lg:flex items-center justify-center gap-1">
+            {navItems.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={handleNavClick}
                 className={cn(
-                  "rounded-full font-extrabold px-7 py-2 h-10 transition-all shadow-xl duration-300 overflow-hidden border",
-                  scrolled
-                    ? "bg-primary text-black hover:bg-primary/90 shadow-primary/10 border-primary"
-                    : "bg-white/10 text-white hover:bg-white/20 backdrop-blur-md border-white/10 shadow-white/5"
+                  "px-5 py-2 text-[13px] font-black transition-all relative group uppercase tracking-widest",
+                  pathname === link.href ? "text-primary" : "text-slate-700 hover:text-primary"
                 )}
               >
-                XEM DEMO
-              </Button>
-            </div>
+                {link.label}
+                <span className={cn(
+                  "absolute bottom-0 left-5 right-5 h-0.5 bg-primary transition-transform duration-300",
+                  pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                )} />
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right: Action Buttons */}
+          <div className="flex-1 flex items-center justify-end gap-4">
+            <Button
+              onClick={() => setIsContactOpen(true)}
+              className="hidden lg:flex rounded-full bg-slate-900 text-white hover:bg-primary px-8 h-10 text-[11px] font-black transition-all shadow-lg hover:shadow-primary/20 uppercase tracking-widest"
+            >
+              Liên hệ
+            </Button>
 
             {/* Mobile Menu Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                "lg:hidden rounded-2xl transition-all duration-300 w-11 h-11",
-                "bg-white/10 text-white border border-white/20"
-              )}
+            <button
               onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-900 border border-slate-200 transition-colors hover:bg-slate-100"
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
-            </Button>
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div
-          className={cn(
-            "lg:hidden overflow-hidden transition-all duration-500 ease-in-out border-t",
-            "bg-black/90 border-white/10 backdrop-blur-2xl",
-            isOpen ? "max-h-[500px] opacity-100 py-6" : "max-h-0 opacity-0",
-          )}
-        >
-          <nav className="flex flex-col px-6 space-y-3">
-            {navItems.map((link) => {
-              const isActive = pathname === "/" && typeof window !== "undefined" && window.location.hash === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={pathname === "/" ? link.href : `/${link.href}`}
-                  className={cn(
-                    "flex items-center justify-between p-4 rounded-2xl transition-all overflow-hidden relative",
-                    isActive
-                      ? "bg-primary text-black font-black shadow-lg"
-                      : "bg-white/5 text-gray-200 font-bold border border-white/5 hover:bg-white/10 hover:text-primary transition-all"
-                  )}
-                  onClick={(e) => handleNavClick(e, link.href)}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="lg:hidden bg-white border-t border-slate-100 overflow-hidden shadow-2xl"
+            >
+              <div className="px-6 py-6 flex flex-col gap-6">
+                {navItems.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={handleNavClick}
+                    className={cn(
+                      "text-lg font-black flex items-center justify-between group",
+                      pathname === link.href ? "text-primary" : "text-slate-900"
+                    )}
+                  >
+                    {link.label}
+                    <ChevronRight size={20} className={cn(pathname === link.href ? "text-primary" : "text-slate-300")} />
+                  </Link>
+                ))}
+                <Button 
+                  onClick={() => {
+                    setIsContactOpen(true);
+                    setIsOpen(false);
+                  }}
+                  className="w-full py-6 text-lg rounded-full bg-slate-900 hover:bg-primary text-white font-black transition-all"
                 >
-                  <span>{link.label}</span>
-                  {isActive && <ChevronRight size={18} />}
-                </Link>
-              );
-            })}
-            <Button 
-              className="w-full mt-4 rounded-2xl py-7 text-lg bg-primary text-black font-black shadow-2xl shadow-primary/30" 
-              onClick={() => {
-                setIsOpen(false);
-                setIsVideoOpen(true);
-              }}
-            >
-              XEM DEMO NGAY
-            </Button>
-          </nav>
-        </div>
-      </div>
-    </header>
+                  LIÊN HỆ NGAY
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
 
-    {/* Premium Video Lightbox */}
-    <AnimatePresence>
-      {isVideoOpen && (
-        <motion.div
-          key="video-modal-overlay"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-10"
-          onClick={() => setIsVideoOpen(false)}
-        >
-          <motion.div
-            key="video-modal-card"
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-6xl aspect-video bg-black rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(212,175,55,0.2)] border border-white/10"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <iframe
-              src="https://drive.google.com/file/d/1D1NxYbqK5Wz80oTgQxrXavOHcg9C9Scp/preview"
-              className="absolute inset-0 w-full h-full border-none"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-            
-            <button
-              onClick={() => setIsVideoOpen(false)}
-              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-10 border border-white/10 group/close"
-            >
-              <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
-            </button>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
     </>
   );
 }

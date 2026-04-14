@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import { 
-  Users, 
-  CreditCard, 
   ClipboardCheck, 
   BarChart3, 
   Layers, 
@@ -12,39 +10,39 @@ import {
 
 const solutions = [
   {
-    title: "Quản lý Nhân sự",
-    desc: "Tối ưu hóa quy trình tuyển dụng, quản lý hồ sơ nhân viên và phát triển nguồn nhân lực toàn diện.",
-    icon: Users,
-    color: "bg-primary/10 text-primary shadow-primary/10",
-  },
-  {
-    title: "Tính lương & Chấm công",
-    desc: "Tự động hóa hoàn toàn bảng lương, chấm công thời gian thực và quản lý phúc lợi chính xác.",
-    icon: CreditCard,
-    color: "bg-primary/10 text-primary shadow-primary/10",
-  },
-  {
-    title: "Quản lý KPI",
-    desc: "Hệ thống thiết lập và theo dõi chỉ số hiệu suất minh bạch, thúc đẩy động lực làm việc.",
-    icon: ClipboardCheck,
-    color: "bg-primary/10 text-primary shadow-primary/10",
-  },
-  {
-    title: "Quy trình nghiệp vụ",
-    desc: "Số hóa và quản lý các quy trình phê duyệt, luân chuyển công việc một cách linh hoạt (BPM).",
+    title: "Gia công Phần mềm",
+    desc: "Xây dựng hệ thống phần mềm tùy chỉnh theo yêu cầu, tối ưu quy trình vận hành và nâng cao hiệu suất doanh nghiệp.",
     icon: Layers,
     color: "bg-primary/10 text-primary shadow-primary/10",
   },
   {
-    title: "Báo cáo thông minh",
-    desc: "Hệ thống Dashboard phân tích dữ liệu trực quan, giúp lãnh đạo đưa ra quyết định chính xác.",
-    icon: BarChart3,
+    title: "Mobile App Development",
+    desc: "Phát triển ứng dụng di động đa nền tảng (iOS, Android) với trải nghiệm người dùng tinh tế và hiệu năng vượt trội.",
+    icon: Cpu,
     color: "bg-primary/10 text-primary shadow-primary/10",
   },
   {
-    title: "Chuyển đối số 4.0",
-    desc: "Ứng dụng AI và Cloud Computing để dẫn đầu xu hướng công nghệ trong quản trị doanh nghiệp.",
+    title: "Giải pháp ERP & CRM",
+    desc: "Hệ thống quản trị nguồn lực và quan hệ khách hàng chuyên sâu, giúp doanh nghiệp kiểm soát tốt mọi quy trình.",
+    icon: ClipboardCheck,
+    color: "bg-primary/10 text-primary shadow-primary/10",
+  },
+  {
+    title: "AI & Blockchain",
+    desc: "Ứng dụng trí tuệ nhân tạo và công nghệ chuỗi khối để tạo ra các giải pháp đột phá, bảo mật và minh bạch.",
     icon: Cpu,
+    color: "bg-primary/10 text-primary shadow-primary/10",
+  },
+  {
+    title: "Cloud & Infrastructure",
+    desc: "Tư vấn và triển khai hạ tầng điện toán đám mây hiện đại, đảm bảo tính sẵn sàng cao và khả năng mở rộng linh hoạt.",
+    icon: Layers,
+    color: "bg-primary/10 text-primary shadow-primary/10",
+  },
+  {
+    title: "Chuyển đổi số 4.0",
+    desc: "Giải pháp toàn diện giúp doanh nghiệp bứt phá trong kỷ nguyên số thông qua tối ưu hóa quy trình và dữ liệu.",
+    icon: BarChart3,
     color: "bg-primary/10 text-primary shadow-primary/10",
   },
 ];
@@ -64,7 +62,7 @@ export const SolutionsSection = () => {
             viewport={{ once: true }}
             className="mb-6 px-6 py-2 rounded-full bg-primary text-black text-[10px] md:text-xs font-black tracking-[0.3em] uppercase shadow-[0_10px_20px_-5px_rgba(212,175,55,0.4)] w-fit mx-auto"
           >
-            Digital Core
+            Digital Ecosystem
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -73,9 +71,9 @@ export const SolutionsSection = () => {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tighter"
           >
-            Nền tảng hợp nhất dẫn đầu xu hướng <br />
+            Giải pháp công nghệ <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-primary/60 italic pr-2">
-              chuyển đổi số 4.0
+              đẳng cấp quốc tế
             </span>
           </motion.h2>
           <motion.p
@@ -85,7 +83,7 @@ export const SolutionsSection = () => {
             transition={{ delay: 0.2 }}
             className="text-lg text-muted-foreground font-medium leading-relaxed"
           >
-            anaX cung cấp hệ sinh thái công năng linh hoạt, giúp doanh nghiệp tối ưu hiệu suất và đạt được mục tiêu tăng trưởng đột phá.
+            MeU Solutions cung cấp hệ sinh thái giải pháp linh hoạt, giúp doanh nghiệp tối ưu hiệu suất và đạt được mục tiêu tăng trưởng đột phá.
           </motion.p>
         </div>
 
@@ -98,7 +96,7 @@ export const SolutionsSection = () => {
               whileHover={{ y: -8, backgroundColor: "#D4AF37", borderColor: "#D4AF37" }}
               viewport={{ once: true }}
               transition={{ duration: 0.15, ease: "easeIn" }}
-              className="group relative p-10 bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 shadow-[0_15px_40px_-20px_rgba(0,0,0,0.5)] overflow-hidden will-change-transform"
+              className="group relative p-10 bg-white/40 backdrop-blur-xl rounded-[2.5rem] border border-slate-100 shadow-[0_15px_40px_-20px_rgba(0,0,0,0.1)] overflow-hidden will-change-transform"
             >
               {/* Geometric pattern on hover */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-[0.05] transition-opacity duration-300 pointer-events-none" 

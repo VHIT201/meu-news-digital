@@ -6,11 +6,11 @@
 
 
 :root {
-  --primary-color: #D4AF37; /* Gold accent */
-  --secondary-color: #112240; /* Navy light */
-  --background-color: #020C1B; /* Deepest Navy */
-  --text-color: #f8fafc; /* Off-white */
-  --border-color: #112240;
+  --primary-color: #AA8C2C; /* Gold */
+  --secondary-color: #F5F2E9; /* Soft Beige */
+  --background-color: #FDFBF7; /* Warm Cream */
+  --text-color: #2C2A26; /* Deep Warm Gray */
+  --border-color: #E6E1D3;
 
   /* Tiptap text colors */
   --tiptap-stone-foreground: oklch(0.27 0.01 34);

@@ -4,14 +4,13 @@ import HomePageClient from './HomePageClient';
 
 export async function generateMetadata() {
   return generateSEOMetadata({
-    title: 'Quản lý hội viên MEU',
+    title: 'Headline - Media & Leadership Platform',
     description:
-      'Giải pháp quản trị doanh nghiệp toàn diện cho MEU và các tổ chức hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.',
+      'Headline là nền tảng truyền thông và lãnh đạo toàn diện, cung cấp các giải pháp hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.',
     keywords: [
-      'MeU Solutions',
-      'quản lý hội viên MEU',
-      'quản trị doanh nghiệp 4.0',
-      'MEU',
+      'Headline',
+      'truyền thông',
+      'lãnh đạo',
       'số hóa quy trình',
       'bảo mật dữ liệu',
     ],

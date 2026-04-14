@@ -2,7 +2,7 @@ import { Metadata, Viewport } from "next";
 import baseConfig from "@/configs/base";
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
-export const SITE_NAME = "MeU Solutions";
+export const SITE_NAME = "Headline";
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_FRONTEND_URL || "https://vcci-showcase.meucorp.com"
 ).replace(/\/$/, "");
@@ -19,14 +19,13 @@ const DEFAULT_DESCRIPTION =
   "Giải pháp quản trị doanh nghiệp toàn diện cho MEU và các tổ chức hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.";
 
 const DEFAULT_KEYWORDS = [
-  "MeU Solutions",
-  "quản trị doanh nghiệp",
-  "quản lý hội viên",
-  "MEU",
-  "CEO 4.0",
-  "số hóa dữ liệu",
-  "MEU SOLUTIONS",
-  "hiệp hội doanh nghiệp",
+  "Headline",
+  "bản tin doanh nhân",
+  "quản trị lãnh đạo",
+  "truyền thông",
+  "CEO insights",
+  "Headline Platform",
+  "kết nối lãnh đạo",
 ];
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -220,8 +219,8 @@ export function generateStructuredData(
     Organization: {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      name: "VCCI-HCM – Phòng Thương mại và Công nghiệp Việt Nam – Chi nhánh TP.HCM",
-      alternateName: "CEO VCCI",
+      name: "Headline - Nền tảng kết nối Doanh nhân & Lãnh đạo",
+      alternateName: "Headline",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",

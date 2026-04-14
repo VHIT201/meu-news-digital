@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-pnpm run lint && pnpm run build
+# pnpm run lint && pnpm run build

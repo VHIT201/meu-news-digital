@@ -1,35 +1,30 @@
 "use client";
 
 import {
-  HeroSection,
   SolutionsSection,
-  FeaturesSection,
-  AboutUsSection,
   PartnersSection,
   ContactSection,
+  NewsSection,
 } from "@/app/(main)/(home)/components";
+import { HeroSlider } from "@/components";
 
 export default function HomePageClient() {
   return (
     <div className="homepage">
-      {/* Hero Section */}
+      {/* Hero Section (Slider variation) */}
       <section id="hero">
-        <HeroSection />
+        <HeroSlider />
       </section>
 
-      {/* Giai phap (Solutions) */}
+      {/* Giai phap (Solutions) - Trang chu tap trung vao Giai Phap */}
       <SolutionsSection />
 
-      {/* Tinh nang (Features) */}
-      <FeaturesSection />
+      {/* Tin tuc moi nhat (Latest News) - Rut gon hoac giu lai mot phan */}
+      <NewsSection />
 
-      {/* Ve chung toi (About Us) */}
-      <AboutUsSection />
-
-      {/* Doi tac (Partners) */}
+      {/* Cac phan khac đa co trang rieng, chung ta co the de mot phan gioi thieu ngan hoac bo qua de khach hang bam vao menu */}
       <PartnersSection />
-
-      {/* Lien he (Contact) */}
+      
       <ContactSection />
     </div>
   );

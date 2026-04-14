@@ -1,5 +1,5 @@
 "use client";
-import { Toaster } from "@components/ui/toaster";
+import { Toaster } from "@/components/ui/toaster";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
@@ -28,33 +28,28 @@ export default function DashboardLayout({
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [pathname]);
+
   return (
-    <div className="dark min-h-screen bg-background flex flex-col">
-        {/* <AuthGuard fallback={<FallbackSpinner />}> */}
-        {/* <AbilityProvider> */}
-          <Header />
-          <main className="flex-1">
-            {/* <RouteGuard> */}
-              {children}
-            {/* </RouteGuard> */}
-          </main>
-          <Footer />
-          <ScrollToTop />
-          <Toaster
-            richColors
-            closeButton
-            position="bottom-right"
-            toastOptions={{
-              duration: 3000,
-              className: "p-3 gap-2",
-              classNames: {
-                closeButton:
-                  "left-auto right-0 top-0 -translate-y-2.5 translate-x-0",
-              },
-            }}
-          />
-        {/* </AbilityProvider> */}
-      {/* </AuthGuard> */}
+    <div className="min-h-screen bg-background text-slate-900 flex flex-col overflow-x-hidden relative">
+      <Header />
+      <main className="flex-1 w-full overflow-x-hidden">
+        {children}
+      </main>
+      <Footer />
+      <ScrollToTop />
+      <Toaster
+        richColors
+        closeButton
+        position="bottom-right"
+        toastOptions={{
+          duration: 3000,
+          className: "p-3 gap-2",
+          classNames: {
+            closeButton:
+              "left-auto right-0 top-0 -translate-y-2.5 translate-x-0",
+          },
+        }}
+      />
     </div>
   );
 }

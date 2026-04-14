@@ -5,3 +5,4 @@ export { FeaturesSection } from "./FeaturesSection";
 export { AboutUsSection } from "./AboutUsSection";
 export { PartnersSection } from "./PartnersSection";
 export { ContactSection } from "./ContactSection";
+export { NewsSection } from "./NewsSection";
