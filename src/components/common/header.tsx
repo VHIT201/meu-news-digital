@@ -14,7 +14,7 @@ const navItems = [
   { label: "Trang chủ", href: "/" },
   { label: "Tin tức", href: "/news" },
   { label: "Sản phẩm", href: "/features" },
-  { label: "Về chúng tôi", href: "/about" },
+  { label: "Giới thiệu", href: "/about" },
 ];
 
 export default function Header() {
@@ -28,16 +28,18 @@ export default function Header() {
 
   return (
     <>
-      <ContactDrawer isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      <ContactDrawer
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+      />
       {/* Normal Full-Width Header with Subtle Transparency */}
       <header className="fixed top-0 left-0 z-50 w-full h-16 md:h-22 bg-white/90 backdrop-blur-md border-b border-slate-200/50 shadow-sm transition-all duration-300">
         <div className="container mx-auto h-full px-6 flex items-center justify-between">
-
           {/* Left: Logo Section */}
           <div className="flex-1 flex items-center justify-start">
             <Link
               href="/"
-              className="flex items-center gap-4 group/logo"
+              className="flex items-center gap-3 lg:gap-4 group/logo"
               onClick={(e) => {
                 if (pathname === "/") {
                   e.preventDefault();
@@ -51,14 +53,14 @@ export default function Header() {
                   alt="Headline Logo"
                   width={80}
                   height={80}
-                  className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                  className="w-18 h-18 md:w-20 md:h-20 object-contain drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"
                 />
               </div>
               <div className="flex flex-col">
                 <span className="text-xl md:text-2xl font-black tracking-tighter text-slate-900 leading-none">
                   Head<span className="text-[#F59E0B] italic">line</span>
                 </span>
-                <span className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold text-slate-600 mt-1">
+                <span className="text-[9px] md:text-[11px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold text-slate-600 mt-1 whitespace-nowrap">
                   Media & Leadership Platform
                 </span>
               </div>
@@ -74,14 +76,20 @@ export default function Header() {
                 onClick={handleNavClick}
                 className={cn(
                   "px-5 py-2 text-[13px] font-black transition-all relative group uppercase tracking-widest",
-                  pathname === link.href ? "text-primary" : "text-slate-700 hover:text-primary"
+                  pathname === link.href
+                    ? "text-primary"
+                    : "text-slate-700 hover:text-primary",
                 )}
               >
                 {link.label}
-                <span className={cn(
-                  "absolute bottom-0 left-5 right-5 h-0.5 bg-primary transition-transform duration-300",
-                  pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                )} />
+                <span
+                  className={cn(
+                    "absolute bottom-0 left-5 right-5 h-0.5 bg-primary transition-transform duration-300",
+                    pathname === link.href
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100",
+                  )}
+                />
               </Link>
             ))}
           </nav>
@@ -122,14 +130,23 @@ export default function Header() {
                     onClick={handleNavClick}
                     className={cn(
                       "text-lg font-black flex items-center justify-between group",
-                      pathname === link.href ? "text-primary" : "text-slate-900"
+                      pathname === link.href
+                        ? "text-primary"
+                        : "text-slate-900",
                     )}
                   >
                     {link.label}
-                    <ChevronRight size={20} className={cn(pathname === link.href ? "text-primary" : "text-slate-300")} />
+                    <ChevronRight
+                      size={20}
+                      className={cn(
+                        pathname === link.href
+                          ? "text-primary"
+                          : "text-slate-300",
+                      )}
+                    />
                   </Link>
                 ))}
-                <Button 
+                <Button
                   onClick={() => {
                     setIsContactOpen(true);
                     setIsOpen(false);
@@ -143,7 +160,6 @@ export default function Header() {
           )}
         </AnimatePresence>
       </header>
-
     </>
   );
 }

@@ -8,12 +8,15 @@ import Link from "next/link";
 const news = [
   {
     id: 1,
-    title: "MeU Solutions vinh dự đồng hành cùng VCCI trong hành trình chuyển đổi số",
+    title:
+      "MeU Solutions vinh dự đồng hành cùng VCCI trong hành trình chuyển đổi số",
     category: "Sự kiện",
     date: "14 Tháng 4, 2026",
     author: "Admin",
-    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
-    excerpt: "Sự kiện ký kết hợp tác chiến lược giữa MeU Solutions và VCCI đánh dấu bước ngoặt quan trọng trong việc hỗ trợ doanh nghiệp Việt...",
+    image:
+      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800",
+    excerpt:
+      "Sự kiện ký kết hợp tác chiến lược giữa MeU Solutions và VCCI đánh dấu bước ngoặt quan trọng trong việc hỗ trợ doanh nghiệp Việt...",
   },
   {
     id: 2,
@@ -21,8 +24,10 @@ const news = [
     category: "Công nghệ",
     date: "12 Tháng 4, 2026",
     author: "Tech Team",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
-    excerpt: "Hệ thống quản trị nguồn lực (ERP) được tối ưu hóa cho các thao tác đặc thù của hiệp hội, giúp tiết kiệm 50% thời gian vận hành...",
+    image:
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+    excerpt:
+      "Hệ thống quản trị nguồn lực (ERP) được tối ưu hóa cho các thao tác đặc thù của hiệp hội, giúp tiết kiệm 50% thời gian vận hành...",
   },
   {
     id: 3,
@@ -30,14 +35,19 @@ const news = [
     category: "Xu hướng",
     date: "10 Tháng 4, 2026",
     author: "Expert",
-    image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800",
-    excerpt: "Trí tuệ nhân tạo đang thay đổi cách chúng ta tương tác và giữ chân hội viên. Tìm hiểu cách MeU Solutions tích hợp AI vào giải pháp...",
+    image:
+      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800",
+    excerpt:
+      "Trí tuệ nhân tạo đang thay đổi cách chúng ta tương tác và giữ chân hội viên. Tìm hiểu cách MeU Solutions tích hợp AI vào giải pháp...",
   },
 ];
 
 export const NewsSection = () => {
   return (
-    <section id="tin-tuc" className="py-24 bg-background relative overflow-hidden">
+    <section
+      id="tin-tuc"
+      className="py-24 bg-background relative overflow-hidden"
+    >
       {/* Background accents */}
       <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 -ml-64 opacity-60" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -mr-48 -mt-48" />
@@ -46,8 +56,8 @@ export const NewsSection = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               className="mb-6 px-6 py-2 rounded-full bg-primary text-black text-[10px] md:text-xs font-black tracking-[0.3em] uppercase shadow-[0_10px_20px_-5px_rgba(212,175,55,0.4)] w-fit"
             >
@@ -58,10 +68,9 @@ export const NewsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tighter"
+              className="text-4xl md:text-5xl font-black text-foreground mb-6 !leading-[1] tracking-tight font-montserrat"
             >
-              Tin tức & <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-primary/60 italic">
+              <span className="text-primary italic pr-4">
                 Tiêu điểm Headline
               </span>
             </motion.h2>
@@ -72,20 +81,25 @@ export const NewsSection = () => {
               transition={{ delay: 0.2 }}
               className="text-lg text-muted-foreground font-medium leading-relaxed"
             >
-              Cập nhật những xu hướng công nghệ mới nhất, các sự kiện quan trọng và câu chuyện thành công từ hệ sinh thái MeU Solutions.
+              Cập nhật những xu hướng công nghệ mới nhất, các sự kiện quan trọng
+              và câu chuyện thành công từ hệ sinh thái MeU Solutions.
             </motion.p>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <Link 
-              href="/news" 
+            <Link
+              href="/news"
               className="group flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/5 border border-white/10 text-foreground font-black text-sm hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
             >
-              Xem tất cả <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              Xem tất cả{" "}
+              <ChevronRight
+                size={18}
+                className="group-hover:translate-x-1 transition-transform"
+              />
             </Link>
           </motion.div>
         </div>
@@ -109,7 +123,7 @@ export const NewsSection = () => {
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500" />
-                
+
                 {/* Category Badge */}
                 <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-primary/90 text-black text-[10px] font-black uppercase tracking-widest backdrop-blur-md">
                   {item.category}
@@ -117,8 +131,8 @@ export const NewsSection = () => {
               </div>
 
               {/* Content */}
-              <div className="p-8 flex flex-col flex-grow">
-                <div className="flex items-center gap-4 mb-6 text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <div className="p-6 flex flex-col flex-grow">
+                <div className="flex items-center gap-4 mb-4 text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">
                   <div className="flex items-center gap-1.5">
                     <Calendar size={14} className="text-primary" />
                     <span>{item.date}</span>
@@ -134,17 +148,20 @@ export const NewsSection = () => {
                   <Link href={`/news/${item.id}`}>{item.title}</Link>
                 </h3>
 
-                <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-8 line-clamp-3">
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-6 line-clamp-2">
                   {item.excerpt}
                 </p>
 
                 <div className="mt-auto pt-6 border-t border-white/5">
-                  <Link 
+                  <Link
                     href={`/news/${item.id}`}
                     className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:text-white transition-colors group/link"
                   >
-                    Đọc thêm 
-                    <ArrowRight size={16} className="group-hover/link:translate-x-2 transition-transform duration-300" />
+                    Đọc thêm
+                    <ArrowRight
+                      size={16}
+                      className="group-hover/link:translate-x-2 transition-transform duration-300"
+                    />
                   </Link>
                 </div>
               </div>

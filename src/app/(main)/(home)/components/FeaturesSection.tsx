@@ -3,21 +3,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { 
-  Users,
-  Maximize2,
-  X,
-  Mail,
-  Activity,
-  Wallet
-} from "lucide-react";
+import { Users, Maximize2, X, Mail, Activity, Wallet } from "lucide-react";
 
 const features = [
   {
     title: "Quản lý danh sách & Phê duyệt",
     desc: "Số hóa toàn bộ hồ sơ hội viên, tích hợp bộ lọc thông minh và quy trình phê duyệt trực tuyến một chạm.",
     icon: Users,
-    image: "https://drive.google.com/uc?id=1HR4aoKOWSFCcMFcYJpRnfsy3zc5r6UO4", 
+    image: "https://drive.google.com/uc?id=1HR4aoKOWSFCcMFcYJpRnfsy3zc5r6UO4",
   },
   {
     title: "Thư mời & Kết nạp tự động",
@@ -57,7 +50,10 @@ export const FeaturesSection = () => {
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
 
   return (
-    <section id="tinh-nang" className="py-20 bg-background relative overflow-hidden">
+    <section
+      id="tinh-nang"
+      className="py-20 bg-background relative overflow-hidden"
+    >
       {/* Floating Organic Background Assets */}
       <div className="absolute top-1/4 -left-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
@@ -65,8 +61,8 @@ export const FeaturesSection = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="mb-6 px-6 py-2 rounded-full bg-primary text-black text-[10px] md:text-xs font-black tracking-[0.3em] uppercase shadow-[0_10px_20px_-5px_rgba(212,175,55,0.4)] w-fit mx-auto"
           >
@@ -91,7 +87,8 @@ export const FeaturesSection = () => {
             transition={{ delay: 0.2 }}
             className="text-lg text-muted-foreground font-medium leading-relaxed"
           >
-            Giải pháp toàn diện giúp hiện đại hóa quy trình vận hành và nâng cao trải nghiệm cho hội viên trong kỷ nguyên số.
+            Giải pháp toàn diện giúp hiện đại hóa quy trình vận hành và nâng cao
+            trải nghiệm cho hội viên trong kỷ nguyên số.
           </motion.p>
         </div>
 
@@ -109,34 +106,36 @@ export const FeaturesSection = () => {
             >
               {/* Image Column with enhanced dark glassmorphism */}
               <div className="w-full lg:w-1/2">
-                  <div 
-                    className="relative"
-                    onClick={() => setSelectedImg(item.image)}
-                  >
-                    <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border-2 border-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] bg-white/5 backdrop-blur-md p-1">
-                      <div className="relative h-full w-full rounded-[2.3rem] overflow-hidden bg-black/40">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-contain p-1 brightness-100"
-                        />
-                      </div>
-                      
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
-                      
-                      <div className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-                         <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-2xl transform scale-90">
-                            <Maximize2 className="text-black" size={24} />
-                         </div>
+                <div
+                  className="relative"
+                  onClick={() => setSelectedImg(item.image)}
+                >
+                  <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border-2 border-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] bg-white/5 backdrop-blur-md p-1">
+                    <div className="relative h-full w-full rounded-[2.3rem] overflow-hidden bg-black/40">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-contain p-1 brightness-100"
+                      />
+                    </div>
+
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
+
+                    <div className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                      <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-2xl transform scale-90">
+                        <Maximize2 className="text-black" size={24} />
                       </div>
                     </div>
                   </div>
+                </div>
               </div>
 
               {/* Content Column */}
               <div className="w-full lg:w-1/2 space-y-6">
-                <div className={`w-16 h-16 ${iconColors[i % 4]} rounded-[1.5rem] flex items-center justify-center shadow-xl`}>
+                <div
+                  className={`w-16 h-16 ${iconColors[i % 4]} rounded-[1.5rem] flex items-center justify-center shadow-xl`}
+                >
                   <item.icon size={28} />
                 </div>
                 <div className="space-y-4">
@@ -148,8 +147,15 @@ export const FeaturesSection = () => {
                   </p>
                 </div>
                 <ul className="grid grid-cols-1 gap-3">
-                  {["Số hóa 100% dữ liệu", "Tự động hóa báo cáo", "Bảo mật cấp doanh nghiệp"].map((point, idx) => (
-                    <li key={idx} className="flex items-center gap-4 text-foreground/80 font-bold bg-white/5 backdrop-blur-sm p-3 rounded-xl border border-white/10">
+                  {[
+                    "Số hóa 100% dữ liệu",
+                    "Tự động hóa báo cáo",
+                    "Bảo mật cấp doanh nghiệp",
+                  ].map((point, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-center gap-4 text-foreground/80 font-bold bg-white/5 backdrop-blur-sm p-3 rounded-xl border border-white/10"
+                    >
                       <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-lg shadow-primary/20" />
                       <span className="text-sm">{point}</span>
                     </li>

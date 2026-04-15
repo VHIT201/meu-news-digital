@@ -2,15 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-@import '../styles/index.css';
+@import "../styles/index.css";
 
+@layer base {
+  html {
+    font-family:
+      var(--font-be-vietnam-pro), var(--font-inter), system-ui, sans-serif;
+  }
+}
 
 :root {
-  --primary-color: #AA8C2C; /* Gold */
-  --secondary-color: #F5F2E9; /* Soft Beige */
-  --background-color: #FDFBF7; /* Warm Cream */
-  --text-color: #2C2A26; /* Deep Warm Gray */
-  --border-color: #E6E1D3;
+  --primary-color: #aa8c2c; /* Gold */
+  --secondary-color: #f5f2e9; /* Soft Beige */
+  --background-color: #fdfbf7; /* Warm Cream */
+  --text-color: #2c2a26; /* Deep Warm Gray */
+  --border-color: #e6e1d3;
 
   /* Tiptap text colors */
   --tiptap-stone-foreground: oklch(0.27 0.01 34);
@@ -91,45 +97,45 @@
     }
   }
   .tiptap img,
-.tiptap .image img {
-  max-width: 100% !important;
-  height: auto !important;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-} 
+  .tiptap .image img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-/* Make tables responsive and break long content */
-.tiptap table {
-  width: 100% !important;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
+  /* Make tables responsive and break long content */
+  .tiptap table {
+    width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
 
-/* .tiptap th,
+  /* .tiptap th,
 .tiptap td {
   word-break: break-word;
   white-space: normal;
   padding: 8px;
 } */
 
-/* .tiptap col {
+  /* .tiptap col {
   width: auto !important;
 } */
 
-/* @media (max-width: 420px) {
+  /* @media (max-width: 420px) {
   .tiptap table { font-size: 13px; }
   .tiptap td, .tiptap th { padding: 6px; }
 } */
-/* Banner hover */
-.group:hover .banner-hover-target,
-.group.banner-hover-target:hover,
-.banner-hover-target:hover {
-  background-image: var(--banner-url);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
+  /* Banner hover */
+  .group:hover .banner-hover-target,
+  .group.banner-hover-target:hover,
+  .banner-hover-target:hover {
+    background-image: var(--banner-url);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
   .tiptap {
     @apply border-gray-200;
 
@@ -160,7 +166,7 @@
       @apply list-decimal;
     }
 
-    ul[data-type='taskList'] {
+    ul[data-type="taskList"] {
       @apply ml-0 list-none p-0;
 
       li {
@@ -178,18 +184,18 @@
           @apply m-0;
         }
 
-        &[data-checked='true'] {
+        &[data-checked="true"] {
           p {
             @apply line-through opacity-40;
           }
         }
       }
 
-      input[type='checkbox'] {
+      input[type="checkbox"] {
         @apply cursor-pointer;
       }
 
-      ul[data-type='taskList'] {
+      ul[data-type="taskList"] {
         @apply m-0;
       }
     }
@@ -223,7 +229,7 @@
       @apply cursor-col-resize;
     }
 
-     /* Placeholder  */
+    /* Placeholder  */
     p.is-editor-empty:first-child::before {
       @apply text-muted-foreground pointer-events-none content-[attr(data-placeholder)];
     }
@@ -235,38 +241,36 @@
         @apply outline-2 outline-offset-2;
       }
     }
-  .columns {
-    @apply grid gap-4; /* khoảng cách giữa các cột */
-  }
+    .columns {
+      @apply grid gap-4; /* khoảng cách giữa các cột */
+    }
 
-  /* 1 cột */
-  .columns[cols="1"] {
-    @apply grid-cols-1;
-  }
+    /* 1 cột */
+    .columns[cols="1"] {
+      @apply grid-cols-1;
+    }
 
-  /* 2 cột: mobile 1, desktop 2 */
-  .columns[cols="2"] {
-    @apply grid-cols-1 md:grid-cols-2;
-  }
+    /* 2 cột: mobile 1, desktop 2 */
+    .columns[cols="2"] {
+      @apply grid-cols-1 md:grid-cols-2;
+    }
 
-  /* 3 cột: mobile 1, desktop 3 */
-  .columns[cols="3"] {
-    @apply grid-cols-1 md:grid-cols-3;
-  }
+    /* 3 cột: mobile 1, desktop 3 */
+    .columns[cols="3"] {
+      @apply grid-cols-1 md:grid-cols-3;
+    }
 
-  /* 4 cột: mobile 1, desktop 4 */
-  .columns[cols="4"] {
-    @apply grid-cols-1 md:grid-cols-4;
-  }
+    /* 4 cột: mobile 1, desktop 4 */
+    .columns[cols="4"] {
+      @apply grid-cols-1 md:grid-cols-4;
+    }
 
-  /* Column item */
-  .column {
-    @apply w-full;
-  }
+    /* Column item */
+    .column {
+      @apply w-full;
+    }
 
-
-
-/*
+    /*
   .tiptap {
     @apply border-gray-200 text-foreground leading-relaxed;
 
@@ -351,45 +355,44 @@
   }
 */
 
-
-  /* Mobile table optimization */
-  @media (max-width: 420px) {
-    .tiptap table {
-      @apply text-xs;
+    /* Mobile table optimization */
+    @media (max-width: 420px) {
+      .tiptap table {
+        @apply text-xs;
+      }
+      .tiptap td,
+      .tiptap th {
+        @apply p-2;
+      }
     }
-    .tiptap td,
-    .tiptap th {
-      @apply p-2;
+
+    /* Custom Lovable Template Classes */
+    .glass {
+      @apply bg-white/80 backdrop-blur-md border border-white/30;
+    }
+
+    .glass-card-navy {
+      @apply bg-[#0A192F]/40 backdrop-blur-lg border border-white/10 shadow-xl;
+    }
+
+    .gradient-navy {
+      @apply bg-gradient-to-r from-[#020C1B] via-[#0A192F] to-[#112240];
+    }
+
+    .gradient-gold {
+      @apply bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#AA8C2C];
+    }
+
+    .text-gradient-gold {
+      @apply bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] text-transparent bg-clip-text;
+    }
+
+    .ios-shadow {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .ios-shadow-lg {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
     }
   }
-
-  /* Custom Lovable Template Classes */
-  .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/30;
-  }
-  
-  .glass-card-navy {
-    @apply bg-[#0A192F]/40 backdrop-blur-lg border border-white/10 shadow-xl;
-  }
-
-  .gradient-navy {
-    @apply bg-gradient-to-r from-[#020C1B] via-[#0A192F] to-[#112240];
-  }
-
-  .gradient-gold {
-    @apply bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#AA8C2C];
-  }
-
-  .text-gradient-gold {
-    @apply bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] text-transparent bg-clip-text;
-  }
-
-  .ios-shadow {
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  }
-
-  .ios-shadow-lg {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  }
-}
 }

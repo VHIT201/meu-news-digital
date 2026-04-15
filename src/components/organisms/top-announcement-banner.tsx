@@ -18,11 +18,11 @@ export const TopAnnouncementBanner = () => {
   ]);
 
   return (
-    <div className="w-full bg-[#f5f2e9] border-b border-[#e6e1d3] text-[#6d6b63] py-2.5 text-xs md:text-sm font-bold">
+    <div className="w-full bg-[#f5f2e9] border-b border-[#e6e1d3] text-[#6d6b63] py-3 text-xs md:text-sm font-bold">
       <div className="container mx-auto px-4 overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {MESSAGES.map((msg, index) => (
-            <div key={index} className="flex-[0_0_100%] min-w-0 text-center tracking-tight">
+            <div key={index} className="flex-[0_0_100%] min-w-0 text-center">
               {msg}
             </div>
           ))}
