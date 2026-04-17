@@ -1,9 +1,5 @@
 "use client";
-import { Toaster } from "@/components/ui/toaster";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import { ScrollToTop } from "@/components/common/ScrollToTop";
-
+import { MeUHeader as Header } from "@/components/meu";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -15,41 +11,19 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   useEffect(() => {
-    // Check if there is a hash in the URL on load or pathname change
-    if (window.location.hash) {
-      const targetId = window.location.hash.substring(1);
-      setTimeout(() => {
-        const element = document.getElementById(targetId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
-    } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-background text-slate-900 flex flex-col overflow-x-hidden relative">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col relative font-sans">
+      {/* Header chỉ dành cho thiết kế mới */}
       <Header />
-      <main className="flex-1 w-full overflow-x-hidden">
+      
+      <main className="flex-1 w-full">
         {children}
       </main>
-      <Footer />
-      <ScrollToTop />
-      <Toaster
-        richColors
-        closeButton
-        position="bottom-right"
-        toastOptions={{
-          duration: 3000,
-          className: "p-3 gap-2",
-          classNames: {
-            closeButton:
-              "left-auto right-0 top-0 -translate-y-2.5 translate-x-0",
-          },
-        }}
-      />
+
+      {/* Footer cũ đã bị xóa, bạn có thể thêm Footer mới sau */}
     </div>
   );
 }
