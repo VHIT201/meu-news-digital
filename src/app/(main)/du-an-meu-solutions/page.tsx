@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Headline, Subtext, MeUButton } from "@/components/meu";
-import { CheckCircle2, ChevronRight, Send, MapPin, Phone, Mail } from "lucide-react";
+import { CheckCircle2, Send, MapPin, Phone, Mail } from "lucide-react";
 
 export default function DuAnMeUSolutionsPage() {
   return (
@@ -25,7 +25,7 @@ export default function DuAnMeUSolutionsPage() {
           </h1>
           
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
-            Mini Zalo App – "Ứng dụng của bạn, ngay trong Zalo". <br />
+            Mini Zalo App – &quot;Ứng dụng của bạn, ngay trong Zalo&quot;. <br />
             Không tải, không chờ đợi, chỉ cần mở Zalo là dùng được.
           </p>
 

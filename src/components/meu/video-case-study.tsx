@@ -1,6 +1,7 @@
 import React from "react";
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 interface VideoCaseStudyProps {
   thumbnailUrl?: string;
@@ -12,15 +13,16 @@ interface VideoCaseStudyProps {
 export const VideoCaseStudy = ({ thumbnailUrl, category, title, className }: VideoCaseStudyProps) => {
   return (
     <div className={cn(
-      "group relative aspect-video w-full overflow-hidden rounded-[2.5rem] bg-slate-200 shadow-2xl transition-all hover:scale-[1.02]",
+      "group relative aspect-video w-full overflow-hidden rounded-[2.5rem] bg-slate-200 shadow-2xl transition-all",
       className
     )}>
       {/* Thumbnail Placeholder */}
       {thumbnailUrl ? (
-        <img 
+        <Image 
           src={thumbnailUrl} 
-          alt={title} 
-          className="h-full w-full object-cover"
+          alt={title || "Case Study"} 
+          fill
+          className="object-cover"
         />
       ) : (
         <div className="h-full w-full bg-gradient-to-br from-slate-100 to-slate-300 flex items-center justify-center p-12">

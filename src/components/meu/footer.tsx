@@ -1,67 +1,127 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { Facebook, Youtube, Linkedin, MapPin, Phone, Mail } from "lucide-react";
 
 export const MeUFooter = () => {
   return (
-    <footer className="bg-[#0A0A0A] text-white pt-24 pb-12 border-t border-white/5">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-16 mb-20">
-          {/* Brand Column */}
-          <div className="md:col-span-1">
-             <Link href="/" className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 bg-[#F39200] rounded-lg flex items-center justify-center text-white font-bold text-lg">M</div>
-                <span className="font-extrabold text-xl tracking-tighter">MeU Solutions</span>
-             </Link>
-             <p className="text-slate-500 text-sm leading-relaxed mb-8">
-                MeU Solutions là đơn vị hàng đầu cung cấp giải pháp chuyển đổi số toàn diện cho doanh nghiệp Việt.
-             </p>
-             <div className="flex gap-4">
-                {/* Simple Social Icons */}
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 cursor-pointer transition-all">FB</div>
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 cursor-pointer transition-all">YT</div>
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 cursor-pointer transition-all">LI</div>
-             </div>
+    <footer className="relative pt-24 pb-12 overflow-hidden" style={{ background: 'linear-gradient(to bottom, #f8fafc 0%, #f0f7ff 100%)' }}>
+      <div className="container mx-auto px-6 relative z-10 max-w-6xl">
+        <div className="grid md:grid-cols-12 gap-12 lg:gap-20 mb-20">
+          
+          {/* Column 1: Brand & Desc */}
+          <div className="md:col-span-4 space-y-8">
+            <div className="space-y-4">
+              <Link href="/" className="inline-block transition-transform hover:scale-105">
+                <Image 
+                  src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
+                  alt="MeU Solutions Logo" 
+                  width={220} 
+                  height={80} 
+                  className="w-auto h-14 object-contain"
+                />
+              </Link>
+              <div className="text-[20px] font-bold text-[#FFB800] tracking-tight">MeU Solutions</div>
+            </div>
+            <p className="text-[#334155] text-sm leading-relaxed max-w-sm font-medium">
+              MeU Solutions là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
+            </p>
+            <div className="flex gap-4">
+              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+                <Facebook size={18} />
+              </Link>
+              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+                <Youtube size={18} />
+              </Link>
+              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+                <Linkedin size={18} />
+              </Link>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-             <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-white">LIÊN KẾT NHANH</h4>
-             <ul className="space-y-4 text-slate-500 text-sm">
-                <li><Link href="/" className="hover:text-white transition-all">Trang chủ</Link></li>
-                <li><Link href="/news" className="hover:text-white transition-all">Bản tin Headline</Link></li>
-                <li><Link href="/about" className="hover:text-white transition-all">Về MeU Solutions</Link></li>
-                <li><Link href="/contact" className="hover:text-white transition-all">Đăng ký hội viên</Link></li>
-             </ul>
+          {/* Column 2: Liên hệ */}
+          <div className="md:col-span-5 space-y-10">
+            <div>
+              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-gray-800 mb-2">LIÊN HỆ</h4>
+              <div className="w-10 h-[2px] bg-[#FFB800]" />
+            </div>
+
+            <div className="space-y-6">
+              {/* Branch 1 */}
+              <div className="flex gap-4 items-start">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF9E6] flex items-center justify-center text-[#FFB800] shrink-0">
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <h5 className="text-[10px] font-bold text-[#FFB800] uppercase tracking-widest mb-1">VP ĐẠI DIỆN</h5>
+                  <p className="text-gray-800 text-sm font-medium leading-relaxed">
+                    Tầng 17 Vincom center, 72 đường Lê Thánh Tôn, <br /> phường Sài Gòn, TP. HCM
+                  </p>
+                </div>
+              </div>
+
+              {/* Branch 2 */}
+              <div className="flex gap-4 items-start translate-x-14">
+                <div>
+                  <h5 className="text-[10px] font-bold text-[#FFB800] uppercase tracking-widest mb-1">VP PHÁT TRIỂN</h5>
+                  <p className="text-gray-800 text-sm font-medium leading-relaxed">
+                    03 Sông Thao, Phường 2, Quận Tân Bình, TP. HCM
+                  </p>
+                </div>
+              </div>
+
+              {/* Phone */}
+              <div className="flex gap-4 items-center">
+                <div className="w-10 h-10 flex items-center justify-center text-[#FFB800]">
+                  <Phone size={20} />
+                </div>
+                <p className="text-gray-800 font-bold tracking-wide">(+84) 2841099879</p>
+              </div>
+
+              {/* Email */}
+              <div className="flex gap-4 items-center">
+                <div className="w-10 h-10 flex items-center justify-center text-[#FFB800]">
+                  <Mail size={20} />
+                </div>
+                <Link href="mailto:contact@meu-solutions.com" className="text-gray-800 font-medium hover:text-blue-600 transition-colors">
+                  contact@meu-solutions.com
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Support */}
-          <div>
-             <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-white">HỖ TRỢ</h4>
-             <ul className="space-y-4 text-slate-500 text-sm">
-                <li><Link href="#" className="hover:text-white transition-all">Dịch vụ</Link></li>
-                <li><Link href="#" className="hover:text-white transition-all">Sản phẩm</Link></li>
-                <li><Link href="#" className="hover:text-white transition-all">Tuyển dụng</Link></li>
-                <li><Link href="#" className="hover:text-white transition-all">Chính sách bảo mật</Link></li>
-             </ul>
-          </div>
-
-          {/* Social / Other */}
-          <div>
-             <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-white">VĂN PHÒNG</h4>
-             <p className="text-slate-500 text-sm leading-relaxed">
-                Tầng 17 Vincom Center, 72 Lê Thánh Tôn, <br />
-                Quận 1, TP. Hồ Chí Minh
-             </p>
+          {/* Column 3: Liên kết */}
+          <div className="md:col-span-3 space-y-10">
+            <div>
+              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-gray-800 mb-2">LIÊN KẾT</h4>
+              <div className="w-10 h-[2px] bg-[#FFB800]" />
+            </div>
+            
+            <ul className="space-y-6">
+              {[
+                "Giải pháp số",
+                "Về MeU Solutions",
+                "Liên hệ tư vấn",
+                "Đăng ký hội viên"
+              ].map((link, i) => (
+                <li key={i}>
+                  <Link href="#" className="text-slate-700 text-sm font-semibold hover:text-blue-600 transition-colors">
+                    {link}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-           <p className="text-slate-600 text-xs font-medium uppercase tracking-[0.2em]">
-              © 2026 MEU SOLUTIONS. ALL RIGHTS RESERVED.
-           </p>
-           <div className="flex gap-8 text-[10px] font-bold text-slate-600 tracking-widest uppercase">
-              <Link href="#" className="hover:text-white transition-all">Chính sách bảo mật</Link>
-              <Link href="#" className="hover:text-white transition-all">Điều khoản dịch vụ</Link>
+        {/* Bottom Bar */}
+        <div className="pt-10 border-t border-blue-100/50 flex flex-col md:flex-row justify-between items-center gap-6">
+           <div className="text-[11px] font-bold tracking-[0.05em] text-gray-400">
+             © 2026 <span className="text-[#FFB800]">MEU SOLUTIONS</span> , ALL RIGHTS RESERVED.
+           </div>
+           <div className="flex gap-10 text-[11px] font-bold text-gray-400 tracking-widest uppercase">
+              <Link href="#" className="hover:text-blue-600 transition-all">PRIVACY POLICY</Link>
+              <Link href="#" className="hover:text-blue-600 transition-all">TERMS OF SERVICE</Link>
            </div>
         </div>
       </div>

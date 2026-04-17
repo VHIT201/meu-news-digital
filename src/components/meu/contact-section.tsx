@@ -1,7 +1,6 @@
 import React from "react";
-import { cn } from "@/lib/utils";
 import { H2, Subtext, MeUButton } from "./";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 
 export const ContactSection = () => {
   return (
@@ -9,8 +8,8 @@ export const ContactSection = () => {
       <div className="container mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
         {/* Left Side: Info */}
         <div className="animate-in fade-in slide-in-from-left duration-1000">
-           <div className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold tracking-widest mb-8 uppercase">
-            Let's talk
+          <div className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold tracking-widest mb-8 uppercase">
+            Let&apos;s talk
           </div>
           <H2 className="mb-8 text-5xl leading-tight">
             Sẵn sàng đồng hành cùng <br />

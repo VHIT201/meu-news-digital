@@ -1,6 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { Headline, Subtext, MeUButton } from "./";
+import { Headline, Subtext } from "./";
+import Image from "next/image";
 
 interface InfoSectionProps {
   title: React.ReactNode;
@@ -48,7 +49,7 @@ export const InfoSection = ({
           reverse ? "md:order-1" : "md:order-2"
         )}>
           {image ? (
-            <img src={image} alt="Feature" className="w-full h-full object-cover" />
+            <Image src={image} alt="Feature" fill className="object-cover" />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-slate-200 to-slate-400 flex items-center justify-center">
               <span className="text-slate-500 font-bold uppercase tracking-widest text-xs">Image Placeholder</span>
