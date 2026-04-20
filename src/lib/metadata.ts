@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { constructMetadata } from './seo';
 
-const DEFAULT_SOCIAL_IMAGE = '/images/zalo-mini/Rectangle 2.png';
+const DEFAULT_SOCIAL_IMAGE = '/images/zalo-mini/rectangle-2.png';
 
 export async function generateSEOMetadata(options?: {
   title?: string;

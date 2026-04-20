@@ -60,16 +60,18 @@ export default function HomePageClient() {
 
         <div className="container mx-auto max-w-6xl relative z-10">
           <header className="max-w-4xl mx-auto text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent tracking-tight">
               Mini zalo app
             </h1>
             <p className="text-lg md:text-xl text-blue-600/80 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
               Chỉ một cú chạm trong Zalo, người dùng đã có thể đặt lịch, thanh toán, 
               tra cứu thông tin và quản lý hồ sơ – như một ứng dụng đầy đủ.
             </p>
-            <MeUButton showArrow className="bg-blue-500 hover:bg-blue-600 text-white rounded-full px-8 py-3 font-semibold shadow-lg shadow-blue-500/30">
-              Bắt đầu ngay
-            </MeUButton>
+            <div className="flex justify-center">
+              <MeUButton showArrow>
+                Bắt đầu ngay
+              </MeUButton>
+            </div>
           </header>
 
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
@@ -77,7 +79,7 @@ export default function HomePageClient() {
               <VideoCaseStudy 
                 title="MINI ZALO APP CASE STUDY"
                 category="Y KHOA VẠN HẠNH"
-                thumbnailUrl="/images/zalo-mini/Rectangle 2.png"
+                thumbnailUrl="/images/zalo-mini/rectangle-2.png"
                 className="flex-1 w-full h-full object-cover"
               />
             </div>
@@ -301,8 +303,8 @@ export default function HomePageClient() {
             <div className="relative flex justify-center lg:justify-end">
               <div className="rounded-2xl overflow-hidden shadow-2xl w-full max-w-[616px] h-[460px] relative">
                 <Image 
-                  src="/images/zalo-mini/blur3.png"
-                  alt="Team collaboration"
+                  src="/images/zalo-mini/about.jpg"
+                  alt="About Us"
                   width={616}
                   height={460}
                   className="w-full h-full object-cover"

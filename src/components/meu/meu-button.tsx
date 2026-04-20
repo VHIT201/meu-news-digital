@@ -30,14 +30,22 @@ export const MeUButton = React.forwardRef<HTMLButtonElement, MeUButtonProps>(
         ref={ref}
         variant={isCustomVariant ? "default" : (variant as ButtonProps["variant"])}
         className={cn(
-          "rounded-full px-10 py-4 h-auto text-base transition-all duration-300 font-bold",
+          "rounded-full h-[52px] px-10 text-[15px] transition-all duration-300 font-semibold group relative overflow-hidden flex items-center justify-center",
+          "hover:shadow-xl hover:shadow-blue-500/20 active:scale-[0.98]",
           getVariantClassName(),
           className
         )}
         {...props}
       >
-        {children}
-        {showArrow && <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />}
+        <div className="flex items-center justify-center gap-2.5 relative z-10">
+          <span className="whitespace-nowrap">{children}</span>
+          {showArrow && (
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          )}
+        </div>
+        
+        {/* Subtle overlay on hover */}
+        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors pointer-events-none" />
       </Button>
     );
   }
