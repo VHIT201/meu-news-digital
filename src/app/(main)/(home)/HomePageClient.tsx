@@ -238,10 +238,10 @@ export default function HomePageClient() {
             ].map((feat, i) => (
               <div key={i} className="flex flex-col">
                 <div className="mb-10 space-y-4">
-                  <h2 className="text-3xl font-bold leading-snug text-[#0066FF]">
+                  <h2 className="text-3xl font-bold leading-snug text-[#0066FF] lg:min-h-[90px]">
                     {feat.title}
                   </h2>
-                  <p className="text-lg text-[#3B82F6] leading-relaxed font-medium">
+                  <p className="text-lg text-[#3B82F6] leading-relaxed font-medium lg:min-h-[160px]">
                     {feat.desc}
                   </p>
                 </div>
