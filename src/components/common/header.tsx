@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
-  { label: "TRANG CHỦ", href: "#trang-chu" },
   { label: "GIẢI PHÁP", href: "#giai-phap" },
   { label: "TÍNH NĂNG", href: "#tinh-nang" },
   { label: "VỀ CHÚNG TÔI", href: "#ve-chung-toi" },
@@ -72,7 +71,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           
           {/* Logo Section */}
-          <div className="flex-shrink-0">
+          <div className="flex-1 flex items-center justify-start">
             <Link 
               href="/" 
               className="group flex items-center gap-3"
@@ -126,15 +125,15 @@ export default function Header() {
             })}
           </nav>
 
-          <div></div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden w-12 h-12 flex items-center justify-center rounded-2xl bg-white border border-gray-200 text-gray-700 shadow-sm"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Right Section (Balanced for centering) */}
+          <div className="flex-1 flex items-center justify-end">
+            <button
+              className="lg:hidden w-12 h-12 flex items-center justify-center rounded-2xl bg-white border border-gray-200 text-gray-700 shadow-sm"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { devtools, persist } from 'zustand/middleware'
 import { createStorage } from '@/utils/storage'
-import { getApiV10PublicSiteSettings } from '@/api/endpoints/public'
+// import { getApiV10PublicSiteSettings } from '@/api/endpoints/public'
 
 // Types
 export interface SiteSettings {
@@ -59,8 +59,6 @@ const INITIAL_STATES: States = {
   lastFetched: null
 }
 
-// Cache duration: 5 minutes (in milliseconds) - shorter cache for more frequent updates
-const CACHE_DURATION = 5 * 60 * 1000
 
 // Store version - increment this to invalidate all cached data
 const STORE_VERSION = 3
@@ -69,71 +67,14 @@ const STORE_VERSION = 3
 const useSiteSettingsStore = create<SiteSettingsStore>()(
   devtools(
     persist(
-      (set, get) => ({
+      (set) => ({
         // States
         ...INITIAL_STATES,
 
         // Actions
         fetchSettings: async () => {
-          const state = get()
-          
-          // In development, always fetch fresh data (no cache)
-          // In production, use cache with 5 minute duration
-          const isDevelopment = process.env.NODE_ENV === 'development'
-          
-          if (
-            !isDevelopment &&
-            state.settings && 
-            state.lastFetched && 
-            Date.now() - state.lastFetched < CACHE_DURATION
-          ) {
-            return
-          }
-
-          set({ isLoading: true, error: null })
-
-          try {
-            const response = await getApiV10PublicSiteSettings()
-            const data = (response as { responseData?: Record<string, string | null> })?.responseData
-
-            if (data) {
-              set({
-                settings: {
-                  contact_address: data.contact_address ?? null,
-                  contact_email: data.contact_email ?? null,
-                  contact_phone: data.contact_phone ?? null,
-                  counter_ceos: data.counter_ceos ?? null,
-                  counter_cohorts: data.counter_cohorts ?? null,
-                  counter_community: data.counter_community ?? null,
-                  counter_members: data.counter_members ?? null,
-                  counter_months: data.counter_months ?? null,
-                  opening_date: data.opening_date ?? null,
-                  registration_end: data.registration_end ?? null,
-                  registration_qr: data.registration_qr ?? null,
-                  registration_start: data.registration_start ?? null,
-                  registration_url: data.registration_url ?? null,
-                  registration_setting: data.registration_setting ?? null,
-                  site_favicon: data.site_favicon ?? null,
-                  site_logo: data.site_logo ?? null,
-                  site_name: data.site_name ?? null,
-                  site_og_image: data.site_og_image ?? null,
-                  seo_description: data.seo_description ?? null,
-                  seo_title: data.seo_title ?? null,
-                  facebook_url: data.facebook_url ?? null,
-                  youtube_url: data.youtube_url ?? null,
-                  zalo_url: data.zalo_url ?? null,
-                },
-                isLoading: false,
-                error: null,
-                lastFetched: Date.now()
-              })
-            }
-          } catch (error) {
-            set({
-              isLoading: false,
-              error: error instanceof Error ? error.message : 'Failed to fetch settings'
-            })
-          }
+          // Static version: No-op. Settings are managed via static config.
+          set({ isLoading: false, error: null })
         },
 
         setSettings: (newSettings) => {

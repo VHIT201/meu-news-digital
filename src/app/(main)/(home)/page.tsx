@@ -4,15 +4,15 @@ import HomePageClient from './HomePageClient';
 
 export async function generateMetadata() {
   return generateSEOMetadata({
-    title: 'Headline - Media & Leadership Platform',
+    title: 'MeU Solutions - Zalo Mini App Cases Study',
     description:
-      'Headline là nền tảng truyền thông và lãnh đạo toàn diện, cung cấp các giải pháp hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.',
+      'Khám phá giải pháp Mini App Zalo cho Y khoa Vạn Hạnh và Noni4X. Đặt lịch, thanh toán, quản lý hồ sơ ngay trên Zalo.',
     keywords: [
-      'Headline',
-      'truyền thông',
-      'lãnh đạo',
-      'số hóa quy trình',
-      'bảo mật dữ liệu',
+      'Zalo Mini App',
+      'Y khoa Vạn Hạnh Zalo',
+      'Noni4X Zalo',
+      'đặt lịch khám Zalo',
+      'E-commerce Zalo',
     ],
     url: '/',
     type: 'website',

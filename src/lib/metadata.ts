@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { constructMetadata } from './seo';
 
-const DEFAULT_SOCIAL_IMAGE = '/images/zalo-mini/rectangle-2.png';
+const DEFAULT_SOCIAL_IMAGE = '/og-image.png';
 
 export async function generateSEOMetadata(options?: {
   title?: string;
@@ -17,12 +17,17 @@ export async function generateSEOMetadata(options?: {
   // We use static defaults for now.
   
   return constructMetadata({
-    title: options?.title || 'Headline - Media & Leadership Platform',
-    description: options?.description || 'MeU Solutions là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.',
+    title: options?.title || 'MeU Solutions - Zalo Mini App chuyên nghiệp',
+    description: options?.description || 'Giải pháp Zalo Mini App toàn diện giúp doanh nghiệp bứt phá doanh số và tối ưu vận hành.',
     image: options?.image || DEFAULT_SOCIAL_IMAGE,
     url: options?.url,
     type: options?.type,
-    keywords: options?.keywords,
+    keywords: options?.keywords || [
+      'Zalo Mini App',
+      'MeU Solutions',
+      'Mini App cho doanh nghiệp',
+      'phát triển Zalo Mini App',
+    ],
     noIndex: options?.noIndex,
     siteFavicon: options?.siteFavicon,
   });

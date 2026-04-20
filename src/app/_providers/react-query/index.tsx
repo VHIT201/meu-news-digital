@@ -1,7 +1,13 @@
 'use client'
 
 import { isServer, QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import queryClient from '@api/mutator/query-client'
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+    },
+  },
+})
 
 let browserQueryClient: QueryClient | undefined = undefined
 export type LayoutProps = Readonly<{

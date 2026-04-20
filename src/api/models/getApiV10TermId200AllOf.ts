@@ -1,7 +1,0 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-// @ts-nocheck
-import type { TermResponse } from './termResponse';
-
-export type GetApiV10TermId200AllOf = {
-  responseData?: TermResponse;
-};

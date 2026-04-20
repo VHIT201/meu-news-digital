@@ -2,9 +2,9 @@ import { Metadata, Viewport } from "next";
 import baseConfig from "@/configs/base";
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
-export const SITE_NAME = "Headline";
+export const SITE_NAME = "MeU Solutions - Zalo Mini App";
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://vcci-showcase.meucorp.com"
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn"
 ).replace(/\/$/, "");
 export const TWITTER_HANDLE = "@meusolutions";
 
@@ -16,16 +16,15 @@ export const DEFAULT_VIEWPORT: Viewport = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "Giải pháp quản trị doanh nghiệp toàn diện cho MEU và các tổ chức hiệp hội. Hiện đại hóa quy trình, nâng cao trải nghiệm hội viên và bảo mật dữ liệu tuyệt đối.";
+  "MeU Solutions cung cấp giải pháp Zalo Mini App chuyên nghiệp, giúp doanh nghiệp tiếp cận khách hàng trên hệ sinh thái Zalo với trải nghiệm mượt mà, không cần cài đặt.";
 
 const DEFAULT_KEYWORDS = [
-  "Headline",
-  "bản tin doanh nhân",
-  "quản trị lãnh đạo",
-  "truyền thông",
-  "CEO insights",
-  "Headline Platform",
-  "kết nối lãnh đạo",
+  "Zalo Mini App",
+  "MeU Solutions",
+  "phát triển ứng dụng Zalo",
+  "giải pháp chuyển đổi số",
+  "Mini App chuyên nghiệp",
+  "quản trị thành viên Zalo",
 ];
 
 // ─── Types ──────────────────────────────────────────────────────────────────
