@@ -36,7 +36,7 @@ export default function HomePageClient() {
     <div className="homepage font-sans bg-white text-gray-900 selection:bg-blue-500/20 overflow-hidden">
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ background: 'linear-gradient(180deg, #e8f0fe 0%, #f0f7ff 40%, #f8fafc 100%)' }}>
+      <section id="trang-chu" className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ background: 'linear-gradient(180deg, #e8f0fe 0%, #f0f7ff 40%, #f8fafc 100%)' }}>
         
         {/* Silk wave background effect */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -77,6 +77,7 @@ export default function HomePageClient() {
               <VideoCaseStudy 
                 title="MINI ZALO APP CASE STUDY"
                 category="Y KHOA VẠN HẠNH"
+                thumbnailUrl="/images/zalo-mini/Rectangle 2.png"
                 className="flex-1 w-full h-full object-cover"
               />
             </div>
@@ -106,7 +107,7 @@ export default function HomePageClient() {
       </section>
 
       {/* 2. PARTNERS SECTION MATCHING SCREENSHOT */}
-      <section className="py-20 relative bg-gradient-to-b from-white to-blue-50/30 overflow-hidden">
+      <section id="doi-tac" className="py-20 relative bg-gradient-to-b from-white to-blue-50/30 overflow-hidden">
         <div className="container mx-auto px-4 max-w-5xl text-center">
           <h2 className="text-[36px] leading-tight font-bold text-blue-600 mb-4">Một số đơn vị hợp tác</h2>
           <p className="text-[20px] text-blue-500/80 mb-12 max-w-3xl mx-auto font-medium">
@@ -157,7 +158,7 @@ export default function HomePageClient() {
       </section>
 
       {/* 2.5 NỀN TẢNG HỢP NHẤT */}
-      <section className="relative py-24 bg-white text-gray-900 overflow-hidden">
+      <section id="giai-phap" className="relative py-24 bg-white text-gray-900 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-blue-100/50 rounded-full blur-[120px] pointer-events-none" />
         
         <div className="container mx-auto relative z-10 max-w-6xl text-center px-4">
@@ -208,7 +209,7 @@ export default function HomePageClient() {
 
 
       {/* 3. FEATURES GRID */}
-      <section className="py-24 relative bg-[#F8FBFF] overflow-hidden">
+      <section id="tinh-nang" className="py-24 relative bg-[#F8FBFF] overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-20">
             {[
@@ -258,7 +259,7 @@ export default function HomePageClient() {
       </section>
 
       {/* 4. WHY CHOOSE US & STATS */}
-      <section className="pt-24 pb-8 relative bg-[#F8FBFF] overflow-hidden border-t border-gray-100">
+      <section id="ve-chung-toi" className="pt-24 pb-8 relative bg-[#F8FBFF] overflow-hidden border-t border-gray-100">
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 md:mb-20">
             {/* Left Column */}
@@ -344,7 +345,7 @@ export default function HomePageClient() {
       </section>
 
       {/* 5. CONTACT SECTION */}
-      <section className="py-24 relative bg-gray-50 overflow-hidden">
+      <section id="lien-he" className="py-24 relative bg-gray-50 overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             

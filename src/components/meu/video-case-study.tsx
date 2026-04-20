@@ -40,13 +40,6 @@ export const VideoCaseStudy = ({ thumbnailUrl, category, title, className }: Vid
         </button>
       </div>
 
-      {/* Optional Branding Badge */}
-      <div className="absolute bottom-8 left-8">
-        <div className="flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 shadow-sm">
-           <div className="w-6 h-6 bg-orange-500 rounded-sm" />
-           <span className="text-xs font-bold text-slate-800">MeU</span>
-        </div>
-      </div>
     </div>
   );
 };

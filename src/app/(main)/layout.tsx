@@ -1,5 +1,6 @@
 "use client";
 import Header from "@/components/common/header";
+import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -21,6 +22,8 @@ export default function DashboardLayout({
       <main className="flex-1 w-full">
         {children}
       </main>
+
+      <ScrollToTop />
     </div>
   );
 }

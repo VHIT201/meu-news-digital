@@ -10,10 +10,11 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
-  { label: "Giải pháp", href: "#giai-phap" },
-  { label: "Tính năng", href: "#tinh-nang" },
-  { label: "Về chúng tôi", href: "#ve-chung-toi" },
-  { label: "Liên hệ", href: "#lien-he" },
+  { label: "TRANG CHỦ", href: "#trang-chu" },
+  { label: "GIẢI PHÁP", href: "#giai-phap" },
+  { label: "TÍNH NĂNG", href: "#tinh-nang" },
+  { label: "VỀ CHÚNG TÔI", href: "#ve-chung-toi" },
+  { label: "LIÊN HỆ", href: "#lien-he" },
 ];
 
 export default function Header() {
@@ -40,7 +41,14 @@ export default function Header() {
         const targetId = href.replace("#", "");
         const element = document.getElementById(targetId);
         if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
+          const offset = 80; // Header height offset
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
         }
       }
     } else {
@@ -58,7 +66,7 @@ export default function Header() {
         "fixed top-0 z-50 w-full transition-all duration-500",
         !scrolled 
           ? "bg-transparent py-6" 
-          : "bg-white py-3 border-b border-gray-200 shadow-md"
+          : "bg-white/95 backdrop-blur-md py-3 border-b border-gray-100 shadow-sm"
       )}
     >
       <div className="container mx-auto px-4 md:px-10 lg:px-20">
@@ -68,7 +76,7 @@ export default function Header() {
           <div className="flex-shrink-0">
             <Link 
               href="/" 
-              className="group flex items-center gap-2"
+              className="group flex items-center gap-3"
               onClick={(e) => {
                 if (pathname === "/") {
                   e.preventDefault();
@@ -76,15 +84,14 @@ export default function Header() {
                 }
               }}
             >
-              <div className="relative">
+              <div className="relative flex items-center gap-3">
                 <div className={cn(
                   "transition-all duration-500 transform-gpu",
                   scrolled ? "scale-90" : "scale-100"
                 )}>
-                  {/* Note: if the logo is white, they might need to use a dark logo. Assuming it's colored enough. */}
                   <Image 
                     src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
-                    alt="MeU Solutions Logo" 
+                    alt="Logo" 
                     width={180} 
                     height={70} 
                     className="w-auto h-12 md:h-14 object-contain brightness-105 contrast-125 saturate-150"
@@ -99,21 +106,19 @@ export default function Header() {
           <nav className={cn(
             "hidden lg:flex items-center gap-1 transition-all duration-500",
             !scrolled
-              ? "px-2 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm backdrop-blur-md"
+              ? "px-1 py-1 rounded-full bg-white/80 border border-gray-200/50 shadow-sm backdrop-blur-md"
               : "px-0 py-0 rounded-none bg-transparent border-transparent shadow-none"
           )}>
             {navItems.map((link) => {
-              const isActive = pathname === "/" && typeof window !== "undefined" && window.location.hash === link.href;
+              // Simple active state logic
               return (
                 <Link
                   key={link.href}
                   href={pathname === "/" ? link.href : `/${link.href}`}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
-                    "relative px-6 py-2 rounded-full transition-all duration-300 text-sm font-semibold tracking-tight",
-                    isActive
-                      ? "bg-blue-600 text-white shadow-md"
-                      : "text-gray-700 hover:text-blue-600 hover:bg-blue-50"
+                    "relative px-5 py-2 rounded-full transition-all duration-300 text-[11px] font-bold tracking-widest uppercase",
+                    "text-slate-600 hover:text-blue-600 hover:bg-blue-50/50"
                   )}
                 >
                   {link.label}
@@ -122,20 +127,7 @@ export default function Header() {
             })}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden lg:block transition-all duration-500">
-            <Button 
-              onClick={() => setIsVideoOpen(true)} 
-              className={cn(
-                "rounded-full font-bold px-8 py-2 h-11 transition-all duration-500 uppercase tracking-widest text-[11px] border shadow-sm",
-                !scrolled
-                  ? "bg-white text-blue-600 hover:bg-blue-50 hover:text-blue-700 border-gray-200"
-                  : "bg-blue-600 text-white hover:bg-blue-700 border-blue-600"
-              )}
-            >
-              XEM DEMO
-            </Button>
-          </div>
+          <div></div>
 
           {/* Mobile Menu Button */}
           <button
@@ -162,21 +154,12 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 text-gray-700 font-bold border border-gray-100 active:bg-blue-600 active:text-white"
+                  className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 text-slate-800 font-bold border border-gray-100 active:bg-blue-600 active:text-white transition-all shadow-sm group"
                 >
-                  <span>{link.label}</span>
-                  <ChevronRight size={18} />
+                  <span className="text-xs tracking-widest uppercase">{link.label}</span>
+                  <ChevronRight size={18} className="text-slate-400 group-active:text-white" />
                 </Link>
               ))}
-              <Button 
-                className="w-full mt-4 py-7 bg-blue-600 text-white hover:bg-blue-700 font-black rounded-2xl shadow-lg shadow-blue-500/30"
-                onClick={() => {
-                  setIsOpen(false);
-                  setIsVideoOpen(true);
-                }}
-              >
-                XEM DEMO NGAY
-              </Button>
             </div>
           </motion.div>
         )}

@@ -15,16 +15,15 @@ export const MeUFooter = () => {
               <Link href="/" className="inline-block transition-transform hover:scale-105">
                 <Image 
                   src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
-                  alt="MeU Solutions Logo" 
-                  width={220} 
-                  height={80} 
-                  className="w-auto h-14 object-contain"
+                  alt="Logo" 
+                  width={300} 
+                  height={110} 
+                  className="w-auto h-20 md:h-24 object-contain"
                 />
               </Link>
-              <div className="text-[20px] font-bold text-[#FFB800] tracking-tight">MeU Solutions</div>
             </div>
             <p className="text-[#334155] text-sm leading-relaxed max-w-sm font-medium">
-              MeU Solutions là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
+              Chúng tôi là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
             </p>
             <div className="flex gap-4">
               <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
@@ -100,7 +99,7 @@ export const MeUFooter = () => {
             <ul className="space-y-6">
               {[
                 "Giải pháp số",
-                "Về MeU Solutions",
+                "Về chúng tôi",
                 "Liên hệ tư vấn",
                 "Đăng ký hội viên"
               ].map((link, i) => (
@@ -117,7 +116,7 @@ export const MeUFooter = () => {
         {/* Bottom Bar */}
         <div className="pt-10 border-t border-blue-100/50 flex flex-col md:flex-row justify-between items-center gap-6">
            <div className="text-[11px] font-bold tracking-[0.05em] text-gray-400">
-             © 2026 <span className="text-[#FFB800]">MEU SOLUTIONS</span> , ALL RIGHTS RESERVED.
+             © 2026. ALL RIGHTS RESERVED.
            </div>
            <div className="flex gap-10 text-[11px] font-bold text-gray-400 tracking-widest uppercase">
               <Link href="#" className="hover:text-blue-600 transition-all">PRIVACY POLICY</Link>
