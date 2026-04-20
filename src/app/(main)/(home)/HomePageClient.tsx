@@ -351,7 +351,7 @@ export default function HomePageClient() {
             {/* Left Column: Heading & Info */}
             <div className="space-y-10">
               <div className="space-y-6">
-                <h2 className="text-5xl md:text-6xl font-bold leading-tight text-[#0066FF]">
+                <h2 className="text-5xl md:text-6xl font-bold leading-tight text-[#0066FF] outline-none">
                   Sẵn sàng đồng <br /> hành cùng sự <br /> phát triển của bạn
                 </h2>
                 <p className="text-lg text-[#3B82F6] max-w-md font-medium leading-relaxed">
@@ -404,7 +404,7 @@ export default function HomePageClient() {
                     <input 
                       type="text" 
                       placeholder="Nguyễn Văn A"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium focus:outline-none"
+                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
                     />
                   </div>
                   
@@ -413,7 +413,7 @@ export default function HomePageClient() {
                     <input 
                       type="text" 
                       placeholder="0901 234 567"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium focus:outline-none"
+                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
                     />
                   </div>
 
@@ -422,7 +422,7 @@ export default function HomePageClient() {
                     <input 
                       type="email" 
                       placeholder="name@company.com"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium focus:outline-none"
+                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
                     />
                   </div>
 
@@ -431,11 +431,11 @@ export default function HomePageClient() {
                     <textarea 
                       rows={4}
                       placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none font-medium focus:outline-none"
+                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none font-medium outline-none"
                     />
                   </div>
 
-                  <button type="button" className="w-full bg-gradient-to-r from-[#0066FF] to-[#00D1FF] hover:opacity-90 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-lg shadow-blue-500/25 text-lg">
+                  <button type="button" className="w-full bg-gradient-to-r from-[#0066FF] to-[#00D1FF] hover:opacity-90 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-lg shadow-blue-500/25 text-lg outline-none">
                     Gửi yêu cầu
                     <Send className="w-6 h-6" />
                   </button>

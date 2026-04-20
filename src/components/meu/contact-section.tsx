@@ -48,15 +48,15 @@ export const ContactSection = () => {
           <form className="space-y-6 relative z-10" onSubmit={(e) => e.preventDefault()}>
             <div className="space-y-2">
                <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Họ và tên</label>
-               <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all" placeholder="Nguyễn Văn A" />
+               <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all outline-none" placeholder="Nguyễn Văn A" />
             </div>
             <div className="space-y-2">
                <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Email của bạn</label>
-               <input type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all" placeholder="email@example.com" />
+               <input type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all outline-none" placeholder="email@example.com" />
             </div>
             <div className="space-y-2">
                <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Lời nhắn</label>
-               <textarea rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all resize-none" placeholder="Bạn cần chúng tôi giúp gì?" />
+               <textarea rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all resize-none outline-none" placeholder="Bạn cần chúng tôi giúp gì?" />
             </div>
             <MeUButton className="w-full bg-blue-600 hover:bg-blue-700 py-5 rounded-2xl h-auto mt-4" showArrow>
               GỬI YÊU CẦU

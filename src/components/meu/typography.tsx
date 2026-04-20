@@ -7,7 +7,7 @@ interface TypographyProps extends React.HTMLAttributes<HTMLHeadingElement> {
 
 export const Headline = ({ children, className, ...props }: TypographyProps) => (
   <h1 
-    className={cn("text-4xl md:text-6xl font-extrabold tracking-tight text-foreground", className)} 
+    className={cn("text-4xl md:text-6xl font-extrabold tracking-tight text-foreground outline-none", className)} 
     {...props}
   >
     {children}
@@ -16,7 +16,7 @@ export const Headline = ({ children, className, ...props }: TypographyProps) => 
 
 export const H1 = ({ children, className, ...props }: TypographyProps) => (
   <h1 
-    className={cn("text-3xl md:text-5xl font-bold text-foreground", className)} 
+    className={cn("text-3xl md:text-5xl font-bold text-foreground outline-none", className)} 
     {...props}
   >
     {children}
@@ -25,7 +25,7 @@ export const H1 = ({ children, className, ...props }: TypographyProps) => (
 
 export const H2 = ({ children, className, ...props }: TypographyProps) => (
   <h2 
-    className={cn("text-2xl md:text-4xl font-bold text-foreground", className)} 
+    className={cn("text-2xl md:text-4xl font-bold text-foreground outline-none", className)} 
     {...props}
   >
     {children}
@@ -34,7 +34,7 @@ export const H2 = ({ children, className, ...props }: TypographyProps) => (
 
 export const H3 = ({ children, className, ...props }: TypographyProps) => (
   <h3 
-    className={cn("text-xl md:text-2xl font-semibold text-foreground", className)} 
+    className={cn("text-xl md:text-2xl font-semibold text-foreground outline-none", className)} 
     {...props}
   >
     {children}
