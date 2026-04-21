@@ -172,7 +172,7 @@ export default function AboutPage() {
 
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <a
-                  href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view?usp=drivesdk"
+                  href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-black font-bold hover:shadow-lg hover:shadow-primary/25 transition-all"

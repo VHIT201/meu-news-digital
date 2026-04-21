@@ -292,10 +292,15 @@ export default function HomePageClient() {
               </div>
 
               <div className="pt-4">
-                <button className="bg-[#00B4FF] hover:bg-[#009CE0] text-white rounded-full px-8 py-3 font-semibold shadow-lg shadow-[#00B4FF]/30 transition-all duration-300 flex items-center gap-2 text-sm uppercase tracking-wider">
+                <a 
+                  href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#00B4FF] hover:bg-[#009CE0] text-white rounded-full px-8 py-3 font-semibold shadow-lg shadow-[#00B4FF]/30 transition-all duration-300 flex items-center gap-2 text-sm uppercase tracking-wider w-fit"
+                >
                   Hồ sơ năng lực
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                </button>
+                </a>
               </div>
             </div>
             

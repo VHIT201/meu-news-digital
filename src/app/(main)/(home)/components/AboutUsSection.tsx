@@ -86,7 +86,7 @@ export const AboutUsSection = () => {
               }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view?usp=drivesdk"
+              href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view"
               target="_blank"
               className="inline-flex items-center justify-center px-10 py-4 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-black font-black shadow-xl shadow-primary/20"
             >
