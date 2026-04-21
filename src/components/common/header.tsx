@@ -49,9 +49,6 @@ export default function Header() {
             top: offsetPosition,
             behavior: "smooth"
           });
-          
-          // Update URL hash without jumping
-          window.history.pushState(null, "", href);
         }
       }
     } else {
@@ -118,24 +115,16 @@ export default function Header() {
               ? "px-1 py-1 rounded-full bg-white/70 border border-white/50 shadow-sm backdrop-blur-md"
               : "px-0 py-0 rounded-none bg-transparent border-transparent shadow-none"
           )}>
-            {navItems.map((link) => {
-               const isActive = pathname === "/" && typeof window !== "undefined" && window.location.hash === link.href;
-               return (
-                <Link
-                  key={link.href}
-                  href={pathname === "/" ? link.href : `/${link.href}`}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={cn(
-                    "relative px-4 py-2 rounded-full transition-all duration-300 text-[10px] font-bold tracking-widest uppercase",
-                    isActive 
-                        ? "text-blue-600 bg-blue-50" 
-                        : "text-slate-700 hover:text-blue-600 hover:bg-white/80"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {navItems.map((link) => (
+              <Link
+                key={link.href}
+                href={pathname === "/" ? link.href : `/${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="relative px-5 py-2 rounded-full transition-all duration-300 text-[10px] font-bold tracking-widest uppercase text-slate-700 hover:text-blue-600 hover:bg-white/80"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           {/* Right Section */}
