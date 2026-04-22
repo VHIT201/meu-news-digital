@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/hooks/use-sidebar';
+import { getAssetPath } from '@/lib/assets';
 import { useState } from 'react';
 
 import {
@@ -136,7 +137,7 @@ export function Sidebar() {
             <Link href="/dashboard" className="flex items-center space-x-1">
               {/* Put your company logo file in /public/logo.png or change the src below */}
               <Image
-                src="/images/logo.jpg"
+                src={getAssetPath("/images/logo.jpg")}
                 alt="SMEQ Logo"
                 width={170}
                 height={170}

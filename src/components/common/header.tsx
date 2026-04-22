@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { getAssetPath } from "@/lib/assets";
 
 const navItems = [
   { label: "GIẢI PHÁP", href: "#giai-phap" },
@@ -93,12 +94,12 @@ export default function Header() {
                   scrolled ? "scale-90" : "scale-100"
                 )}>
                   <Image 
-                    src="https://meu.com.vn/wp-content/uploads/2025/07/logo-meu-solutions-new-no-background.png" 
-                    alt="Logo" 
-                    width={160} 
-                    height={60} 
+                    src={getAssetPath("/images/ecommerce/me-u-solutions-logo0.png")} 
+                    alt="MeU Solutions Logo" 
+                    width={180} 
+                    height={70} 
                     className={cn(
-                        "w-auto h-10 md:h-12 object-contain transition-all duration-300",
+                        "w-auto h-12 md:h-14 object-contain transition-all duration-300",
                         !scrolled ? "brightness-110 saturate-150" : "brightness-100"
                     )}
                     priority

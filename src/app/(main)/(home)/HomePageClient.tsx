@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { MeUButton, VideoCaseStudy, StatCard, MeUFooter } from "@/components/meu";
 import { Calendar, Users, Building2, Send, MapPin, Phone, Mail } from "lucide-react";
+import { getAssetPath } from "@/lib/assets";
 
 const MEU_PARTNERS = [
   "https://meu.com.vn/wp-content/uploads/2025/07/anax-partner-02.png",
@@ -183,9 +184,9 @@ export default function HomePageClient() {
           {/* Featured Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
             {[
-              { title: "Mini zalo app y khoa Vạn Hạnh", img: "/images/zalo-mini/container15.png" },
-              { title: "Mini zalo app Noni4X", img: "/images/zalo-mini/container18.png" },
-              { title: "Mini zalo app cho phòng khám, bệnh viện", img: "/images/zalo-mini/container23.png" },
+              { title: "Mini zalo app y khoa Vạn Hạnh", img: getAssetPath("/images/zalo-mini/container15.png") },
+              { title: "Mini zalo app Noni4X", img: getAssetPath("/images/zalo-mini/container18.png") },
+              { title: "Mini zalo app cho phòng khám, bệnh viện", img: getAssetPath("/images/zalo-mini/container23.png") },
             ].map((card, i) => (
               <div key={i} className="group flex flex-col bg-[#F4F5F6] rounded-3xl p-4 md:p-5 transition-all duration-300 hover:bg-[#E5B642] hover:shadow-xl hover:shadow-[#E5B642]/20">
                 <div className="relative w-full aspect-square rounded-[1.5rem] overflow-hidden mb-5 bg-white transition-colors group-hover:bg-white/60">
@@ -216,22 +217,22 @@ export default function HomePageClient() {
               {
                 title: "Đặt lịch khám và quản lý lịch hẹn thông minh",
                 desc: "Thông báo lịch hẹn cho người dùng",
-                img: "/images/zalo-mini/container28.png",
+                img: getAssetPath("/images/zalo-mini/container28.png"),
               },
               {
                 title: "Sổ khám bệnh",
                 desc: "Lưu trữ toàn bộ lịch sử khám chữa bệnh của bạn ngay trong Zalo. Không cần mang theo giấy tờ, chỉ cần mở Mini Zalo App là xem được ngay: lịch sử khám, kết quả xét nghiệm, đơn thuốc, chẩn đoán và chỉ số sức khỏe. Dễ dàng tra cứu mọi lúc, mọi nơi.",
-                img: "/images/zalo-mini/container31.png",
+                img: getAssetPath("/images/zalo-mini/container31.png"),
               },
               {
                 title: "E-commerce bán hàng",
                 desc: "Mua sản phẩm nhanh chóng, tiện lợi chỉ với vài cú chạm. Thanh toán an toàn qua ZaloPay, nhận hàng tận nơi hoặc lấy tại cửa hàng – tất cả đều nằm gọn trong Mini Zalo App.",
-                img: "/images/zalo-mini/container34.png",
+                img: getAssetPath("/images/zalo-mini/container34.png"),
               },
               {
                 title: "Chức năng affiliate",
                 desc: "Trở thành cộng tác viên chỉ trong 30 giây. Chia sẻ link sản phẩm cá nhân ngay trong Zalo, giới thiệu cho bạn bè và nhận hoa hồng hấp dẫn mỗi khi có đơn hàng thành công – hoàn toàn tự động và minh bạch.",
-                img: "/images/zalo-mini/container37.png",
+                img: getAssetPath("/images/zalo-mini/container37.png"),
               }
             ].map((feat, i) => (
               <div key={i} className="flex flex-col">

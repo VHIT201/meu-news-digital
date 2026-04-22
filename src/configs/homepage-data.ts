@@ -22,6 +22,7 @@ import {
   Sponsor,
   CountdownConfig,
 } from "@/types/homepage";
+import { getAssetPath } from "@/lib/assets";
 
 // ============================================================================
 // HERO SECTION DATA
@@ -185,15 +186,15 @@ export const galleryData = {
   title: "Hành Ảnh Chương Trình",
   subtitle: "Những khoảnh khắc đáng nhớ từ các chương trình trước",
   images: [
-    { id: 1, src: "/images/gallery/gallery-1.jpg", alt: "Hình ảnh sự kiện 1", title: "Lễ khai mạc" },
-    { id: 2, src: "/images/gallery/gallery-2.jpg", alt: "Hình ảnh sự kiện 2", title: "Buổi hội thảo" },
-    { id: 3, src: "/images/gallery/gallery-3.jpg", alt: "Hình ảnh sự kiện 3", title: "Trao giải thưởng" },
-    { id: 4, src: "/images/gallery/gallery-4.jpg", alt: "Hình ảnh sự kiện 4", title: "Networking" },
-    { id: 5, src: "/images/gallery/gallery-5.jpg", alt: "Hình ảnh sự kiện 5", title: "Workshop" },
-    { id: 6, src: "/images/gallery/gallery-6.jpg", alt: "Hình ảnh sự kiện 6", title: "Gala Dinner" },
-    { id: 7, src: "/images/gallery/gallery-7.jpg", alt: "Hình ảnh sự kiện 7", title: "Hội thảo chuyên đề" },
-    { id: 8, src: "/images/gallery/gallery-8.jpg", alt: "Hình ảnh sự kiện 8", title: "Giao lưu" },
-    { id: 9, src: "/images/gallery/gallery-9.jpg", alt: "Hình ảnh sự kiện 9", title: "Lễ bế mạc" },
+    { id: 1, src: getAssetPath("/images/gallery/gallery-1.jpg"), alt: "Hình ảnh sự kiện 1", title: "Lễ khai mạc" },
+    { id: 2, src: getAssetPath("/images/gallery/gallery-2.jpg"), alt: "Hình ảnh sự kiện 2", title: "Buổi hội thảo" },
+    { id: 3, src: getAssetPath("/images/gallery/gallery-3.jpg"), alt: "Hình ảnh sự kiện 3", title: "Trao giải thưởng" },
+    { id: 4, src: getAssetPath("/images/gallery/gallery-4.jpg"), alt: "Hình ảnh sự kiện 4", title: "Networking" },
+    { id: 5, src: getAssetPath("/images/gallery/gallery-5.jpg"), alt: "Hình ảnh sự kiện 5", title: "Workshop" },
+    { id: 6, src: getAssetPath("/images/gallery/gallery-6.jpg"), alt: "Hình ảnh sự kiện 6", title: "Gala Dinner" },
+    { id: 7, src: getAssetPath("/images/gallery/gallery-7.jpg"), alt: "Hình ảnh sự kiện 7", title: "Hội thảo chuyên đề" },
+    { id: 8, src: getAssetPath("/images/gallery/gallery-8.jpg"), alt: "Hình ảnh sự kiện 8", title: "Giao lưu" },
+    { id: 9, src: getAssetPath("/images/gallery/gallery-9.jpg"), alt: "Hình ảnh sự kiện 9", title: "Lễ bế mạc" },
   ] as GalleryImage[],
 };
 
@@ -210,14 +211,14 @@ export const speakersData = {
       name: "Ông Nguyễn Văn A",
       position: "CEO",
       company: "Công ty ABC",
-      avatar: "/images/speakers/speaker-1.jpg",
+      avatar: getAssetPath("/images/speakers/speaker-1.jpg"),
     },
     {
       id: 2,
       name: "Bà Trần Thị B",
       position: "Chủ tịch HĐQT",
       company: "Tập đoàn XYZ",
-      avatar: "/images/speakers/speaker-2.jpg",
+      avatar: getAssetPath("/images/speakers/speaker-2.jpg"),
     },
     // Add more speakers as needed
   ] as Speaker[],
@@ -236,14 +237,14 @@ export const advisoryBoardData = {
       name: "Ông Nguyễn Minh A",
       position: "Cố vấn cao cấp",
       company: "Ex-CEO ABC Corp",
-      avatar: "/images/advisors/advisor-1.jpg",
+      avatar: getAssetPath("/images/advisors/advisor-1.jpg"),
     },
     {
       id: 2,
       name: "Bà Trần Thu B",
       position: "Chuyên gia tài chính",
       company: "CFO XYZ Group",
-      avatar: "/images/advisors/advisor-2.jpg",
+      avatar: getAssetPath("/images/advisors/advisor-2.jpg"),
     },
     // Add more advisors as needed
   ] as Speaker[],
@@ -258,12 +259,12 @@ export const sponsorsData = {
   subtitle: "Những đối tác tin cậy đồng hành cùng chương trình",
   year: "2026",
   sponsors: [
-    { id: 1, name: "VCCI-JP", logo: "/images/sponsors/vcci-jp.png", tier: "platinum" as const },
-    { id: 2, name: "Seaplanes", logo: "/images/sponsors/seaplanes.png", tier: "platinum" as const },
-    { id: 3, name: "SELF-JP", logo: "/images/sponsors/self-jp.png", tier: "platinum" as const },
-    { id: 4, name: "VCCI", logo: "/images/sponsors/vcci.png", tier: "platinum" as const },
-    { id: 5, name: "Lạc Hồng University", logo: "/images/sponsors/lhun.png", tier: "gold" as const },
-    { id: 6, name: "Ngân hàng", logo: "/images/sponsors/bank.png", tier: "gold" as const },
+    { id: 1, name: "VCCI-JP", logo: getAssetPath("/images/sponsors/vcci-jp.png"), tier: "platinum" as const },
+    { id: 2, name: "Seaplanes", logo: getAssetPath("/images/sponsors/seaplanes.png"), tier: "platinum" as const },
+    { id: 3, name: "SELF-JP", logo: getAssetPath("/images/sponsors/self-jp.png"), tier: "platinum" as const },
+    { id: 4, name: "VCCI", logo: getAssetPath("/images/sponsors/vcci.png"), tier: "platinum" as const },
+    { id: 5, name: "Lạc Hồng University", logo: getAssetPath("/images/sponsors/lhun.png"), tier: "gold" as const },
+    { id: 6, name: "Ngân hàng", logo: getAssetPath("/images/sponsors/bank.png"), tier: "gold" as const },
     // Add more sponsors as needed
   ] as Sponsor[],
 };

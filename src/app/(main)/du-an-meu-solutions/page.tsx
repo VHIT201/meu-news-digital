@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { Headline, Subtext, MeUButton } from "@/components/meu";
 import { CheckCircle2, Send, MapPin, Phone, Mail } from "lucide-react";
+import { getAssetPath } from "@/lib/assets";
 
 export default function DuAnMeUSolutionsPage() {
   return (
@@ -32,9 +33,9 @@ export default function DuAnMeUSolutionsPage() {
           {/* Featured Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
             {[
-              { title: "Y khoa Vạn Hạnh", img: "/images/zalo-mini/container15.png" },
-              { title: "Mini Zalo App Noni4X", img: "/images/zalo-mini/container18.png" },
-              { title: "Cho phòng khám, Bệnh viện", img: "/images/zalo-mini/container23.png" },
+              { title: "Y khoa Vạn Hạnh", img: getAssetPath("/images/zalo-mini/container15.png") },
+              { title: "Mini Zalo App Noni4X", img: getAssetPath("/images/zalo-mini/container18.png") },
+              { title: "Cho phòng khám, Bệnh viện", img: getAssetPath("/images/zalo-mini/container23.png") },
             ].map((card, i) => (
               <div key={i} className="group relative h-[400px] rounded-3xl overflow-hidden cursor-pointer border border-white/10 shadow-2xl">
                 <Image 
@@ -62,13 +63,13 @@ export default function DuAnMeUSolutionsPage() {
         </div>
         <div className="flex overflow-hidden">
           <div className="flex animate-[pulse_10s_ease-in-out_infinite] gap-12 items-center opacity-70 whitespace-nowrap min-w-full justify-around px-8">
-            <Image src="/images/zalo-mini/khoa-h-c-v-c-ng-ngh0.png" alt="Partner 1" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/sovereign-solutions0.png" alt="Partner 2" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/thang-long-real-group0.png" alt="Partner 3" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/be-n-n-t-ng-a-d-ch-v0.png" alt="Partner 4" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/pragma0.png" alt="Partner 5" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/sapatco0.png" alt="Partner 6" width={120} height={40} className="object-contain" />
-            <Image src="/images/zalo-mini/mlc-medochemie0.png" alt="Partner 7" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/khoa-h-c-v-c-ng-ngh0.png")} alt="Partner 1" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/sovereign-solutions0.png")} alt="Partner 2" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/thang-long-real-group0.png")} alt="Partner 3" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/be-n-n-t-ng-a-d-ch-v0.png")} alt="Partner 4" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/pragma0.png")} alt="Partner 5" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/sapatco0.png")} alt="Partner 6" width={120} height={40} className="object-contain" />
+            <Image src={getAssetPath("/images/zalo-mini/mlc-medochemie0.png")} alt="Partner 7" width={120} height={40} className="object-contain" />
           </div>
         </div>
       </section>
@@ -80,25 +81,25 @@ export default function DuAnMeUSolutionsPage() {
             {
               title: "Đặt lịch khám và quản lý lịch hẹn thông minh",
               desc: "Thông báo lịch hẹn cho người dùng một cách tự động và tối ưu, giúp phòng khám giảm thiểu tỷ lệ hủy lịch và tăng doanh thu.",
-              img: "/images/zalo-mini/container28.png",
+              img: getAssetPath("/images/zalo-mini/container28.png"),
               reverse: false
             },
             {
               title: "Sổ khám bệnh điện tử",
               desc: "Lưu trữ toàn bộ lịch sử khám chữa bệnh của bạn ngay trong Zalo. Không cần mang theo giấy tờ, chỉ cần mở Mini Zalo App là xem được ngay: lịch sử khám, kết quả xét nghiệm, đơn thuốc, chẩn đoán và chỉ số sức khỏe. Dễ dàng tra cứu mọi lúc, mọi nơi.",
-              img: "/images/zalo-mini/container31.png",
+              img: getAssetPath("/images/zalo-mini/container31.png"),
               reverse: true
             },
             {
               title: "E-commerce bán hàng",
               desc: "Mua sản phẩm nhanh chóng, tiện lợi chỉ với vài cú chạm. Thanh toán an toàn qua ZaloPay, nhận hàng tận nơi hoặc lấy tại cửa hàng – tất cả đều nằm gọn trong Mini Zalo App.",
-              img: "/images/zalo-mini/container34.png",
+              img: getAssetPath("/images/zalo-mini/container34.png"),
               reverse: false
             },
             {
               title: "Chức năng Affiliate",
               desc: "Trở thành cộng tác viên chỉ trong 30 giây. Chia sẻ link sản phẩm cá nhân ngay trong Zalo, giới thiệu cho bạn bè và nhận hoa hồng hấp dẫn mỗi khi có đơn hàng thành công – hoàn toàn tự động và minh bạch.",
-              img: "/images/zalo-mini/container37.png",
+              img: getAssetPath("/images/zalo-mini/container37.png"),
               reverse: true
             }
           ].map((feat, i) => (
