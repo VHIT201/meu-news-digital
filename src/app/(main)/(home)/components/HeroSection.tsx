@@ -221,7 +221,7 @@ export function HeroSection() {
               className="lg:col-span-7 xl:col-span-8 relative aspect-video rounded-[2.5rem] overflow-hidden border border-white/10 bg-black/40 backdrop-blur-sm shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] group"
             >
               <iframe
-                src="https://www.youtube.com/embed/0dMxTyWee-o"
+                src="https://drive.google.com/file/d/1WcFRin3mB8ynJqse7JWkWdXt8k1T_XrZ/preview"
                 className="absolute inset-0 w-full h-full border-none"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen

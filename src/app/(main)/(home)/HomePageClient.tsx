@@ -77,10 +77,8 @@ export default function HomePageClient() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-8 animate-in fade-in slide-in-from-left-8 duration-1000 delay-200 flex flex-col">
               <VideoCaseStudy 
-                title="MINI ZALO APP CASE STUDY"
-                category="Y KHOA VẠN HẠNH"
-                thumbnailUrl="/images/zalo-mini/rectangle-2.png"
                 className="flex-1 w-full h-full object-cover"
+                videoUrl="https://drive.google.com/file/d/1WcFRin3mB8ynJqse7JWkWdXt8k1T_XrZ/preview"
               />
             </div>
             
