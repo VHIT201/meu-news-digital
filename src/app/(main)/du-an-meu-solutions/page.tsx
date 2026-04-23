@@ -3,6 +3,19 @@ import Image from "next/image";
 import { Headline, Subtext, MeUButton } from "@/components/meu";
 import { CheckCircle2, Send, MapPin, Phone, Mail } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
+import { generateSEOMetadata } from "@/lib/metadata";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return generateSEOMetadata({
+    title: "Giải pháp Zalo Mini App | MeU Solutions",
+    description: "Nền tảng hợp nhất xu hướng chuyển đổi số 4.0 với Zalo Mini App. Ứng dụng của bạn, ngay trong Zalo.",
+    image: "/zalo-seo.png",
+    url: "/du-an-meu-solutions",
+    type: "website",
+    keywords: ["Zalo Mini App", "MeU Solutions", "chuyển đổi số", "Mini App"],
+  });
+}
 
 export default function DuAnMeUSolutionsPage() {
   return (
