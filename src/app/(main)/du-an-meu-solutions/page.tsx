@@ -139,11 +139,11 @@ export default function DuAnMeUSolutionsPage() {
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Đơn vị hàng đầu trong việc <br />
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
+                Đơn vị hàng đầu trong việc <br className="hidden md:block" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">kiểm thử và phát triển</span>
               </h2>
-              <p className="text-xl text-gray-400">
+              <p className="text-lg md:text-xl text-gray-400 break-words">
                 MeU Solutions mang đến sự đổi mới để cung cấp các giải pháp
                 phù hợp cho khách hàng với kết quả vượt trội. Chúng tôi tự hào
                 là sự đảm bảo thành công cho dự án của bạn.

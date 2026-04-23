@@ -265,12 +265,12 @@ export default function HomePageClient() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 md:mb-20">
             {/* Left Column */}
             <div className="space-y-8">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight text-[#0066FF]">
-                Đơn vị hàng đầu <br />
-                trong việc kiểm thử <br />
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight text-[#0066FF]">
+                Đơn vị hàng đầu <br className="hidden md:block" />
+                trong việc kiểm thử <br className="hidden md:block" />
                 và phát triển
               </h2>
-              <p className="text-lg text-[#3B82F6] max-w-md leading-relaxed font-medium">
+              <p className="text-base md:text-lg text-[#3B82F6] max-w-md leading-relaxed font-medium break-words">
                 MeU Solutions mang đến sự đổi mới để cung cấp
                 các giải pháp phù hợp cho khách hàng với kết quả
                 vượt trội. Chúng tôi tự hào là sự đảm bảo thành

@@ -38,13 +38,13 @@ export const AboutUsSection = () => {
             <div className="inline-flex items-center gap-2 px-6 py-2 mb-6 text-xs font-black tracking-[0.2em] text-primary uppercase bg-primary/10 rounded-xl">
               About Our Vision
             </div>
-            <h2 className="text-3xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tighter">
-              Đơn vị hàng đầu trong việc <br />
+            <h2 className="text-2xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tighter">
+              Đơn vị hàng đầu trong việc <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-primary/60 italic pr-2">
                 kiểm thử & phát triển
               </span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed font-medium">
+            <p className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed font-medium break-words">
               MeU Solutions mang đến sự đổi mới để cung cấp các giải pháp phù
               hợp cho khách hàng với kết quả vượt trội. Chúng tôi tự hào là sự
               đảm bảo thành công cho dự án của bạn.
