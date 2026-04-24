@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { getAssetPath } from "@/lib/assets";
+
 
 const featuredProjects = [
   {
@@ -102,7 +104,7 @@ export const ProjectsSection = () => {
               {/* Image Container */}
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src={project.preview}
+                  src={getAssetPath(project.preview)}
                   alt={project.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"

@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
+
 
 const partners = [
   {
@@ -119,7 +121,7 @@ export const PartnersSection = () => {
                   <div className="group/card relative h-32 w-72 flex items-center justify-center p-8 bg-card/40 backdrop-blur-xl rounded-[2rem] border border-white/10 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] hover:bg-primary transition-all duration-500">
                     <div className="relative h-full w-full transition-all duration-500">
                       <Image
-                        src={partner.logo}
+                        src={getAssetPath(partner.logo)}
                         alt={partner.name}
                         fill
                         className="object-contain"

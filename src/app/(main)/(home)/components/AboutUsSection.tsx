@@ -9,6 +9,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
+
 
 const stats = [
   { label: "Năm thành lập", value: "8+", icon: History },
@@ -105,7 +107,7 @@ export const AboutUsSection = () => {
             <div className="p-2 bg-gradient-to-br from-primary/60 via-primary/30 to-transparent rounded-[3rem] shadow-2xl">
               <div className="aspect-square relative rounded-[2.5rem] overflow-hidden bg-background/50 backdrop-blur-sm">
                 <Image
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
+                  src={getAssetPath("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000")}
                   alt="MeU Solutions Team"
                   fill
                   className="object-cover brightness-90 hover:scale-105 transition-all duration-1000"

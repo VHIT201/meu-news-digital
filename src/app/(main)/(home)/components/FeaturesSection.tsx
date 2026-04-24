@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
+
 import { Users, Maximize2, X, Mail, Activity, Wallet } from "lucide-react";
 
 const features = [
@@ -113,7 +115,7 @@ export const FeaturesSection = () => {
                   <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border-2 border-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] bg-white/5 backdrop-blur-md p-1">
                     <div className="relative h-full w-full rounded-[2.3rem] overflow-hidden bg-black/40">
                       <Image
-                        src={item.image}
+                        src={getAssetPath(item.image)}
                         alt={item.title}
                         fill
                         className="object-contain p-1 brightness-100"
@@ -186,7 +188,7 @@ export const FeaturesSection = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={selectedImg}
+                src={getAssetPath(selectedImg)}
                 alt="Preview"
                 fill
                 className="object-contain p-8"

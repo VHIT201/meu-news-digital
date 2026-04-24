@@ -6,7 +6,9 @@
  */
 
 import { generateSEOMetadata } from '@/lib/metadata';
+import { getAssetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
+
 
 // ============================================
 // Example 1: Root Layout (Default Site Settings)
@@ -44,7 +46,8 @@ export async function generateMetadata3(): Promise<Metadata> {
   const post = { 
     title: 'Bài viết mới nhất',
     description: 'Nội dung bài viết...',
-    image: '/uploads/post-image.jpg'
+    image: getAssetPath('/uploads/post-image.jpg')
+
   };
   
   return generateSEOMetadata({
@@ -94,7 +97,8 @@ export async function generateMetadata6(): Promise<Metadata> {
   const program = {
     name: 'Chương trình CEO Xuất sắc 2026',
     description: 'Khóa đào tạo CEO chuyên nghiệp',
-    image: '/uploads/program-banner.jpg'
+    image: getAssetPath('/uploads/program-banner.jpg')
+
   };
   
   return generateSEOMetadata({

@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
 import { constructMetadata } from './seo';
+import { getAssetPath } from './assets';
 
-const DEFAULT_SOCIAL_IMAGE = '/zalo-seo.png';
+
+const DEFAULT_SOCIAL_IMAGE = getAssetPath('/zalo-seo.png');
+
 
 export async function generateSEOMetadata(options?: {
   title?: string;

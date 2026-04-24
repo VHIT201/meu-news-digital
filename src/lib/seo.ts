@@ -1,5 +1,7 @@
 import { Metadata, Viewport } from "next";
 import baseConfig from "@/configs/base";
+import { getAssetPath } from "./assets";
+
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
 export const SITE_NAME = "MeU Solutions - Zalo Mini App";
@@ -46,7 +48,7 @@ interface SeoProps {
 export function constructMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
-  image = "/zalo-seo.png",
+  image = getAssetPath("/zalo-seo.png"),
   url = "",
   type = "website",
   keywords = [],
@@ -80,11 +82,11 @@ export function constructMetadata({
         ? siteFavicon.startsWith("http")
           ? siteFavicon
           : `${baseConfig.imageDomain}/${siteFavicon}`
-        : "/imgs/meu-logo.png",
-      apple: "/imgs/meu-logo.png",
+        : getAssetPath("/imgs/meu-logo.png"),
+      apple: getAssetPath("/imgs/meu-logo.png"),
     },
 
-    manifest: "/manifest.json",
+    manifest: getAssetPath("/manifest.json"),
 
     robots: {
       index: !noIndex,

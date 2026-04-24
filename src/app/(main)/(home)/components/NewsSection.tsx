@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar, User, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { getAssetPath } from "@/lib/assets";
+
 
 const news = [
   {
@@ -117,7 +119,7 @@ export const NewsSection = () => {
               {/* Image Container */}
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
-                  src={item.image}
+                  src={getAssetPath(item.image)}
                   alt={item.title}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
