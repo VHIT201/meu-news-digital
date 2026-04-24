@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { constructMetadata } from './seo';
 
-const DEFAULT_SOCIAL_IMAGE = '/ecommerce-seo.png';
+const DEFAULT_SOCIAL_IMAGE = '/zalo-seo.png';
 
 export async function generateSEOMetadata(options?: {
   title?: string;

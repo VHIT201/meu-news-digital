@@ -46,7 +46,7 @@ interface SeoProps {
 export function constructMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
-  image = "/ecommerce-seo.png",
+  image = "/zalo-seo.png",
   url = "",
   type = "website",
   keywords = [],
