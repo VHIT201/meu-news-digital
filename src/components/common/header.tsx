@@ -94,7 +94,7 @@ export default function Header() {
                   scrolled ? "scale-90" : "scale-100"
                 )}>
                   <Image 
-                    src={getAssetPath("/images/ecommerce/me-u-solutions-logo0.png")} 
+                    src={getAssetPath("/images/zalo-mini/me-u-solutions-logo0.png")} 
                     alt="MeU Solutions Logo" 
                     width={180} 
                     height={70} 
