@@ -143,7 +143,7 @@ export default function HomePageClient() {
                 className="flex-shrink-0 bg-white rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-lg shadow-blue-500/5 hover:shadow-xl hover:shadow-blue-500/15 flex items-center justify-center border border-gray-100 w-[160px] h-[80px] md:w-[288px] md:h-[128px] transition-all hover:-translate-y-1"
               >
                 <Image 
-                  src={imgUrl} 
+                  src={getAssetPath(imgUrl)} 
                   alt={`Đối tác ${i}`} 
                   width={288} 
                   height={128} 
@@ -307,7 +307,7 @@ export default function HomePageClient() {
             <div className="relative flex justify-center lg:justify-end">
               <div className="rounded-2xl overflow-hidden shadow-2xl w-full max-w-[616px] h-[460px] relative">
                 <Image 
-                  src="/images/zalo-mini/about.jpg"
+                  src={getAssetPath("/images/zalo-mini/about.jpg")}
                   alt="About Us"
                   width={616}
                   height={460}

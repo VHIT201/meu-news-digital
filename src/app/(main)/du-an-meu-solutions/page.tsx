@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateSEOMetadata({
     title: "Giải pháp Zalo Mini App | MeU Solutions",
     description: "Nền tảng hợp nhất xu hướng chuyển đổi số 4.0 với Zalo Mini App. Ứng dụng của bạn, ngay trong Zalo.",
-    image: getAssetPath("/zalo-seo.png"),
+    image: getAssetPath("/images/zalo-mini/zalo-seo.png"),
     url: "/du-an-meu-solutions",
     type: "website",
     keywords: ["Zalo Mini App", "MeU Solutions", "chuyển đổi số", "Mini App"],

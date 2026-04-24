@@ -3,7 +3,7 @@ import { constructMetadata } from './seo';
 import { getAssetPath } from './assets';
 
 
-const DEFAULT_SOCIAL_IMAGE = getAssetPath('/zalo-seo.png');
+const DEFAULT_SOCIAL_IMAGE = getAssetPath('/images/zalo-mini/zalo-seo.png');
 
 
 export async function generateSEOMetadata(options?: {

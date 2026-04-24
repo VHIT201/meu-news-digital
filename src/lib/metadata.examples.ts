@@ -17,7 +17,7 @@ import type { Metadata } from 'next';
 export async function generateMetadata1(): Promise<Metadata> {
   return generateSEOMetadata();
   // Uses: site_name, seo_description, site_favicon from API
-  // Uses: /og-image.png as default social image
+  // Uses: /images/zalo-mini/zalo-seo.png as default social image
 }
 
 // ============================================
@@ -30,7 +30,7 @@ export async function generateMetadata2(): Promise<Metadata> {
     description: 'Tìm hiểu về chương trình đào tạo CEO VCCI'
   });
   // Site settings (favicon) auto-loaded from API
-  // Social image defaults to /og-image.png
+  // Social image defaults to /images/zalo-mini/zalo-seo.png
 }
 
 // ============================================
@@ -114,7 +114,7 @@ export async function generateMetadata6(): Promise<Metadata> {
 // Key Benefits:
 // ============================================
 // ✅ Auto-fetches site_name, seo_description, site_favicon from API
-// ✅ Uses stable default social image: /og-image.png
+// ✅ Uses stable default social image: /images/zalo-mini/zalo-seo.png
 // ✅ Consistent SEO across all pages with site settings
 // ✅ Fallback to default values if API fails
 // ✅ Override any field as needed per page
@@ -128,4 +128,4 @@ export async function generateMetadata6(): Promise<Metadata> {
 // - seo_description: Default meta description
 // - seo_title: SEO title override
 // - site_favicon: Favicon URL
-// - social image: /og-image.png by default, or custom via options.image
+// - social image: /images/zalo-mini/zalo-seo.png by default, or custom via options.image
