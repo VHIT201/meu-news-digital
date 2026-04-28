@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { MeUButton, VideoCaseStudy, StatCard, MeUFooter } from "@/components/meu";
-import { Calendar, Users, Building2, Send, MapPin, Phone, Mail } from "lucide-react";
+import { Calendar, Users, Building2, Send, MapPin, Phone, Mail, Loader2 } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
+import { useToast } from "@/hooks/use-toast";
 
 const MEU_PARTNERS = [
   "https://meu.com.vn/wp-content/uploads/2025/07/anax-partner-02.png",
@@ -33,6 +34,89 @@ const MEU_PARTNERS = [
 ];
 
 export default function HomePageClient() {
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+
+    full_name: "",
+    phone_number: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.full_name || !formData.phone_number || !formData.message) {
+      toast({
+        title: "Thiếu thông tin",
+        description: "Vui lòng điền đầy đủ các trường bắt buộc (*)",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://giangvien.org/ceovcci-backend";
+      const response = await fetch(`${baseUrl}/api/v1.0/ticket`, {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          website: "zalo-mini-app",
+          full_name: formData.full_name,
+
+          phone_number: formData.phone_number,
+          email: formData.email,
+          message: formData.message,
+          status: "New",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Gửi yêu cầu thất bại");
+      }
+
+      setSubmitted(true);
+      toast({
+        title: "Gửi thành công!",
+        description: "Chúng tôi sẽ liên hệ với bạn sớm nhất có thể.",
+      });
+
+
+      // Reset form
+      setFormData({
+        full_name: "",
+        phone_number: "",
+        email: "",
+        message: "",
+      });
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Đã có lỗi xảy ra, vui lòng thử lại sau.";
+      toast({
+        title: "Lỗi",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="homepage font-sans bg-white text-gray-900 selection:bg-blue-500/20 overflow-hidden">
       
@@ -402,52 +486,106 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Right Column: Form Card */}
             <div className="relative">
-              <div className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white relative z-10">
-                <form className="space-y-8">
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Họ và tên</label>
-                    <input 
-                      type="text" 
-                      placeholder="Nguyễn Văn A"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
-                    />
+              {submitted ? (
+                <div className="bg-white p-12 md:p-16 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white relative z-10 text-center space-y-6 animate-in fade-in zoom-in duration-500">
+                  <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-100">
+                    <svg className="w-10 h-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
                   </div>
-                  
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Số điện thoại</label>
-                    <input 
-                      type="text" 
-                      placeholder="0901 234 567"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Email</label>
-                    <input 
-                      type="email" 
-                      placeholder="name@company.com"
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Câu hỏi hoặc yêu cầu</label>
-                    <textarea 
-                      rows={4}
-                      placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
-                      className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none font-medium outline-none"
-                    />
-                  </div>
-
-                  <button type="button" className="w-full bg-gradient-to-r from-[#0066FF] to-[#00D1FF] hover:opacity-90 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-lg shadow-blue-500/25 text-lg outline-none">
-                    Gửi yêu cầu
-                    <Send className="w-6 h-6" />
+                  <h3 className="text-3xl font-bold text-gray-900">Cảm ơn bạn!</h3>
+                  <p className="text-gray-500 text-lg leading-relaxed">
+                    Yêu cầu của bạn đã được gửi thành công. <br />
+                    Chúng tôi sẽ liên hệ lại sớm nhất.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="text-blue-600 hover:text-blue-700 font-bold transition-all pt-4 flex items-center justify-center gap-2 mx-auto uppercase tracking-wider text-sm"
+                  >
+                    Gửi yêu cầu khác
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                   </button>
-                </form>
-              </div>
+                </div>
+              ) : (
+                <div className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white relative z-10">
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Họ và tên *</label>
+                      <input 
+                        type="text" 
+                        name="full_name"
+                        value={formData.full_name}
+                        onChange={handleChange}
+                        placeholder="Nguyễn Văn A"
+                        required
+                        disabled={loading}
+                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
+                      />
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Số điện thoại *</label>
+                      <input 
+                        type="text" 
+                        name="phone_number"
+                        value={formData.phone_number}
+                        onChange={handleChange}
+                        placeholder="0901 234 567"
+                        required
+                        disabled={loading}
+                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Email</label>
+                      <input 
+                        type="email" 
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="name@company.com"
+                        disabled={loading}
+                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Câu hỏi hoặc yêu cầu *</label>
+                      <textarea 
+                        name="message"
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
+                        required
+                        disabled={loading}
+                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none font-medium outline-none disabled:opacity-50"
+                      />
+                    </div>
+
+                    <button 
+                      type="submit" 
+                      disabled={loading}
+                      className="w-full bg-gradient-to-r from-[#0066FF] to-[#00D1FF] hover:opacity-90 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-lg shadow-blue-500/25 text-lg outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {loading ? (
+                        <>
+                          Đang gửi...
+                          <Loader2 className="w-6 h-6 animate-spin" />
+                        </>
+                      ) : (
+                        <>
+                          Gửi yêu cầu
+                          <Send className="w-6 h-6" />
+                        </>
+                      )}
+                    </button>
+                  </form>
+                </div>
+              )}
+
               
               {/* Subtle background blob for the card */}
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-yellow-50 rounded-full blur-3xl opacity-50 -z-10" />

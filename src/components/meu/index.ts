@@ -7,3 +7,5 @@ export * from "./info-section";
 export * from "./partner-section";
 export * from "./contact-section";
 export * from "./footer";
+export * from "./MeUContactForm";
+

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { Headline, Subtext, MeUButton } from "@/components/meu";
-import { CheckCircle2, Send, MapPin, Phone, Mail } from "lucide-react";
+import { Headline, Subtext, MeUButton, MeUContactForm } from "@/components/meu";
+import { CheckCircle2, MapPin, Phone, Mail } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
 import { generateSEOMetadata } from "@/lib/metadata";
 import { Metadata } from "next";
@@ -247,51 +247,8 @@ export default function DuAnMeUSolutionsPage() {
               ))}
             </div>
 
-            {/* Contact Form */}
             <div className="lg:col-span-3">
-              <form className="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl space-y-6 backdrop-blur-sm">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-300">Họ và tên</label>
-                    <input 
-                      type="text" 
-                      placeholder="Nguyễn Văn A"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-300">Số điện thoại</label>
-                    <input 
-                      type="text" 
-                      placeholder="0901 234 567"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none"
-                    />
-                  </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-300">Email</label>
-                  <input 
-                    type="email" 
-                    placeholder="name@company.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-300">Câu hỏi hoặc yêu cầu</label>
-                  <textarea 
-                    rows={4}
-                    placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none outline-none"
-                  ></textarea>
-                </div>
-
-                <button type="button" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition-colors outline-none">
-                  Gửi yêu cầu
-                  <Send className="w-5 h-5" />
-                </button>
-              </form>
+              <MeUContactForm />
             </div>
           </div>
         </div>
