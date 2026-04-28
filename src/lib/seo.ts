@@ -6,7 +6,8 @@ import { getAssetPath } from "./assets";
 // ─── Site-wide constants ────────────────────────────────────────────────────
 export const SITE_NAME = "MeU Solutions - Zalo Mini App";
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn"
+  (process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn").replace(/\/$/, "") + 
+  (process.env.NEXT_PUBLIC_BASE_PATH || "")
 ).replace(/\/$/, "");
 export const TWITTER_HANDLE = "@meusolutions";
 

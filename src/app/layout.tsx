@@ -7,7 +7,7 @@ import { Toaster } from "@components/ui/toaster";
 import { generateSEOMetadata } from "@/lib/metadata";
 import { DEFAULT_VIEWPORT } from "@/lib/seo";
 // import Header from "@/components/common/header";
-// import Footer from "@/components/common/footer";
+
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["vietnamese"],
@@ -58,7 +58,7 @@ export default function RootLayout({
               },
             }}
           />
-          {/* <Footer /> */}
+
         </Providers>
       </body>
     </html>

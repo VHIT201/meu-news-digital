@@ -26,15 +26,15 @@ export const MeUFooter = () => {
               Chúng tôi là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
             </p>
             <div className="flex gap-4">
-              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+              <a href="https://www.facebook.com/meusolutions" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
                 <Facebook size={18} />
-              </Link>
-              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+              </a>
+              <a href="https://www.youtube.com/@meusolutions857?si=OZAo_IGIUSd6uHeN" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
                 <Youtube size={18} />
-              </Link>
-              <Link href="#" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+              </a>
+              <a href="https://www.linkedin.com/company/meu-solutions" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
                 <Linkedin size={18} />
-              </Link>
+              </a>
             </div>
           </div>
 
