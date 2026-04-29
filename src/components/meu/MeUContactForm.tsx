@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Send, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export function MeUContactForm() {
   const { toast } = useToast();
@@ -36,7 +37,7 @@ export function MeUContactForm() {
 
     setLoading(true);
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://giangvien.org/ceovcci-backend";
+      const baseUrl = getApiBaseUrl();
       const response = await fetch(`${baseUrl}/api/v1.0/ticket`, {
         method: "POST",
         headers: {
