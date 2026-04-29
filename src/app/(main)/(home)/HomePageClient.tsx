@@ -6,7 +6,6 @@ import { MeUButton, VideoCaseStudy, StatCard, MeUFooter } from "@/components/meu
 import { Calendar, Users, Building2, Send, MapPin, Phone, Mail, Loader2 } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
 import { useToast } from "@/hooks/use-toast";
-import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const MEU_PARTNERS = [
   "https://meu.com.vn/wp-content/uploads/2025/07/anax-partner-02.png",
@@ -67,7 +66,7 @@ export default function HomePageClient() {
 
     setLoading(true);
     try {
-      const baseUrl = getApiBaseUrl();
+      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://giangvien.org/ceovcci-backend";
       const response = await fetch(`${baseUrl}/api/v1.0/ticket`, {
 
         method: "POST",
