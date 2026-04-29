@@ -5,10 +5,22 @@ import { getAssetPath } from "./assets";
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
 export const SITE_NAME = "MeU Solutions - Zalo Mini App";
+// SITE_URL = full URL including base path. NEXT_PUBLIC_FRONTEND_URL should already
+// include the base path on production (e.g. https://meucorp.com/zalo-mini-app).
+// Do NOT append NEXT_PUBLIC_BASE_PATH again to avoid duplication.
 export const SITE_URL = (
-  (process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn").replace(/\/$/, "") + 
-  (process.env.NEXT_PUBLIC_BASE_PATH || "")
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn"
 ).replace(/\/$/, "");
+
+// Origin-only URL (domain without base path) for constructing absolute asset URLs
+// since getAssetPath() already prepends BASE_PATH.
+const SITE_ORIGIN = (() => {
+  try {
+    return new URL(SITE_URL).origin;
+  } catch {
+    return SITE_URL;
+  }
+})();
 export const TWITTER_HANDLE = "@meusolutions";
 
 export const DEFAULT_VIEWPORT: Viewport = {
@@ -57,12 +69,19 @@ export function constructMetadata({
   siteFavicon,
 }: SeoProps): Metadata {
   const baseUrl = SITE_URL;
+
+  // Build absolute image URL.
+  // If image comes from getAssetPath(), it already has BASE_PATH prepended
+  // (e.g. "/zalo-mini-app/images/..."), so we use SITE_ORIGIN (domain only)
+  // to avoid duplicating the base path.
   const imageUrl = image.startsWith("http")
     ? image
     : image.startsWith("/")
-      ? `${baseUrl}${image}`
+      ? `${SITE_ORIGIN}${image}`
       : `${baseConfig.imageDomain}/${image}`;
 
+  // For page URLs, use SITE_URL (which already includes base path)
+  // and only append the relative page path (e.g. "/registration")
   const fullUrl = url.startsWith("http") ? url : `${baseUrl}${url}`;
 
   return {
