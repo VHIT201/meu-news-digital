@@ -12,12 +12,9 @@ import {
   // LayoutDashboard,
   ChevronLeft,
   ChevronDown,
-  Users,
   FileText,
   Settings,
   LogOut,
-  Building2,
-  CalendarDays,
   LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -42,44 +39,10 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-  // {
-  //   name: 'Tổng quan',
-  //   href: '/admin',
-  //   icon: LayoutDashboard,
-  // },
   {
-    name: 'Nhà tài trợ',
-    href: '/admin/sponsor',
-    icon: Users,
-  },
-  {
-    name: 'Hình Ảnh Chương Trình',
-    href: '/admin/gallery',
-    icon: Building2,
-    // children: [
-    //   { name: 'Danh sách', href: '/admin/enterprises', icon: Building2 },
-    //   { name: 'Nhà tài trợ', href: '/admin/sponsor', icon: Handshake },
-    // ],
-  },
-  {
-    name: 'Danh Mục',
-    href: '/admin/category',
-    icon: CalendarDays,
-  },
-  {
-    name: 'Form Đăng Ký',
-    href: '/admin/registration',
+    name: 'Yêu cầu liên hệ',
+    href: '/admin/tickets',
     icon: FileText,
-  },
-  {
-    name:'Quản lý diễn giả',
-    href: '/admin/speaker',
-    icon: Users,
-  },
-  {
-    name: 'cài đặt website',
-    href: '/admin/site-setting',
-    icon: Settings,
   },
 ];
 
