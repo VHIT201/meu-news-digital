@@ -8,7 +8,6 @@ import { generateSEOMetadata } from "@/lib/metadata";
 import { DEFAULT_VIEWPORT } from "@/lib/seo";
 // import Header from "@/components/common/header";
 
-
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["vietnamese"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -39,6 +38,63 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
+       <head>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZVKPHGL1Z"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              // Hàm tự động phát hiện website từ URL
+              function detectWebsiteSource() {
+                const hostname = window.location.hostname;
+                const pathname = window.location.pathname;
+                
+                // Cấu hình mapping website - thêm website mới vào đây
+                const websiteConfig = {
+                  'meucorp.com': {
+                    'zalo-mini-app': 'zalo-mini-app',
+                    'ecommerce': 'ecommerce',
+                    // Khi thêm website mới, thêm dòng sau:
+                    // 'telegram-bot': 'telegram-bot',
+                  }
+                };
+                
+                // Tự động phát hiện từ URL
+                for (const [domain, paths] of Object.entries(websiteConfig)) {
+                  if (hostname.includes(domain)) {
+                    for (const [path, name] of Object.entries(paths)) {
+                      if (pathname.includes(path)) {
+                        return name;
+                      }
+                    }
+                    return domain;
+                  }
+                }
+                
+                // Fallback: dùng phần đầu của path
+                const pathParts = pathname.split('/').filter(Boolean);
+                return pathParts[0] || 'unknown';
+              }
+
+              const websiteSource = detectWebsiteSource();
+
+              gtag('config', 'G-BZVKPHGL1Z', {
+                'custom_map': {
+                  'custom_event_1': 'website_source'
+                }
+              });
+
+              // Gửi thông tin website cùng với page view
+              gtag('event', 'page_view', {
+                'website_source': websiteSource
+              });
+            `,
+          }}
+        />
+      </head>
       <body
         className={`${beVietnamPro.variable} ${inter.variable} ${montserrat.variable} font-sans antialiased`}
       >
@@ -58,7 +114,6 @@ export default function RootLayout({
               },
             }}
           />
-
         </Providers>
       </body>
     </html>
