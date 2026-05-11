@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Be_Vietnam_Pro, Montserrat } from "next/font/google";
 import "./globals.css";
 // import Providers from "@/components/providers";
@@ -39,8 +40,13 @@ export default function RootLayout({
   return (
     <html lang="vi">
        <head>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZVKPHGL1Z"></script>
-        <script
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-BZVKPHGL1Z"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
