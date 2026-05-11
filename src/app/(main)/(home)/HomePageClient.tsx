@@ -163,7 +163,7 @@ export default function HomePageClient() {
             <div className="lg:col-span-8 animate-in fade-in slide-in-from-left-8 duration-1000 delay-200 flex flex-col">
               <VideoCaseStudy 
                 className="flex-1 w-full h-full object-cover"
-                videoUrl="https://drive.google.com/file/d/1WcFRin3mB8ynJqse7JWkWdXt8k1T_XrZ/preview"
+                videoUrl="https://drive.google.com/file/d/1TuBIx83WjDSFNQktfYA-F6jwISrCG_GW/preview"
               />
             </div>
             
