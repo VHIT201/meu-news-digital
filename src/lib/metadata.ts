@@ -3,7 +3,7 @@ import { constructMetadata } from './seo';
 import { getAssetPath } from './assets';
 
 
-const DEFAULT_SOCIAL_IMAGE = getAssetPath('/images/sohoa.png');
+const DEFAULT_SOCIAL_IMAGE = getAssetPath('/images/E-COMMERCE.png');
 
 
 export async function generateSEOMetadata(options?: {

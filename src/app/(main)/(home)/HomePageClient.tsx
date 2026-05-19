@@ -217,7 +217,7 @@ export default function HomePageClient() {
           {/* World Map Video Player */}
           <div className="relative aspect-video rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-gray-200/80 bg-black shadow-[0_30px_70px_rgba(0,0,0,0.12)] group">
             <iframe
-              src="https://drive.google.com/file/d/1TuBIx83WjDSFNQktfYA-F6jwISrCG_GW/preview"
+              src="https://drive.google.com/file/d/15Lit4Q825_9sptY9zdsRR4JHdQkACPeD/preview"
               className="absolute inset-0 w-full h-full border-none"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen

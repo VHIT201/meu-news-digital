@@ -61,7 +61,7 @@ interface SeoProps {
 export function constructMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
-  image = getAssetPath("/images/sohoa.png"),
+  image = getAssetPath("/images/E-COMMERCE.png"),
   url = "",
   type = "website",
   keywords = [],
