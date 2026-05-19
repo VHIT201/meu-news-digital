@@ -121,7 +121,7 @@ export default function Header() {
                 key={link.href}
                 href={pathname === "/" ? link.href : `/${link.href}`}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="relative px-5 py-2 rounded-full transition-all duration-300 text-[10px] font-bold tracking-widest uppercase text-slate-700 hover:text-blue-600 hover:bg-white/80"
+                className="relative px-5 py-2 rounded-full transition-all duration-300 text-[10px] font-bold tracking-widest uppercase text-slate-700 hover:text-[#2f312c] hover:bg-[#4e5e4e]/10 hover:scale-105 active:scale-95"
               >
                 {link.label}
               </Link>
@@ -156,7 +156,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="flex items-center justify-between p-4 rounded-xl bg-slate-50 text-slate-800 font-bold border border-gray-100 hover:bg-blue-50 active:bg-blue-600 active:text-white transition-all shadow-sm group"
+                  className="flex items-center justify-between p-4 rounded-xl bg-slate-50 text-slate-800 font-bold border border-gray-100 hover:bg-[#4e5e4e]/10 active:bg-[#4e5e4e] active:text-white transition-all shadow-sm group"
                 >
                   <span className="text-[10px] tracking-widest uppercase">{link.label}</span>
                   <ChevronRight size={16} className="text-slate-400 group-active:text-white" />

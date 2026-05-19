@@ -349,7 +349,7 @@ export default function HomePageClient() {
             ].map((feat, i) => (
               <div 
                 key={i} 
-                className="flex flex-col bg-[#dee8dd] rounded-[2rem] p-6 shadow-[0_20px_50px_rgba(47,49,44,0.12)] border border-[#2f312c]/8 transition-all duration-300"
+                className="group flex flex-col bg-[#dee8dd] rounded-[2rem] p-6 shadow-[0_20px_50px_rgba(47,49,44,0.12)] border border-[#2f312c]/8 transition-shadow duration-300 hover:shadow-[0_30px_70px_rgba(47,49,44,0.25)] cursor-pointer"
               >
                 {/* Image Container with slanted bottom-right cut corner */}
                 <div 
@@ -362,7 +362,7 @@ export default function HomePageClient() {
                     src={getAssetPath(feat.img)} 
                     alt={feat.title} 
                     fill
-                    className="object-contain p-2 hover:scale-105 transition-transform duration-500" 
+                    className="object-contain p-2" 
                   />
                 </div>
                 
@@ -583,12 +583,15 @@ export default function HomePageClient() {
       </section>
 
       {/* 4.5 PARTNERS SECTION MATCHING SCREENSHOT */}
-      <section id="doi-tac" className="py-20 relative bg-gradient-to-b from-white to-blue-50/30 overflow-hidden">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <h2 className="text-[36px] leading-tight font-bold text-blue-600 mb-4">Một số đơn vị hợp tác</h2>
-          <p className="text-[20px] text-blue-500/80 mb-12 max-w-3xl mx-auto font-medium">
-            Hợp tác với những đơn vị uy tín là nền tảng để chúng tôi không ngừng hoàn thiện và 
-            mang lại giá trị thực nhất cho cộng đồng doanh nghiệp.
+      <section id="doi-tac" className="py-20 relative bg-[#fcfbf9] overflow-hidden border-t border-slate-200/20">
+        <div className="container mx-auto px-6 max-w-5xl text-center">
+          <h2 className="text-[38px] md:text-[44px] leading-tight font-normal text-[#2c2a26] tracking-tight mb-6 font-sans">
+            Một số đơn vị <br />
+            <span className="italic text-[#4e5e4e]" style={{ fontFamily: "var(--font-playfair)" }}>hợp tác</span>
+          </h2>
+          <p className="text-sm md:text-base text-[#555a52] max-w-3xl mx-auto leading-relaxed font-medium">
+            Hợp tác với những đơn vị uy tín là nền tảng để chúng tôi không ngừng hoàn thiện và <br className="hidden md:block" />
+            mang lại giá thực nhất cho cộng đồng doanh nghiệp.
           </p>
 
         </div>
@@ -615,7 +618,7 @@ export default function HomePageClient() {
             {[...MEU_PARTNERS, ...MEU_PARTNERS].map((imgUrl, i) => (
               <div 
                 key={i} 
-                className="flex-shrink-0 bg-white rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-lg shadow-blue-500/5 hover:shadow-xl hover:shadow-blue-500/15 flex items-center justify-center border border-gray-100 w-[160px] h-[80px] md:w-[288px] md:h-[128px] transition-all hover:-translate-y-1"
+                className="flex-shrink-0 bg-white rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm hover:shadow-md flex items-center justify-center border border-slate-200/50 w-[160px] h-[80px] md:w-[288px] md:h-[128px] transition-all hover:-translate-y-1"
               >
                 <Image 
                   src={getAssetPath(imgUrl)} 
@@ -628,8 +631,8 @@ export default function HomePageClient() {
             ))}
           </div>
 
-          <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-white to-transparent pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-[rgba(247,249,252,1)] to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-[#fcfbf9] to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-[#fcfbf9] to-transparent pointer-events-none" />
         </div>
       </section>
 
