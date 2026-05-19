@@ -5,7 +5,7 @@ import { Facebook, Youtube, Linkedin, MapPin, Phone, Mail } from "lucide-react";
 
 export const MeUFooter = () => {
   return (
-    <footer className="relative pt-24 pb-12 overflow-hidden" style={{ background: 'linear-gradient(to bottom, #f8fafc 0%, #f0f7ff 100%)' }}>
+    <footer className="relative pt-24 pb-12 overflow-hidden border-t border-slate-300/30" style={{ background: '#f2ede7' }}>
       <div className="container mx-auto px-6 relative z-10 max-w-6xl">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-20 mb-20">
           
@@ -22,38 +22,44 @@ export const MeUFooter = () => {
                 />
               </Link>
             </div>
-            <p className="text-[#334155] text-sm leading-relaxed max-w-sm font-medium">
+            <p className="text-[#555a52] text-sm leading-relaxed max-w-sm font-semibold">
               Chúng tôi là đơn vị hàng đầu trong việc kiểm thử và phát triển phần mềm máy tính, mang đến giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
             </p>
             <div className="flex gap-4">
-              <a href="https://www.facebook.com/meusolutions" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
-                <Facebook size={18} />
-              </a>
-              <a href="https://www.youtube.com/@meusolutions857?si=OZAo_IGIUSd6uHeN" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
-                <Youtube size={18} />
-              </a>
-              <a href="https://www.linkedin.com/company/meu-solutions" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-blue-100 flex items-center justify-center text-blue-400 bg-white/50 hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
-                <Linkedin size={18} />
-              </a>
+              {[
+                { icon: <Facebook size={18} />, url: "https://www.facebook.com/meusolutions" },
+                { icon: <Youtube size={18} />, url: "https://www.youtube.com/@meusolutions857?si=OZAo_IGIUSd6uHeN" },
+                { icon: <Linkedin size={18} />, url: "https://www.linkedin.com/company/meu-solutions" }
+              ].map((item, index) => (
+                <a 
+                  key={index}
+                  href={item.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="w-10 h-10 rounded-full border border-slate-300 flex items-center justify-center text-[#4e5e4e] bg-white/40 hover:bg-[#4e5e4e] hover:text-white transition-all shadow-sm cursor-pointer"
+                >
+                  {item.icon}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Column 2: Liên hệ */}
           <div className="md:col-span-5 space-y-10">
             <div>
-              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-gray-800 mb-2">LIÊN HỆ</h4>
-              <div className="w-10 h-[2px] bg-[#FFB800]" />
+              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-[#2f312c] mb-2">LIÊN HỆ</h4>
+              <div className="w-10 h-[2px] bg-[#4e5e4e]" />
             </div>
 
             <div className="space-y-6">
               {/* Branch 1 */}
               <div className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF9E6] flex items-center justify-center text-[#FFB800] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#4e5e4e]/10 flex items-center justify-center text-[#4e5e4e] shrink-0">
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-bold text-[#FFB800] uppercase tracking-widest mb-1">VP ĐẠI DIỆN</h5>
-                  <p className="text-gray-800 text-sm font-medium leading-relaxed">
+                  <h5 className="text-[10px] font-bold text-[#4e5e4e] uppercase tracking-widest mb-1">VP ĐẠI DIỆN</h5>
+                  <p className="text-[#2f312c] text-sm font-semibold leading-relaxed">
                     Tầng 17 Vincom center, 72 đường Lê Thánh Tôn, <br /> phường Sài Gòn, TP. HCM
                   </p>
                 </div>
@@ -62,8 +68,8 @@ export const MeUFooter = () => {
               {/* Branch 2 */}
               <div className="flex gap-4 items-start translate-x-14">
                 <div>
-                  <h5 className="text-[10px] font-bold text-[#FFB800] uppercase tracking-widest mb-1">VP PHÁT TRIỂN</h5>
-                  <p className="text-gray-800 text-sm font-medium leading-relaxed">
+                  <h5 className="text-[10px] font-bold text-[#4e5e4e] uppercase tracking-widest mb-1">VP PHÁT TRIỂN</h5>
+                  <p className="text-[#2f312c] text-sm font-semibold leading-relaxed">
                     03 Sông Thao, Phường 2, Quận Tân Bình, TP. HCM
                   </p>
                 </div>
@@ -71,18 +77,18 @@ export const MeUFooter = () => {
 
               {/* Phone */}
               <div className="flex gap-4 items-center">
-                <div className="w-10 h-10 flex items-center justify-center text-[#FFB800]">
+                <div className="w-10 h-10 flex items-center justify-center text-[#4e5e4e]">
                   <Phone size={20} />
                 </div>
-                <p className="text-gray-800 font-bold tracking-wide">(+84) 2841099879</p>
+                <p className="text-[#2f312c] font-bold tracking-wide">(+84) 2841099879</p>
               </div>
 
               {/* Email */}
               <div className="flex gap-4 items-center">
-                <div className="w-10 h-10 flex items-center justify-center text-[#FFB800]">
+                <div className="w-10 h-10 flex items-center justify-center text-[#4e5e4e]">
                   <Mail size={20} />
                 </div>
-                <Link href="mailto:contact@meu-solutions.com" className="text-gray-800 font-medium hover:text-blue-600 transition-colors">
+                <Link href="mailto:contact@meu-solutions.com" className="text-[#2f312c] font-bold hover:text-[#4e5e4e] transition-colors">
                   contact@meu-solutions.com
                 </Link>
               </div>
@@ -92,8 +98,8 @@ export const MeUFooter = () => {
           {/* Column 3: Liên kết */}
           <div className="md:col-span-3 space-y-10">
             <div>
-              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-gray-800 mb-2">LIÊN KẾT</h4>
-              <div className="w-10 h-[2px] bg-[#FFB800]" />
+              <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-[#2f312c] mb-2">LIÊN KẾT</h4>
+              <div className="w-10 h-[2px] bg-[#4e5e4e]" />
             </div>
             
             <ul className="space-y-6">
@@ -104,7 +110,7 @@ export const MeUFooter = () => {
                 "Đăng ký hội viên"
               ].map((link, i) => (
                 <li key={i}>
-                  <Link href="#" className="text-slate-700 text-sm font-semibold hover:text-blue-600 transition-colors">
+                  <Link href="#" className="text-[#2f312c]/85 text-sm font-bold hover:text-[#4e5e4e] transition-colors">
                     {link}
                   </Link>
                 </li>
@@ -114,13 +120,13 @@ export const MeUFooter = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-10 border-t border-blue-100/50 flex flex-col md:flex-row justify-between items-center gap-6">
-           <div className="text-[11px] font-bold tracking-[0.05em] text-gray-400">
+        <div className="pt-10 border-t border-slate-300/40 flex flex-col md:flex-row justify-between items-center gap-6">
+           <div className="text-[11px] font-bold tracking-[0.05em] text-[#7e8482]">
              © 2026. ALL RIGHTS RESERVED.
            </div>
-           <div className="flex gap-10 text-[11px] font-bold text-gray-400 tracking-widest uppercase">
-              <Link href="#" className="hover:text-blue-600 transition-all">PRIVACY POLICY</Link>
-              <Link href="#" className="hover:text-blue-600 transition-all">TERMS OF SERVICE</Link>
+           <div className="flex gap-10 text-[11px] font-bold text-[#7e8482] tracking-widest uppercase">
+              <Link href="#" className="hover:text-[#4e5e4e] transition-all">PRIVACY POLICY</Link>
+              <Link href="#" className="hover:text-[#4e5e4e] transition-all">TERMS OF SERVICE</Link>
            </div>
         </div>
       </div>

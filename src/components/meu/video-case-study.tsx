@@ -31,7 +31,7 @@ export const VideoCaseStudy = ({ className, videoUrl }: VideoCaseStudyProps) => 
       <div className="h-full w-full bg-gradient-to-br from-slate-100 to-slate-300 flex items-center justify-center p-12">
           <div className="text-center">
             <p className="text-blue-600 font-bold text-2xl mb-2">Case Study</p>
-            <p className="text-slate-500 uppercase tracking-widest text-sm">Mini Zalo App</p>
+            <p className="text-slate-500 uppercase tracking-widest text-sm">MeU Solutions</p>
           </div>
       </div>
     </div>

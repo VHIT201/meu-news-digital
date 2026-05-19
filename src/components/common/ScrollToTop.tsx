@@ -40,16 +40,16 @@ export const ScrollToTop = () => {
           onClick={scrollToTop}
           className={cn(
             "fixed bottom-8 right-8 z-[60]",
-            "w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-2xl shadow-blue-500/30",
+            "w-12 h-12 bg-[#4e5e4e] hover:bg-[#3d4b3d] text-white shadow-xl shadow-[#4e5e4e]/20",
             "flex items-center justify-center transition-all duration-300",
-            "border border-white/20 hover:shadow-blue-500/50"
+            "border border-white/10 cursor-pointer"
           )}
+          style={{
+            clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+          }}
           aria-label="Scroll to top"
         >
-          <div className="relative">
-            <ChevronUp size={28} className="relative z-10" />
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-white/30 rounded-full blur-sm" />
-          </div>
+          <ChevronUp size={24} className="relative z-10" />
         </motion.button>
       )}
     </AnimatePresence>

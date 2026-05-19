@@ -1,12 +1,12 @@
 import { Metadata, Viewport } from "next";
 import baseConfig from "@/configs/base";
-import { getAssetPath } from "./assets";
+import { getAssetPath, BASE_PATH } from "./assets";
 
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
-export const SITE_NAME = "MeU Solutions - Zalo Mini App";
+export const SITE_NAME = "MeU Solutions - Giải pháp Doanh nghiệp";
 // SITE_URL = full URL including base path. NEXT_PUBLIC_FRONTEND_URL should already
-// include the base path on production (e.g. https://meucorp.com/zalo-mini-app).
+// include the base path on production (e.g. https://meucorp.com/tintucso).
 // Do NOT append NEXT_PUBLIC_BASE_PATH again to avoid duplication.
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_FRONTEND_URL || "https://meu-showcase.com.vn"
@@ -31,15 +31,15 @@ export const DEFAULT_VIEWPORT: Viewport = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "MeU Solutions cung cấp giải pháp Zalo Mini App chuyên nghiệp, giúp doanh nghiệp tiếp cận khách hàng trên hệ sinh thái Zalo với trải nghiệm mượt mà, không cần cài đặt.";
+  "MeU Solutions cung cấp các giải pháp số hóa doanh nghiệp chuyên nghiệp, giúp tối ưu vận hành và nâng cao trải nghiệm khách hàng trong kỷ nguyên số.";
 
 const DEFAULT_KEYWORDS = [
-  "Zalo Mini App",
   "MeU Solutions",
-  "phát triển ứng dụng Zalo",
-  "giải pháp chuyển đổi số",
-  "Mini App chuyên nghiệp",
-  "quản trị thành viên Zalo",
+  "giải pháp doanh nghiệp",
+  "số hóa quy trình",
+  "chuyển đổi số",
+  "tối ưu vận hành",
+  "quản trị thành viên",
 ];
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -61,7 +61,7 @@ interface SeoProps {
 export function constructMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
-  image = getAssetPath("/images/zalo-mini/zalo-seo.png"),
+  image = getAssetPath("/images/sohoa.png"),
   url = "",
   type = "website",
   keywords = [],
@@ -71,14 +71,15 @@ export function constructMetadata({
   const baseUrl = SITE_URL;
 
   // Build absolute image URL.
-  // If image comes from getAssetPath(), it already has BASE_PATH prepended
-  // (e.g. "/zalo-mini-app/images/..."), so we use SITE_ORIGIN (domain only)
-  // to avoid duplicating the base path.
+  // We use SITE_ORIGIN (domain only) and guarantee that the path has BASE_PATH prepended
+  // exactly once, preventing double or missing base path issues.
   const imageUrl = image.startsWith("http")
     ? image
-    : image.startsWith("/")
-      ? `${SITE_ORIGIN}${image}`
-      : `${baseConfig.imageDomain}/${image}`;
+    : `${SITE_ORIGIN}${
+        (BASE_PATH !== "" && image.startsWith(BASE_PATH))
+          ? image
+          : getAssetPath(image)
+      }`;
 
   // For page URLs, use SITE_URL (which already includes base path)
   // and only append the relative page path (e.g. "/registration")

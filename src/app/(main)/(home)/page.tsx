@@ -4,16 +4,16 @@ import HomePageClient from './HomePageClient';
 
 export async function generateMetadata() {
   return generateSEOMetadata({
-    title: 'MeU Solutions - Zalo Mini App Cases Study',
-    description: 'Khám phá giải pháp Mini App Zalo cho Y khoa Vạn Hạnh và Noni4X. Đặt lịch, thanh toán, quản lý hồ sơ ngay trên Zalo.',
+    title: 'MeU Solutions - Xây dựng nền tảng tin tức số chuyên nghiệp',
+    description: 'MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.',
     keywords: [
-      'Zalo Mini App',
-      'Y khoa Vạn Hạnh Zalo',
-      'Noni4X Zalo',
-      'đặt lịch khám Zalo',
-      'E-commerce Zalo',
+      'tin tức số',
+      'nền tảng tin tức số',
+      'xây dựng website tin tức',
+      'thiết kế website tin tức',
       'MeU Solutions',
-      'giải pháp doanh nghiệp'
+      'giải pháp số hóa',
+      'digital transformation'
     ],
     url: '/',
     type: 'website',

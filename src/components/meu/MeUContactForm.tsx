@@ -43,7 +43,7 @@ export function MeUContactForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          website: "zalo-mini-app",
+          website: "tintucso",
           full_name: formData.full_name,
           phone_number: formData.phone_number,
           email: formData.email,
@@ -166,7 +166,7 @@ export function MeUContactForm() {
           rows={4}
           value={formData.message}
           onChange={handleChange}
-          placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
+          placeholder="Tôi muốn tìm hiểu thêm về các giải pháp số hoá của MeU..."
           required
           disabled={loading}
           className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none outline-none disabled:opacity-50"

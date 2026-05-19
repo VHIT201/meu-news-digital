@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Be_Vietnam_Pro, Montserrat } from "next/font/google";
+import { Inter, Be_Vietnam_Pro, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 // import Providers from "@/components/providers";
 import { Providers } from "@/app/_providers";
@@ -23,6 +23,13 @@ const inter = Inter({
 const montserrat = Montserrat({
   subsets: ["latin", "vietnamese"],
   variable: "--font-montserrat",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
 });
 
 export const viewport: Viewport = DEFAULT_VIEWPORT;
@@ -61,7 +68,7 @@ export default function RootLayout({
                 // Cấu hình mapping website - thêm website mới vào đây
                 const websiteConfig = {
                   'meucorp.com': {
-                    'zalo-mini-app': 'zalo-mini-app',
+                    'tintucso': 'tintucso',
                     'ecommerce': 'ecommerce',
                     // Khi thêm website mới, thêm dòng sau:
                     // 'telegram-bot': 'telegram-bot',
@@ -102,7 +109,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${beVietnamPro.variable} ${inter.variable} ${montserrat.variable} font-sans antialiased`}
+        className={`${beVietnamPro.variable} ${inter.variable} ${montserrat.variable} ${playfair.variable} font-sans antialiased`}
       >
         <Providers>
           {/* <Header/> */}

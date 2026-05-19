@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { MeUButton, VideoCaseStudy, StatCard, MeUFooter } from "@/components/meu";
-import { Calendar, Users, Building2, Send, MapPin, Phone, Mail, Loader2 } from "lucide-react";
+import { MeUFooter } from "@/components/meu";
+import { Calendar, Folder, Users, MapPin, Phone, Mail, Loader2, ArrowRight, Layers, Newspaper, Maximize2, X, History, Lightbulb, Handshake } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
 import { useToast } from "@/hooks/use-toast";
 
@@ -37,6 +37,7 @@ export default function HomePageClient() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [zoomImage, setZoomImage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
 
     full_name: "",
@@ -74,7 +75,7 @@ export default function HomePageClient() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          website: "zalo-mini-app",
+          website: "tintucso",
           full_name: formData.full_name,
 
           phone_number: formData.phone_number,
@@ -121,77 +122,467 @@ export default function HomePageClient() {
     <div className="homepage font-sans bg-white text-gray-900 selection:bg-blue-500/20 overflow-hidden">
       
       {/* 1. HERO SECTION */}
-      <section id="trang-chu" className="relative pt-32 pb-16 px-4 overflow-hidden" style={{ background: 'linear-gradient(180deg, #e8f0fe 0%, #f0f7ff 40%, #f8fafc 100%)' }}>
-        
-        {/* Silk wave background effect */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {/* Main wave shape */}
-          <div 
-            className="absolute w-[140%] h-[80%] -left-[20%] top-[10%] opacity-60"
-            style={{
-              background: 'radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 40%, transparent 70%)',
-            }}
-          />
-          <div 
-            className="absolute w-[120%] h-[60%] -right-[10%] top-[20%] opacity-50"
-            style={{
-              background: 'radial-gradient(ellipse at 70% 40%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, transparent 70%)',
-            }}
-          />
-          {/* Subtle blue glow */}
-          <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-200/20 rounded-full blur-[100px]" />
-          <div className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-t from-[#f8fafc] to-transparent" />
-        </div>
+      <section 
+        id="trang-chu" 
+        className="relative pt-32 pb-24 px-4 overflow-hidden bg-cover bg-center flex items-center min-h-[650px] lg:min-h-[800px]" 
+        style={{ backgroundImage: "url('/images/hero.png')" }}
+      >
+        {/* Soft custom tinted overlay for readability and exact layout aesthetics */}
+        <div className="absolute inset-0 bg-[#E3E8F0]/70 backdrop-blur-[0.5px] z-0" />
 
         <div className="container mx-auto max-w-6xl relative z-10">
-          <header className="max-w-4xl mx-auto text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent tracking-tight">
-              Mini zalo app
-            </h1>
-            <p className="text-lg md:text-xl text-blue-600/80 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
-              Chỉ một cú chạm trong Zalo, người dùng đã có thể đặt lịch, thanh toán, 
-              tra cứu thông tin và quản lý hồ sơ – như một ứng dụng đầy đủ.
-            </p>
-            <div className="flex justify-center">
-              <MeUButton showArrow>
-                Bắt đầu ngay
-              </MeUButton>
-            </div>
-          </header>
-
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-8 animate-in fade-in slide-in-from-left-8 duration-1000 delay-200 flex flex-col">
-              <VideoCaseStudy 
-                className="flex-1 w-full h-full object-cover"
-                videoUrl="https://drive.google.com/file/d/1TuBIx83WjDSFNQktfYA-F6jwISrCG_GW/preview"
-              />
-            </div>
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
             
-            <div className="lg:col-span-4 flex flex-col gap-4 animate-in fade-in slide-in-from-right-8 duration-1000 delay-300 h-full">
-              <StatCard 
-                icon={<Calendar className="w-5 h-5 text-orange-500" />}
-                label="THÀNH LẬP"
-                value="+8 Năm"
-                className="flex-1 bg-slate-100/60 border-slate-200 shadow-sm max-w-none"
-              />
-              <StatCard 
-                icon={<Users className="w-5 h-5 text-orange-500" />}
-                label="NHÂN SỰ"
-                value="100+ Chuyên gia"
-                className="flex-1 bg-slate-100/60 border-slate-200 shadow-sm max-w-none"
-              />
-              <StatCard 
-                icon={<Building2 className="w-5 h-5 text-orange-500" />}
-                label="ĐỐI TÁC"
-                value="100+ Doanh nghiệp"
-                className="flex-1 bg-slate-100/80 border-slate-200 shadow-sm max-w-none"
-              />
+            {/* Left Column: Content */}
+            <div className="lg:col-span-7 space-y-8 text-left animate-in fade-in slide-in-from-left-8 duration-1000">
+              <div 
+                className="inline-flex items-center gap-2 pl-4 pr-5 py-1.5 bg-white border border-gray-200/80 text-[9px] font-bold text-gray-400 uppercase tracking-widest w-fit shadow-sm"
+                style={{
+                  clipPath: "polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px)"
+                }}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#5D8B71] animate-pulse" />
+                DIGITAL ECOSYSTEM
+              </div>
+
+              <h1 className="text-4xl md:text-6xl lg:text-[70px] leading-[1.05] font-bold text-[#2f312c] tracking-tight font-sans">
+                MeU Solutions <br />
+                xây dựng <br />
+                <span className="font-[family-name:var(--font-playfair)] italic font-normal text-[#4e5e4e] block mt-2">
+                  nền tảng tin <br />
+                  tức số
+                </span>
+              </h1>
+
+              <p className="text-base md:text-lg text-[#7e8482] max-w-xl leading-relaxed font-medium">
+                MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao và dễ quản lý. Giúp bạn sở hữu website tin tức chuyên nghiệp, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.
+              </p>
+
+              <div className="pt-2">
+                <button 
+                  className="bg-[#2f312c] hover:bg-black text-white pl-7 pr-9 py-3.5 font-bold text-[11px] tracking-widest uppercase transition-colors flex items-center gap-3 shadow-lg shadow-black/5"
+                  style={{
+                    clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+                  }}
+                >
+                  BẮT ĐẦU NGAY
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Glassmorphism Cards Container */}
+            <div className="lg:col-span-5 w-full max-w-[440px] lg:ml-auto animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
+              {/* Outer box with perfect slanted border and top-left cut corner */}
+              <div 
+                className="p-[1px] bg-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] rounded-[32px] overflow-hidden"
+                style={{
+                  clipPath: "polygon(36px 0, 100% 0, 100% 100%, 0 100%, 0 36px)"
+                }}
+              >
+                <div 
+                  className="bg-[#FCFCFC] p-8 flex flex-col gap-6"
+                  style={{
+                    clipPath: "polygon(35.5px 0, 100% 0, 100% 100%, 0 100%, 0 35.5px)"
+                  }}
+                >
+                  {[
+                    { label: "THÀNH LẬP", value: "+8 Năm" },
+                    { label: "NHÂN SỰ", value: "100+ Chuyên gia" },
+                    { label: "ĐỐI TÁC", value: "100+ Doanh nghiệp" }
+                  ].map((stat, i) => (
+                    <div 
+                      key={i} 
+                      className="bg-[#F0F2F6]/90 border border-[#E2E6EE] rounded-[24px] py-6 px-7 flex items-center gap-6 hover:bg-[#E5E8EF] hover:scale-[1.01] transition-all duration-300"
+                    >
+                      <div className="w-12 h-12 rounded-[18px] bg-[#F5EDD6] border border-[#FFEBB7] flex items-center justify-center flex-shrink-0 shadow-[0_6px_20px_rgba(230,179,92,0.25)]">
+                        <Folder className="w-5 h-5 text-[#E6B35C]" strokeWidth={2.2} />
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-extrabold text-[#A2A9B6] tracking-widest uppercase">{stat.label}</div>
+                        <div className="text-2xl font-bold text-black mt-1 font-sans tracking-tight">{stat.value}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. PARTNERS SECTION MATCHING SCREENSHOT */}
+      {/* 2. VIDEO SECTION (CASE STUDY / DIGITAL TRANSFORMATION) */}
+      <section id="gioi-thieu" className="py-20 relative bg-[#eeeee6] overflow-hidden">
+        <div className="container mx-auto px-4 max-w-[870px] text-center">
+          {/* World Map Video Player */}
+          <div className="relative aspect-video rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-gray-200/80 bg-black shadow-[0_30px_70px_rgba(0,0,0,0.12)] group">
+            <iframe
+              src="https://drive.google.com/file/d/1TuBIx83WjDSFNQktfYA-F6jwISrCG_GW/preview"
+              className="absolute inset-0 w-full h-full border-none"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+            <div className="absolute inset-0 pointer-events-none border border-white/10 rounded-[2rem] md:rounded-[2.5rem]" />
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 BÀI TOÁN ĐẶT RA */}
+      <section id="challenges" className="relative py-28 bg-[#F4EEE6] text-[#2f312c] overflow-hidden">
+        <div className="container mx-auto relative z-10 max-w-6xl px-4">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            {/* Left Column: Image wrapper with slanted cut bottom-right corner and rotated sohoa.png */}
+            <div className="lg:col-span-6 w-full max-w-xl mx-auto animate-in fade-in slide-in-from-left-8 duration-1000">
+              <div 
+                className="w-full aspect-[4/3] rounded-[2.5rem] bg-[#EAECE6]/80 flex items-center justify-center p-8 relative shadow-inner overflow-hidden"
+                style={{
+                  clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%)"
+                }}
+              >
+                <div className="relative w-full h-full transition-transform duration-500 hover:scale-105 cursor-pointer">
+                  <Image 
+                    src="/images/sohoa.png" 
+                    alt="Bài toán số hóa" 
+                    fill 
+                    className="object-contain filter drop-shadow-[0_15px_35px_rgba(0,0,0,0.12)]" 
+                  />
+                </div>
+              </div>
+            </div>
+            
+            {/* Right Column: Heading & Challenge Items list */}
+            <div className="lg:col-span-6 space-y-8 animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
+              <div className="text-[10px] font-extrabold text-[#7e8482] uppercase tracking-[0.25em] mb-4">
+                DIGITAL SHOWROOM
+              </div>
+
+              <h2 className="text-4xl md:text-5xl lg:text-[48px] font-bold text-[#2f312c] leading-[1.1] tracking-tight mb-12">
+                Bài toán đặt ra trong <br className="hidden md:block" />
+                quá trình số hoá hệ <br className="hidden md:block" />
+                thống
+              </h2>
+              
+              <div className="space-y-10">
+                {[
+                  {
+                    num: "01",
+                    title: "Website khó mở rộng",
+                    desc: "Hệ thống cũ thiếu tính linh hoạt khi cần tích hợp thêm các thông tin mới hoặc phân hệ quản lý phức tạp"
+                  },
+                  {
+                    num: "02",
+                    title: "Trải nghiệm chưa hiện đại",
+                    desc: "Tốc độ tải trang và giao diện chưa tương xứng với giá trị của doanh nghiệp"
+                  },
+                  {
+                    num: "03",
+                    title: "Nội dung rời rạc",
+                    desc: "Khó khăn trong việc đồng bộ thông tin giữa các phân hệ và cập nhật tin tức theo thời gian thực"
+                  }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-8 items-start group">
+                    <span className="text-xl md:text-2xl font-light text-[#2f312c]/40 mt-1 transition-colors group-hover:text-[#2f312c]">
+                      {item.num}
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="text-lg md:text-xl font-bold text-[#2f312c]">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm md:text-base text-[#7e8482] leading-relaxed font-medium">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* 3. FEATURES GRID */}
+      <section id="giai-phap" className="py-24 relative bg-[#eeede8] overflow-hidden">
+        <div className="container mx-auto px-4 max-w-6xl text-center">
+          <h2 className="text-4xl md:text-5xl lg:text-[48px] font-bold text-[#2f312c] mb-6 font-sans">
+            Giải pháp MeU triển khai cho <br />
+            <span className="font-serif italic font-normal text-[#4e5e4e] lowercase">doanh nghiệp</span>
+          </h2>
+          <p className="text-base md:text-lg text-[#7e8482] max-w-3xl mx-auto mb-20 font-medium leading-relaxed">
+            Một nền tảng số hiện đại, trực quan và linh hoạt, giúp doanh nghiệp đồng bộ hình ảnh thương hiệu, tổ chức nội dung rõ ràng và tăng khả năng tiếp cận người dùng
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+            {[
+              {
+                title: "Website thương hiệu",
+                desc: "Xây dựng bộ nhận diện số chuẩn mực, sang trọng và phản ánh đúng giá trị cốt lõi của doanh nghiệp",
+                img: "/images/samco.png",
+              },
+              {
+                title: "Quản lý nội dung",
+                desc: "Hệ thống CMS mạnh mẽ cho phép quản trị viên cập nhật hình ảnh, thông số kỹ thuật dễ dàng",
+                img: "/images/card2.png",
+              },
+              {
+                title: "Trình bày thông tin",
+                desc: "Giao diện và thư viện hình ảnh độ phân giải cao đầy ấn tượng",
+                img: "/images/card3.png",
+              },
+              {
+                title: "Hỗ trợ truyền thông",
+                desc: "Tích hợp các công cụ SEO và Marketing Automation để tối ưu hoá chiến dịch quảng bá",
+                img: "/images/card4.png",
+              },
+              {
+                title: "Tăng khả năng tiếp cận",
+                desc: "Lead generation flows được thiết kế mượt mà nhằm chuyển đổi người xem thành khách hàng tiềm năng",
+                img: "/images/card5.png",
+              },
+              {
+                title: "Sẵn sàng mở rộng",
+                desc: "Cấu trúc Microservices giúp hệ thống dễ dàng nâng cấp và thêm mới các phân hệ quản lý trong tương lai",
+                img: "/images/card6.png",
+              }
+            ].map((feat, i) => (
+              <div 
+                key={i} 
+                className="flex flex-col bg-[#dee8dd] rounded-[2rem] p-6 shadow-[0_20px_50px_rgba(47,49,44,0.12)] border border-[#2f312c]/8 transition-all duration-300"
+              >
+                {/* Image Container with slanted bottom-right cut corner */}
+                <div 
+                  className="bg-white rounded-3xl p-4 flex items-center justify-center aspect-[1.5] w-full overflow-hidden mb-6 relative border border-white/40 shadow-sm"
+                  style={{
+                    clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%)"
+                  }}
+                >
+                  <Image 
+                    src={getAssetPath(feat.img)} 
+                    alt={feat.title} 
+                    fill
+                    className="object-contain p-2 hover:scale-105 transition-transform duration-500" 
+                  />
+                </div>
+                
+                <h3 className="text-xl font-bold text-[#2f312c] mb-3">{feat.title}</h3>
+                <p className="text-sm text-[#7e8482] leading-relaxed font-medium">{feat.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3.1 PROFESSIONAL ECOSYSTEM */}
+      <section id="tinh-nang" className="py-24 relative bg-[#f6f5f0] overflow-hidden">
+        {/* Hệ sinh thái quản lý chuyên nghiệp */}
+        <div className="container mx-auto px-4 max-w-6xl text-center">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-[#2f312c]">
+            Hệ sinh thái quản lý chuyên nghiệp
+          </h2>
+          <p className="text-base md:text-lg text-[#7e8482] max-w-3xl mx-auto mb-20 font-medium leading-relaxed">
+            Giải pháp toàn diện giúp hiện đại hóa quy trình vận hành và nâng cao trải nghiệm cho hội viên trong kỷ nguyên số.
+          </p>
+          
+          <div className="space-y-16 text-left">
+            {[
+              {
+                title: "Quản lý banner và nội dung trang chủ",
+                desc: "Giao diện kéo thả trực quan giúp cho đội ngũ marketing thay đổi thông điệp chiến dịch và banner chỉ trong vài giây",
+                bullets: ["Tuỳ chỉnh layout linh hoạt", "Tối ưu hoá kích thước ảnh tự động", "Hỗ trợ đa ngôn ngữ"],
+                img: "/images/qu-n-l-danh-s-ch-ph-duy-t0.png",
+                icon: <Calendar className="w-5 h-5 text-amber-600" />
+              },
+              {
+                title: "Danh mục thông tin và trang chi tiết",
+                desc: "Trình bày thông số kỹ thuật một cách khoa học, kết hợp hình ảnh chân thực giúp khách hàng nắm bắt đầy đủ thông tin",
+                bullets: ["Bộ lọc tìm kiếm thông minh", "Hiển thị phân cấp rõ ràng", "Responsive trên mobile"],
+                img: "/images/qu-n-l-danh-s-ch-ph-duy-t2.png",
+                icon: <Layers className="w-5 h-5 text-amber-600" />,
+                reverse: true
+              },
+              {
+                title: "Tin tức và nội dung truyền thông",
+                desc: "Cập nhật tin tức mới nhất về ngành, sản phẩm, công nghệ và sự kiện nổi bật. Những thông tin hữu ích, phân tích sâu và xu hướng nóng nhất được cập nhật liên tục.",
+                bullets: ["Biên tập và xuất bản tin bài dễ dàng", "Chuẩn hóa định dạng hiển thị tin tức", "Cơ chế duyệt bài viết đa cấp độ"],
+                img: "/images/qu-n-l-danh-s-ch-ph-duy-t3.png",
+                icon: <Newspaper className="w-5 h-5 text-amber-600" />
+              }
+            ].map((section, idx) => (
+              <div 
+                key={idx} 
+                className="w-full bg-[#ebf0e9] rounded-[2.5rem] md:rounded-[3rem] p-8 lg:p-12 shadow-[0_25px_60px_rgba(47,49,44,0.15)] border border-slate-300/40 relative overflow-hidden transition-all duration-300"
+              >
+                <div className={`grid lg:grid-cols-12 gap-12 items-center ${section.reverse ? 'lg:flex-row-reverse' : ''}`}>
+                  
+                  {/* Left Column: Premium Tablet Mockup Frame */}
+                  <div className={`lg:col-span-6 w-full ${section.reverse ? 'lg:order-last' : 'lg:order-first'}`}>
+                    <div className="relative w-full aspect-[16/10] rounded-[2rem] bg-[#eff4ec] border-[10px] border-[#eff4ec] shadow-[0_20px_50px_rgba(0,0,0,0.06)] overflow-hidden group">
+                      <div className="absolute inset-0 bg-white overflow-hidden rounded-2xl">
+                        <Image 
+                          src={getAssetPath(section.img)} 
+                          alt={section.title} 
+                          fill 
+                          className="object-cover" 
+                        />
+                        
+                        {/* Interactive Zoom Overlay */}
+                        <div 
+                          className="absolute inset-0 bg-black/0 hover:bg-black/25 flex items-center justify-center transition-all duration-300 cursor-pointer"
+                          onClick={() => setZoomImage(section.img)}
+                        >
+                          <button 
+                            className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/95 hover:bg-white text-[#2f312c] font-bold text-xs uppercase tracking-wider rounded-full shadow-2xl scale-0 group-hover:scale-100 transition-all duration-300 transform"
+                          >
+                            <Maximize2 className="w-4 h-4 text-amber-600" />
+                            Xem chi tiết
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Right Column: Copy & Details */}
+                  <div className="lg:col-span-6 space-y-6">
+                    {/* Icon container */}
+                    <div className="w-12 h-12 rounded-xl bg-amber-100/90 border border-amber-200/50 flex items-center justify-center shadow-sm">
+                      {section.icon}
+                    </div>
+
+                    <h3 className="text-2xl md:text-3xl font-bold text-[#2f312c] leading-tight">
+                      {section.title}
+                    </h3>
+                    
+                    <p className="text-sm md:text-base text-[#7e8482] font-medium leading-relaxed">
+                      {section.desc}
+                    </p>
+                    
+                    {section.bullets.length > 0 && (
+                      <div className="space-y-3 pt-2">
+                        {section.bullets.map((bullet, i) => (
+                          <div 
+                            key={i} 
+                            className="flex items-center gap-3 py-2.5 px-4 bg-white/40 border border-white/20 rounded-2xl w-fit shadow-[0_2px_10px_rgba(0,0,0,0.01)] transition-transform duration-300 hover:translate-x-1"
+                          >
+                            <div className="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
+                            <span className="text-xs md:text-sm font-bold text-[#2f312c]/95">{bullet}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+
+
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY CHOOSE US & STATS */}
+      <section id="ve-chung-toi" className="py-28 relative bg-[#fcfcfa] overflow-hidden border-t border-slate-200/40">
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
+          <div className="grid lg:grid-cols-12 gap-16 lg:gap-20 items-center mb-24">
+            
+            {/* Left Column */}
+            <div className="lg:col-span-6 space-y-8 text-left">
+              <h2 className="text-4xl md:text-5xl font-bold leading-[1.15] text-[#2f312c] tracking-tight">
+                Đơn vị hàng đầu trong việc <br />
+                <span className="font-serif italic font-normal text-[#4e5e4e] lowercase">kiểm thử & phát triển</span>
+              </h2>
+              
+              <p className="text-sm md:text-base text-[#7e8482] max-w-xl leading-relaxed font-medium">
+                MeU Solutions mang đến sự đổi mới để cung cấp các giải pháp phù hợp cho khách hàng với kết quả vượt trội. Chúng tôi tự hào là sự đảm bảo thành công cho dự án của bạn.
+              </p>
+              
+              <div className="space-y-3.5 max-w-xl">
+                {[
+                  "Chất lượng sản phẩm vượt trội",
+                  "Áp dụng hệ thống quản lý dự án hiện đại",
+                  "Dịch vụ khách hàng chuyên nghiệp",
+                  "Đội ngũ chuyên gia giàu kinh nghiệm"
+                ].map((item, i) => (
+                  <div 
+                    key={i} 
+                    className="bg-[#eeede8]/80 border-l-[3px] border-[#4e5e4e] px-6 py-4 rounded-r-2xl shadow-[0_2px_8px_rgba(0,0,0,0.01)] transition-transform duration-300 hover:translate-x-1"
+                  >
+                    <span className="font-bold text-sm md:text-base text-[#2f312c]/90">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4">
+                <a 
+                  href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#2f312c] text-white font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-[#4e5e4e] shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                  style={{
+                    clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+                  }}
+                >
+                  Hồ sơ năng lực
+                  <ArrowRight className="w-4 h-4 text-white" />
+                </a>
+              </div>
+            </div>
+            
+            {/* Right Column */}
+            <div className="lg:col-span-6 relative flex justify-center lg:justify-end w-full">
+              <div className="rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(47,49,44,0.12)] w-full max-w-[580px] aspect-[4/3] relative border border-slate-200/20">
+                <Image 
+                  src={getAssetPath("/images/zalo-mini/about.jpg")}
+                  alt="About Us"
+                  fill
+                  className="object-cover hover:scale-102 transition-transform duration-700"
+                />
+              </div>
+              
+              {/* Floating Badge */}
+              <div className="absolute -bottom-10 right-0 lg:-right-4 bg-white/90 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-[0_25px_60px_rgba(47,49,44,0.15)] max-w-[320px] border border-white/50 z-20 text-left">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-amber-100/90 border border-amber-200/50 flex items-center justify-center shadow-sm">
+                    <Handshake className="w-5 h-5 text-amber-600" />
+                  </div>
+                  <div>
+                    <div className="text-3xl font-extrabold text-[#2f312c]">100+</div>
+                    <div className="text-[10px] font-bold text-[#7e8482] tracking-wider uppercase">ĐỐI TÁC TIN CẬY</div>
+                  </div>
+                </div>
+                <p className="text-xs md:text-sm text-[#7e8482] font-semibold italic leading-relaxed">
+                  &quot;Kiến tạo giá trị bền vững qua từng dòng code và giải pháp công nghệ.&quot;
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Stats Row */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
+            {[
+              { val: "8+", label: "NĂM THÀNH LẬP", icon: <History className="w-4 h-4 text-amber-600" /> },
+              { val: "100+", label: "NHÂN SỰ TÀI NĂNG", icon: <Users className="w-4 h-4 text-amber-600" /> },
+              { val: "20+", label: "NĂM KINH NGHIỆM", icon: <Lightbulb className="w-4 h-4 text-amber-600" /> },
+              { val: "100+", label: "ĐỐI TÁC TIÊU BIỂU", icon: <Handshake className="w-4 h-4 text-amber-600" /> },
+            ].map((stat, i) => (
+              <div 
+                key={i} 
+                className="bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(47,49,44,0.06)] border border-slate-200/30 flex flex-col items-center text-center transition-all duration-300 hover:shadow-[0_25px_60px_rgba(47,49,44,0.09)]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-100/70 border border-amber-200/40 flex items-center justify-center mb-6">
+                  {stat.icon}
+                </div>
+                <div className="text-3xl md:text-4xl font-extrabold text-[#2f312c] mb-2">{stat.val}</div>
+                <div className="text-[10px] font-extrabold text-[#7e8482] tracking-widest uppercase">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4.5 PARTNERS SECTION MATCHING SCREENSHOT */}
       <section id="doi-tac" className="py-20 relative bg-gradient-to-b from-white to-blue-50/30 overflow-hidden">
         <div className="container mx-auto px-4 max-w-5xl text-center">
           <h2 className="text-[36px] leading-tight font-bold text-blue-600 mb-4">Một số đơn vị hợp tác</h2>
@@ -242,353 +633,176 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* 2.5 NỀN TẢNG HỢP NHẤT */}
-      <section id="giai-phap" className="relative py-24 bg-white text-gray-900 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-blue-100/50 rounded-full blur-[120px] pointer-events-none" />
-        
-        <div className="container mx-auto relative z-10 max-w-6xl text-center px-4">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-600 font-semibold text-sm mb-8 animate-in fade-in slide-in-from-top-4 duration-700 shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
-            </span>
-            Giải pháp Zalo Mini App
-          </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-            Nền tảng hợp nhất <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">xu hướng chuyển đổi số 4.0</span>
-          </h2>
-          
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150 font-medium leading-relaxed">
-            Mini Zalo App – &quot;Ứng dụng của bạn, ngay trong Zalo&quot;. <br />
-            Không tải, không chờ đợi, chỉ cần mở Zalo là dùng được.
-          </p>
-
-          {/* Featured Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
-            {[
-              { title: "Mini zalo app y khoa Vạn Hạnh", img: getAssetPath("/images/zalo-mini/container15.png") },
-              { title: "Mini zalo app Noni4X", img: getAssetPath("/images/zalo-mini/container18.png") },
-              { title: "Mini zalo app cho phòng khám, bệnh viện", img: getAssetPath("/images/zalo-mini/container23.png") },
-            ].map((card, i) => (
-              <div key={i} className="group flex flex-col bg-[#F4F5F6] rounded-3xl p-4 md:p-5 transition-all duration-300 hover:bg-[#E5B642] hover:shadow-xl hover:shadow-[#E5B642]/20">
-                <div className="relative w-full aspect-square rounded-[1.5rem] overflow-hidden mb-5 bg-white transition-colors group-hover:bg-white/60">
-                  <Image 
-                    src={card.img}
-                    alt={card.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex-1 flex items-start justify-center px-2">
-                  <h3 className="text-gray-900 font-bold text-[15px] md:text-base text-center leading-tight transition-colors group-hover:text-black">
-                    {card.title}
-                  </h3>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      {/* 3. FEATURES GRID */}
-      <section id="tinh-nang" className="py-24 relative bg-[#F8FBFF] overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-20">
-            {[
-              {
-                title: "Đặt lịch khám và quản lý lịch hẹn thông minh",
-                desc: "Thông báo lịch hẹn cho người dùng",
-                img: getAssetPath("/images/zalo-mini/container28.png"),
-              },
-              {
-                title: "Sổ khám bệnh",
-                desc: "Lưu trữ toàn bộ lịch sử khám chữa bệnh của bạn ngay trong Zalo. Không cần mang theo giấy tờ, chỉ cần mở Mini Zalo App là xem được ngay: lịch sử khám, kết quả xét nghiệm, đơn thuốc, chẩn đoán và chỉ số sức khỏe. Dễ dàng tra cứu mọi lúc, mọi nơi.",
-                img: getAssetPath("/images/zalo-mini/container31.png"),
-              },
-              {
-                title: "E-commerce bán hàng",
-                desc: "Mua sản phẩm nhanh chóng, tiện lợi chỉ với vài cú chạm. Thanh toán an toàn qua ZaloPay, nhận hàng tận nơi hoặc lấy tại cửa hàng – tất cả đều nằm gọn trong Mini Zalo App.",
-                img: getAssetPath("/images/zalo-mini/container34.png"),
-              },
-              {
-                title: "Chức năng affiliate",
-                desc: "Trở thành cộng tác viên chỉ trong 30 giây. Chia sẻ link sản phẩm cá nhân ngay trong Zalo, giới thiệu cho bạn bè và nhận hoa hồng hấp dẫn mỗi khi có đơn hàng thành công – hoàn toàn tự động và minh bạch.",
-                img: getAssetPath("/images/zalo-mini/container37.png"),
-              }
-            ].map((feat, i) => (
-              <div key={i} className="flex flex-col">
-                <div className="mb-10 space-y-4">
-                  <h2 className="text-3xl font-bold leading-snug text-[#0066FF] lg:min-h-[90px]">
-                    {feat.title}
-                  </h2>
-                  <p className="text-lg text-[#3B82F6] leading-relaxed font-medium lg:min-h-[160px]">
-                    {feat.desc}
-                  </p>
-                </div>
-                <div className="w-full relative mt-auto">
-                  <Image 
-                    src={feat.img}
-                    alt={feat.title}
-                    width={800}
-                    height={600}
-                    className="w-full h-auto object-contain drop-shadow-sm transition-transform duration-700 hover:scale-[1.02]"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WHY CHOOSE US & STATS */}
-      <section id="ve-chung-toi" className="pt-24 pb-8 relative bg-[#F8FBFF] overflow-hidden border-t border-gray-100">
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 md:mb-20">
-            {/* Left Column */}
-            <div className="space-y-8">
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight text-[#0066FF]">
-                Đơn vị hàng đầu <br className="hidden md:block" />
-                trong việc kiểm thử <br className="hidden md:block" />
-                và phát triển
-              </h2>
-              <p className="text-base md:text-lg text-[#3B82F6] max-w-md leading-relaxed font-medium break-words">
-                MeU Solutions mang đến sự đổi mới để cung cấp
-                các giải pháp phù hợp cho khách hàng với kết quả
-                vượt trội. Chúng tôi tự hào là sự đảm bảo thành
-                công cho dự án của bạn.
-              </p>
-              
-              <div className="space-y-3 max-w-md">
-                {[
-                  "Chất lượng sản phẩm vượt trội",
-                  "Áp dụng hệ thống quản lý dự án hiện đại",
-                  "Dịch vụ khách hàng chuyên nghiệp",
-                  "Đội ngũ chuyên gia giàu kinh nghiệm"
-                ].map((item, i) => (
-                  <div key={i} className="bg-[#EBF2FA] border-l-4 border-[#009688] px-6 py-4 rounded-r-lg">
-                    <span className="font-semibold text-gray-800">{item}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-4">
-                <a 
-                  href="https://drive.google.com/file/d/1xJKBScjJvcgw8bPGt-DYoFr1v8gDRkjt/view"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#00B4FF] hover:bg-[#009CE0] text-white rounded-full px-8 py-3 font-semibold shadow-lg shadow-[#00B4FF]/30 transition-all duration-300 flex items-center gap-2 text-sm uppercase tracking-wider w-fit"
-                >
-                  Hồ sơ năng lực
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                </a>
-              </div>
-            </div>
-            
-            {/* Right Column */}
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="rounded-2xl overflow-hidden shadow-2xl w-full max-w-[616px] h-[460px] relative">
-                <Image 
-                  src={getAssetPath("/images/zalo-mini/about.jpg")}
-                  alt="About Us"
-                  width={616}
-                  height={460}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              
-              {/* Floating Badge */}
-              <div className="absolute -bottom-8 right-0 lg:right-0 bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl max-w-[280px] border border-white/40 z-20">
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-500">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 11.5 4 18M13 11.5l7-7"/><path d="M8.5 13.5 10 15l-1.5 1.5-1.5-1.5Z"/><path d="M15.5 10.5 14 9l1.5-1.5 1.5 1.5Z"/><path d="M19 19a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3l-2.5-3H9.5L7 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15Z"/></svg>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900">100+</div>
-                    <div className="text-xs font-semibold text-gray-500 tracking-wider">ĐỐI TÁC TIN CẬY</div>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-600 font-medium italic mb-0">
-                  &quot;Kiến tạo giá trị bền vững qua từng dòng code và giải pháp công nghệ.&quot;
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Stats Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-6 border-t border-blue-100/50">
-            {[
-              { val: "8+", label: "Năm thành lập" },
-              { val: "100+", label: "Nhân sự tài năng" },
-              { val: "20+", label: "Năm kinh nghiệm" },
-              { val: "100+", label: "Đối tác tiêu biểu" },
-            ].map((stat, i) => (
-              <div key={i} className="text-left md:text-center">
-                <div className="text-4xl font-bold text-[#0066FF] mb-2">{stat.val}</div>
-                <div className="text-sm font-semibold text-[#3B82F6]">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. CONTACT SECTION */}
-      <section id="lien-he" className="py-24 relative bg-gray-50 overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
-            
-            {/* Left Column: Heading & Info */}
-            <div className="space-y-10">
-              <div className="space-y-6">
-                <h2 className="text-5xl md:text-6xl font-bold leading-tight text-[#0066FF] outline-none">
-                  Sẵn sàng đồng <br /> hành cùng sự <br /> phát triển của bạn
-                </h2>
-                <p className="text-lg text-[#3B82F6] max-w-md font-medium leading-relaxed">
-                  Vui lòng để lại thông tin hoặc liên hệ trực tiếp với chúng tôi qua các kênh dưới đây để được tư vấn giải pháp tốt nhất.
-                </p>
-              </div>
+      <section id="lien-he" className="py-24 relative bg-[#f6f5f0] overflow-hidden border-t border-slate-200/40">
+        <div className="container mx-auto px-4 max-w-6xl text-center">
+          
+          {/* Header centered */}
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight text-[#2f312c] tracking-tight mb-4">
+              Sẵn sàng đồng hành cùng sự <br /> phát triển của bạn
+            </h2>
+            <p className="text-sm md:text-base text-[#7e8482] max-w-2xl mx-auto font-medium leading-relaxed">
+              Vui lòng để lại thông tin hoặc liên hệ trực tiếp với chúng tôi qua các kênh dưới đây để được tư vấn giải pháp tốt nhất.
+            </p>
+          </div>
 
-              <div className="space-y-8">
+          {/* Unified Card Container */}
+          <div className="w-full bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-200/60 overflow-hidden relative z-10">
+            <div className="grid md:grid-cols-12 h-full">
+              
+              {/* Left Column: Contact Info filling the left area */}
+              <div className="md:col-span-5 bg-[#eeebe5] p-10 lg:p-14 flex flex-col justify-center space-y-8 text-left h-full">
                 {[
                   { 
-                    icon: <MapPin className="w-5 h-5 text-orange-400" />, 
+                    icon: <MapPin className="w-4 h-4 text-[#c5a040]" />, 
                     title: "VP Đại diện", 
                     desc: "Tầng 17 Vincom center, 72 đường Lê Thánh Tôn, P. Bến Nghé, Q.1, TP. HCM" 
                   },
                   { 
-                    icon: <MapPin className="w-5 h-5 text-orange-400" />, 
+                    icon: <MapPin className="w-4 h-4 text-[#c5a040]" />, 
                     title: "VP Phát triển", 
                     desc: "03 Sông Thao, Phường 2, Quận Tân Bình, TP. HCM" 
                   },
                   { 
-                    icon: <Phone className="w-5 h-5 text-orange-400" />, 
+                    icon: <Phone className="w-4 h-4 text-[#c5a040]" />, 
                     title: "Điện thoại", 
                     desc: "(+84) 2841099879" 
                   },
                   { 
-                    icon: <Mail className="w-5 h-5 text-orange-400" />, 
+                    icon: <Mail className="w-4 h-4 text-[#c5a040]" />, 
                     title: "Email", 
                     desc: "contact@meu-solutions.com" 
                   }
                 ].map((info, i) => (
-                  <div key={i} className="flex gap-4 items-start group">
-                    <div className="w-12 h-12 rounded-xl bg-gray-200/50 text-gray-600 flex items-center justify-center shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                  <div key={i} className="flex gap-4 items-start">
+                    <div className="w-10 h-10 rounded-[0.8rem] bg-[#e4e2dd] text-[#c5a040] flex items-center justify-center shrink-0">
                       {info.icon}
                     </div>
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">{info.title}</h4>
-                      <p className="text-gray-900 font-medium leading-relaxed">{info.desc}</p>
+                    <div className="space-y-1 mt-0.5">
+                      <h4 className="text-[11px] font-medium text-[#2f312c]">{info.title}</h4>
+                      <p className="text-[13px] text-[#2f312c] font-normal leading-relaxed break-words">{info.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <div className="relative">
-              {submitted ? (
-                <div className="bg-white p-12 md:p-16 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white relative z-10 text-center space-y-6 animate-in fade-in zoom-in duration-500">
-                  <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-100">
-                    <svg className="w-10 h-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-3xl font-bold text-gray-900">Cảm ơn bạn!</h3>
-                  <p className="text-gray-500 text-lg leading-relaxed">
-                    Yêu cầu của bạn đã được gửi thành công. <br />
-                    Chúng tôi sẽ liên hệ lại sớm nhất.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-blue-600 hover:text-blue-700 font-bold transition-all pt-4 flex items-center justify-center gap-2 mx-auto uppercase tracking-wider text-sm"
-                  >
-                    Gửi yêu cầu khác
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </button>
-                </div>
-              ) : (
-                <div className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white relative z-10">
-                  <form onSubmit={handleSubmit} className="space-y-8">
-                    <div className="space-y-3">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Họ và tên *</label>
-                      <input 
-                        type="text" 
-                        name="full_name"
-                        value={formData.full_name}
-                        onChange={handleChange}
-                        placeholder="Nguyễn Văn A"
-                        required
-                        disabled={loading}
-                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
-                      />
+              {/* Right Column: Form in pure white */}
+              <div className="md:col-span-7 bg-white p-10 lg:p-14 flex flex-col justify-center text-left">
+                {submitted ? (
+                  <div className="space-y-6 text-center py-12 animate-in fade-in zoom-in duration-500">
+                    <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+                      <svg className="w-10 h-10 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
                     </div>
-                    
-                    <div className="space-y-3">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Số điện thoại *</label>
-                      <input 
-                        type="text" 
-                        name="phone_number"
-                        value={formData.phone_number}
-                        onChange={handleChange}
-                        placeholder="0901 234 567"
-                        required
-                        disabled={loading}
-                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
-                      />
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Email</label>
-                      <input 
-                        type="email" 
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="name@company.com"
-                        disabled={loading}
-                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium outline-none disabled:opacity-50"
-                      />
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-4">Câu hỏi hoặc yêu cầu *</label>
-                      <textarea 
-                        name="message"
-                        rows={4}
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Tôi muốn tìm hiểu thêm về Zalo Mini App..."
-                        required
-                        disabled={loading}
-                        className="w-full bg-[#EAEAEA]/50 border-none rounded-2xl px-6 py-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none font-medium outline-none disabled:opacity-50"
-                      />
-                    </div>
-
-                    <button 
-                      type="submit" 
-                      disabled={loading}
-                      className="w-full bg-gradient-to-r from-[#0066FF] to-[#00D1FF] hover:opacity-90 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-lg shadow-blue-500/25 text-lg outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                    <h3 className="text-3xl font-bold text-[#2f312c]">Cảm ơn bạn!</h3>
+                    <p className="text-[#7e8482] text-base leading-relaxed">
+                      Yêu cầu của bạn đã được gửi thành công. <br />
+                      Chúng tôi sẽ liên hệ lại sớm nhất.
+                    </p>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="text-[#2f312c] hover:text-[#4e5e4e] font-bold transition-all pt-4 flex items-center justify-center gap-2 mx-auto uppercase tracking-wider text-xs"
                     >
-                      {loading ? (
-                        <>
-                          Đang gửi...
-                          <Loader2 className="w-6 h-6 animate-spin" />
-                        </>
-                      ) : (
-                        <>
-                          Gửi yêu cầu
-                          <Send className="w-6 h-6" />
-                        </>
-                      )}
+                      Gửi yêu cầu khác
+                      <ArrowRight className="w-4 h-4 text-[#2f312c]" />
                     </button>
-                  </form>
-                </div>
-              )}
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    
+                    {/* Form Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                      
+                      {/* Họ và tên */}
+                      <div className="space-y-2">
+                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Họ và tên</label>
+                        <input 
+                          type="text" 
+                          name="full_name"
+                          value={formData.full_name}
+                          onChange={handleChange}
+                          placeholder="Jane"
+                          required
+                          disabled={loading}
+                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
+                        />
+                      </div>
 
-              
-              {/* Subtle background blob for the card */}
-              <div className="absolute -top-10 -right-10 w-64 h-64 bg-yellow-50 rounded-full blur-3xl opacity-50 -z-10" />
+                      {/* Số điện thoại */}
+                      <div className="space-y-2">
+                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Số điện thoại</label>
+                        <input 
+                          type="text" 
+                          name="phone_number"
+                          value={formData.phone_number}
+                          onChange={handleChange}
+                          placeholder="09xxxxxxxx"
+                          required
+                          disabled={loading}
+                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
+                        />
+                      </div>
+
+                      {/* Email */}
+                      <div className="space-y-2">
+                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Email</label>
+                        <input 
+                          type="email" 
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="jane@example.com"
+                          disabled={loading}
+                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
+                        />
+                      </div>
+
+                      {/* Câu hỏi hoặc yêu cầu */}
+                      <div className="space-y-2">
+                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Câu hỏi hoặc yêu cầu</label>
+                        <input 
+                          type="text" 
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          placeholder="example"
+                          required
+                          disabled={loading}
+                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
+                        />
+                      </div>
+
+                    </div>
+
+                    {/* Submit Button slanted */}
+                    <div className="pt-6">
+                      <button 
+                        type="submit" 
+                        disabled={loading}
+                        className="w-full py-4 bg-[#8fa492] hover:bg-[#7d9380] text-white font-bold text-[11px] tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                        style={{
+                          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%)"
+                        }}
+                      >
+                        {loading ? (
+                          <>
+                            Đang gửi...
+                            <Loader2 className="w-4 h-4 animate-spin text-white" />
+                          </>
+                        ) : (
+                          <>
+                            Gửi yêu cầu
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                  </form>
+                )}
+              </div>
+
             </div>
           </div>
         </div>
@@ -596,6 +810,35 @@ export default function HomePageClient() {
 
       {/* 6. FOOTER */}
       <MeUFooter />
+
+      {/* LIGHTBOX MODAL FOR ZOOMING IMAGES */}
+      {zoomImage && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-300"
+          onClick={() => setZoomImage(null)}
+        >
+          {/* Close button */}
+          <button 
+            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all border border-white/10 shadow-lg cursor-pointer"
+            onClick={() => setZoomImage(null)}
+          >
+            <X className="w-6 h-6" />
+          </button>
+          
+          {/* Image Container with scale-in animation */}
+          <div 
+            className="relative max-w-5xl w-full aspect-[16/10] bg-neutral-900 border-[10px] border-[#eff4ec] rounded-[2rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image 
+              src={getAssetPath(zoomImage)} 
+              alt="Zoomed Detail" 
+              fill
+              className="object-cover"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

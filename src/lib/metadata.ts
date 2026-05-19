@@ -3,7 +3,7 @@ import { constructMetadata } from './seo';
 import { getAssetPath } from './assets';
 
 
-const DEFAULT_SOCIAL_IMAGE = getAssetPath('/images/zalo-mini/zalo-seo.png');
+const DEFAULT_SOCIAL_IMAGE = getAssetPath('/images/sohoa.png');
 
 
 export async function generateSEOMetadata(options?: {
@@ -20,16 +20,17 @@ export async function generateSEOMetadata(options?: {
   // We use static defaults for now.
   
   return constructMetadata({
-    title: options?.title || 'MeU Solutions - Zalo Mini App chuyên nghiệp',
-    description: options?.description || 'Giải pháp Zalo Mini App toàn diện giúp doanh nghiệp bứt phá doanh số và tối ưu vận hành.',
+    title: options?.title || 'MeU Solutions - Xây dựng nền tảng tin tức số chuyên nghiệp',
+    description: options?.description || 'MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.',
     image: options?.image || DEFAULT_SOCIAL_IMAGE,
     url: options?.url,
     type: options?.type,
     keywords: options?.keywords || [
-      'Zalo Mini App',
       'MeU Solutions',
-      'Mini App cho doanh nghiệp',
-      'phát triển Zalo Mini App',
+      'tin tức số',
+      'nền tảng tin tức số',
+      'xây dựng website tin tức',
+      'Chuyển đổi số',
     ],
     noIndex: options?.noIndex,
     siteFavicon: options?.siteFavicon,
