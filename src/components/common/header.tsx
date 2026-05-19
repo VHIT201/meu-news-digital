@@ -68,9 +68,9 @@ export default function Header() {
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-500",
-        !scrolled 
+        (!scrolled && !isOpen) 
           ? "bg-transparent py-5" 
-          : "bg-white/95 backdrop-blur-md py-2 border-b border-gray-100 shadow-md"
+          : "bg-white/80 backdrop-blur-md py-2 border-b border-gray-100 shadow-md"
       )}
     >
       <div className="container mx-auto px-4 md:px-10 lg:px-20">
@@ -91,7 +91,7 @@ export default function Header() {
               <div className="relative flex items-center gap-3">
                 <div className={cn(
                   "transition-all duration-500 transform-gpu",
-                  scrolled ? "scale-90" : "scale-100"
+                  (scrolled || isOpen) ? "scale-90" : "scale-100"
                 )}>
                   <Image 
                     src={getAssetPath("/images/me-u-solutions0.png")} 
@@ -100,7 +100,7 @@ export default function Header() {
                     height={70} 
                     className={cn(
                         "w-auto h-12 md:h-14 object-contain transition-all duration-300",
-                        !scrolled ? "brightness-110 saturate-150" : "brightness-100"
+                        (!scrolled && !isOpen) ? "brightness-110 saturate-150" : "brightness-100"
                     )}
                     priority
                   />
@@ -148,7 +148,7 @@ export default function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden shadow-xl"
+            className="lg:hidden bg-white/90 backdrop-blur-md border-t border-gray-100 overflow-hidden shadow-xl"
           >
             <div className="p-5 space-y-2">
               {navItems.map((link) => (
