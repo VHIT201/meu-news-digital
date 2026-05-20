@@ -162,7 +162,7 @@ export default function HomePageClient() {
                 <button 
                   className="bg-[#2f312c] hover:bg-black text-white pl-7 pr-9 py-3.5 font-bold text-[11px] tracking-widest uppercase transition-colors flex items-center gap-3 shadow-lg shadow-black/5"
                   style={{
-                    clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+                    clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)"
                   }}
                 >
                   BẮT ĐẦU NGAY
@@ -173,17 +173,17 @@ export default function HomePageClient() {
 
             {/* Right Column: Glassmorphism Cards Container */}
             <div className="lg:col-span-5 w-full max-w-[440px] lg:ml-auto animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
-              {/* Outer box with perfect slanted border and top-left cut corner */}
+              {/* Outer box with perfect slanted border and top-left/bottom-right cut corners */}
               <div 
                 className="p-[1px] bg-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] rounded-[32px] overflow-hidden"
                 style={{
-                  clipPath: "polygon(36px 0, 100% 0, 100% 100%, 0 100%, 0 36px)"
+                  clipPath: "polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px)"
                 }}
               >
                 <div 
                   className="bg-[#FCFCFC] p-8 flex flex-col gap-6"
                   style={{
-                    clipPath: "polygon(35.5px 0, 100% 0, 100% 100%, 0 100%, 0 35.5px)"
+                    clipPath: "polygon(35.5px 0, 100% 0, 100% calc(100% - 35.5px), calc(100% - 35.5px) 100%, 0 100%, 0 35.5px)"
                   }}
                 >
                   {[
@@ -236,9 +236,6 @@ export default function HomePageClient() {
             <div className="lg:col-span-6 w-full max-w-xl mx-auto animate-in fade-in slide-in-from-left-8 duration-1000">
               <div 
                 className="w-full aspect-[4/3] rounded-[2.5rem] bg-[#EAECE6]/80 flex items-center justify-center p-8 relative shadow-inner overflow-hidden"
-                style={{
-                  clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%)"
-                }}
               >
                 <div className="relative w-full h-full transition-transform duration-500 hover:scale-105 cursor-pointer">
                   <Image 
@@ -521,7 +518,7 @@ export default function HomePageClient() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#2f312c] text-white font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-[#4e5e4e] shadow-md hover:shadow-lg hover:-translate-y-0.5"
                   style={{
-                    clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+                    clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)"
                   }}
                 >
                   Hồ sơ năng lực
@@ -534,7 +531,7 @@ export default function HomePageClient() {
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end w-full">
               <div className="rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(47,49,44,0.12)] w-full max-w-[580px] aspect-[4/3] relative border border-slate-200/20">
                 <Image 
-                  src={getAssetPath("/images/zalo-mini/about.jpg")}
+                  src={getAssetPath("/images/sohoa.png")}
                   alt="About Us"
                   fill
                   className="object-cover hover:scale-102 transition-transform duration-700"

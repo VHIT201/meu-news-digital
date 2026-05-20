@@ -45,7 +45,7 @@ export const ScrollToTop = () => {
             "border border-white/10 cursor-pointer"
           )}
           style={{
-            clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)"
+            clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)"
           }}
           aria-label="Scroll to top"
         >
