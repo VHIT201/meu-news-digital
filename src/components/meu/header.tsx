@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -8,16 +8,17 @@ import { Menu, X } from "lucide-react";
 import { MeUButton } from "./meu-button";
 
 const navItems = [
-  { label: "TRANG CHỦ", href: "/" },
+  { label: "TRANG CHỦ", href: "/", scrollTo: "trang-chu" },
   { label: "TIN TỨC", href: "/news" },
-  { label: "SẢN PHẨM", href: "/features" },
-  { label: "GIỚI THIỆU", href: "/about" },
+  { label: "SẢN PHẨM", href: "/features", scrollTo: "giai-phap" },
+  { label: "GIỚI THIỆU", href: "/about", scrollTo: "ve-chung-toi" },
 ];
 
 export const MeUHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isHomePage = pathname === "/" || pathname === "";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +27,33 @@ export const MeUHeader = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleNavClick = useCallback((item: typeof navItems[0], e: React.MouseEvent) => {
+    setMobileMenuOpen(false);
+    // On homepage with a scrollTo target, scroll to section instead of navigating
+    if (isHomePage && item.scrollTo) {
+      e.preventDefault();
+      const el = document.getElementById(item.scrollTo);
+      if (el) {
+        // Small delay to let mobile menu close first
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      }
+    }
+  }, [isHomePage]);
+
+  const handleContactClick = useCallback(() => {
+    setMobileMenuOpen(false);
+    if (isHomePage) {
+      const el = document.getElementById("lien-he");
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      }
+    }
+  }, [isHomePage]);
 
   return (
     <header
@@ -56,18 +84,19 @@ export const MeUHeader = () => {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-10">
           {navItems.map((item) => (
-            <Link
+            <a
               key={item.href}
-              href={item.href}
+              href={isHomePage && item.scrollTo ? `#${item.scrollTo}` : item.href}
+              onClick={(e) => handleNavClick(item, e)}
               className={cn(
-                "text-[13px] font-bold tracking-widest transition-all hover:text-[#F39200] relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-[#F39200] after:transition-all",
+                "text-[13px] font-bold tracking-widest transition-all hover:text-[#F39200] relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-[#F39200] after:transition-all cursor-pointer",
                 pathname === item.href 
                   ? "text-[#F39200] after:w-full" 
                   : "text-slate-800 after:w-0 hover:after:w-full"
               )}
             >
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -75,6 +104,7 @@ export const MeUHeader = () => {
         <div className="hidden lg:block">
           <MeUButton 
             className="bg-black text-white hover:bg-slate-800 rounded-full px-10 py-3 h-auto text-[11px] font-black tracking-widest"
+            onClick={handleContactClick}
           >
             LIÊN HỆ
           </MeUButton>
@@ -93,19 +123,22 @@ export const MeUHeader = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-slate-100 p-8 flex flex-col gap-6 shadow-2xl animate-in fade-in slide-in-from-top-4 duration-300">
           {navItems.map((item) => (
-            <Link
+            <a
               key={item.href}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
+              href={isHomePage && item.scrollTo ? `#${item.scrollTo}` : item.href}
+              onClick={(e) => handleNavClick(item, e)}
               className={cn(
                 "text-lg font-bold tracking-widest",
                 pathname === item.href ? "text-[#F39200]" : "text-slate-800"
               )}
             >
               {item.label}
-            </Link>
+            </a>
           ))}
-          <MeUButton className="bg-black text-white w-full py-4 mt-4">
+          <MeUButton 
+            className="bg-black text-white w-full py-4 mt-4"
+            onClick={handleContactClick}
+          >
             LIÊN HỆ
           </MeUButton>
         </div>
@@ -113,3 +146,4 @@ export const MeUHeader = () => {
     </header>
   );
 };
+

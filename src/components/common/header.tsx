@@ -35,22 +35,31 @@ export default function Header() {
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const isMobile = isOpen;
     setIsOpen(false);
+    
     if (pathname === "/") {
       if (href.startsWith("#")) {
         e.preventDefault();
         const targetId = href.replace("#", "");
-        const element = document.getElementById(targetId);
-        if (element) {
-          const offset = 80;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.scrollY - offset;
+        
+        // On mobile, wait 300ms for the drawer menu height animation to complete
+        // so that the element position calculation is accurate and the scroll is not cancelled.
+        const delay = isMobile ? 300 : 0;
+        
+        setTimeout(() => {
+          const element = document.getElementById(targetId);
+          if (element) {
+            const offset = 80;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - offset;
 
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-        }
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth"
+            });
+          }
+        }, delay);
       }
     } else {
       if (href.startsWith("#")) {
