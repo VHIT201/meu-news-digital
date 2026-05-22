@@ -17,7 +17,7 @@ import type { Metadata } from 'next';
 export async function generateMetadata1(): Promise<Metadata> {
   return generateSEOMetadata();
   // Uses: site_name, seo_description, site_favicon from API
-  // Uses: /images/sohoa.png as default social image
+  // Uses: /images/E-COMMERCE.png as default social image
 }
 
 // ============================================
@@ -27,7 +27,7 @@ export async function generateMetadata1(): Promise<Metadata> {
 export async function generateMetadata2(): Promise<Metadata> {
   return generateSEOMetadata({
     title: 'Về chúng tôi',
-    description: 'Tìm hiểu về chương trình đào tạo CEO VCCI'
+    description: 'Tìm hiểu về dịch vụ phát triển nền tảng tin tức số của MeU Solutions'
   });
   // Site settings (favicon) auto-loaded from API
   // Social image defaults to /images/sohoa.png
@@ -66,8 +66,8 @@ export async function generateMetadata3(): Promise<Metadata> {
 export async function generateMetadata4(): Promise<Metadata> {
   return generateSEOMetadata({
     title: 'Đăng ký tham gia',
-    description: 'Đăng ký ngay để trở thành thành viên chương trình CEO VCCI',
-    keywords: ['đăng ký', 'ceo', 'đào tạo', 'vcci'],
+    description: 'Đăng ký tư vấn xây dựng giải pháp tin tức số chuyên nghiệp từ MeU Solutions',
+    keywords: ['đăng ký tư vấn', 'nền tảng tin tức', 'meu solutions'],
     noIndex: false  // Allow indexing for this page
   });
 }
@@ -95,8 +95,8 @@ export async function generateMetadata5(): Promise<Metadata> {
 export async function generateMetadata6(): Promise<Metadata> {
   // Fetch program data (in real implementation, use params.id)
   const program = {
-    name: 'Chương trình CEO Xuất sắc 2026',
-    description: 'Khóa đào tạo CEO chuyên nghiệp',
+    name: 'Nền tảng Tin tức số Enterprise 2026',
+    description: 'Giải pháp xây dựng báo điện tử và trang tin tức số cho doanh nghiệp',
     image: getAssetPath('/uploads/program-banner.jpg')
 
   };
@@ -106,7 +106,7 @@ export async function generateMetadata6(): Promise<Metadata> {
     description: program.description,
     image: program.image,
     type: 'product',
-    keywords: ['chương trình ceo', 'đào tạo lãnh đạo', 'vcci']
+    keywords: ['giải pháp tin tức số', 'báo điện tử', 'meu solutions']
   });
 }
 
@@ -114,7 +114,7 @@ export async function generateMetadata6(): Promise<Metadata> {
 // Key Benefits:
 // ============================================
 // ✅ Auto-fetches site_name, seo_description, site_favicon from API
-// ✅ Uses stable default social image: /images/sohoa.png
+// ✅ Uses stable default social image: /images/E-COMMERCE.png
 // ✅ Consistent SEO across all pages with site settings
 // ✅ Fallback to default values if API fails
 // ✅ Override any field as needed per page
@@ -128,4 +128,4 @@ export async function generateMetadata6(): Promise<Metadata> {
 // - seo_description: Default meta description
 // - seo_title: SEO title override
 // - site_favicon: Favicon URL
-// - social image: /images/sohoa.png by default, or custom via options.image
+// - social image: /images/E-COMMERCE.png by default, or custom via options.image

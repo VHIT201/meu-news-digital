@@ -10,82 +10,41 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-// API imports removed for static landing page
 
 const formSchema = z.object({
-  companyName: z.string().min(1, "Vui lòng nhập tên công ty").max(200),
-  companyAddress: z.string().min(1, "Vui lòng nhập địa chỉ").max(500),
-  taxCode: z.string().min(1, "Vui lòng nhập MST").max(50),
-  industry: z.string().min(1, "Vui lòng nhập ngành nghề").max(200),
-  isVcciMember: z.string().min(1, "Vui lòng chọn"),
-  memberCode: z.string().max(100).optional(),
-  referralSource: z.string().max(500).optional(),
-  fullName: z.string().min(1, "Vui lòng nhập họ tên").max(100),
+  companyName: z.string().min(1, "Vui lòng nhập tên công ty/doanh nghiệp").max(200),
+  companyAddress: z.string().min(1, "Vui lòng nhập địa chỉ doanh nghiệp").max(500),
+  taxCode: z.string().max(50).optional(),
+  industry: z.string().min(1, "Vui lòng nhập lĩnh vực hoạt động").max(200),
+  fullName: z.string().min(1, "Vui lòng nhập họ tên người liên hệ").max(100),
   position: z.string().min(1, "Vui lòng nhập chức vụ").max(100),
-  jobDescription: z.string().min(1, "Vui lòng nhập mô tả công việc").max(1000),
-  previousStudent: z.string().min(1, "Vui lòng chọn"),
-  successFailure: z.string().min(1, "Vui lòng nhập").max(2000),
-  birthDate: z.string().min(1, "Vui lòng nhập ngày sinh"),
   mobile: z.string().min(1, "Vui lòng nhập số điện thoại").max(20),
   email: z.string().email("Email không hợp lệ").max(255),
-  englishLevel: z.string().optional(),
-  improveEnglish: z.string().optional(),
-  commitAttendance: z.boolean().refine(val => val === true, "Bạn cần đồng ý cam kết này"),
-  goals: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1"),
-  skillsFocus: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1"),
-  scholarshipReason: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1"),
-  boardParticipation: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1"),
-  commitRules: z.boolean().refine(val => val === true, "Bạn cần đồng ý"),
-  commitCooperate: z.boolean().refine(val => val === true, "Bạn cần đồng ý"),
-  commitShare: z.boolean().refine(val => val === true, "Bạn cần đồng ý"),
-  commitGiveBack: z.boolean().refine(val => val === true, "Bạn cần đồng ý"),
+  goals: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1 mục tiêu"),
+  featuresFocus: z.array(z.string()).min(1, "Vui lòng chọn ít nhất 1 tính năng"),
+  commitRules: z.boolean().refine(val => val === true, "Bạn cần đồng ý với điều khoản này"),
   message: z.string().max(2000).optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
-const previousStudentOptions = [
-  "Tôi chưa tham gia chính thức lớp nào",
-  "Tôi là học viên lớp CEO MEU 2022",
-  "Tôi là học viên lớp CEO MEU 2023",
-  "Tôi là học viên lớp CEO MEU 2024 - K1",
-  "Tôi là học viên lớp CEO MEU 2024 - K2",
-];
-
 const goalOptions = [
-  "Mục tiêu phát triển doanh nghiệp lên tầm cao mới với doanh thu, nhân sự, vận hành đột phá",
-  "Muốn hệ thống hóa lại kiến thức, công ty càng phát triển thì càng thấy thiếu kiến thức",
-  "Mong muốn được kết nối cộng đồng, học hỏi thêm từ các Giảng Viên, các học viên khác",
+  "Xây dựng trang tin tức nội bộ cho doanh nghiệp",
+  "Xây dựng trang báo điện tử / tạp chí số chuyên nghiệp",
+  "Tích hợp cổng thông tin truyền thông thương hiệu",
+  "Tối ưu hóa SEO và tăng trải nghiệm đọc của người dùng",
 ];
 
-const skillOptions = [
-  "Tư duy lãnh đạo",
-  "Chiến lược, Kinh doanh",
-  "Kinh doanh",
-  "Nhân sự",
-  "Tài chính",
+const featureOptions = [
+  "Hệ quản trị nội dung CMS tối ưu SEO",
+  "Giao diện thiết kế cao cấp, responsive",
+  "Tích hợp AI hỗ trợ viết bài / dịch thuật",
+  "Phân tích lưu lượng truy cập thời gian thực",
+  "Cấu trúc Microservices sẵn sàng mở rộng",
 ];
-
-const scholarshipReasonOptions = [
-  "Mong muốn có cơ hội học tập để phát triển tập đoàn, công ty lớn mạnh và đầu tư ngược lại cho các bạn trẻ Khởi Nghiệp",
-  "Tôi cầu thị muốn học hỏi bài bản vì tôi chỉ có kinh nghiệm thực tế",
-  "Tôi muốn đóng góp vào sự phát triển chung của Cộng Đồng Doanh Nghiệp Việt Nam",
-];
-
-const boardOptions = [
-  "Tham gia Ban Điều Hành",
-  "Hậu cần",
-  "Truyền thông, thiết kế",
-  "MC, Văn nghệ",
-  "Tài trợ",
-  "Liên hệ, kết nối với các giảng viên",
-];
-
-// No-op for static version
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h4 className="text-xl font-bold text-gray-900 border-b border-gray-200 pb-3 mb-6 mt-10 first:mt-0">
@@ -134,28 +93,13 @@ export const RegistrationForm = () => {
       companyAddress: "",
       taxCode: "",
       industry: "",
-      isVcciMember: "",
-      memberCode: "",
-      referralSource: "",
       fullName: "",
       position: "",
-      jobDescription: "",
-      previousStudent: "",
-      successFailure: "",
-      birthDate: "",
       mobile: "",
       email: "",
-      englishLevel: "",
-      improveEnglish: "",
-      commitAttendance: false,
       goals: [],
-      skillsFocus: [],
-      scholarshipReason: [],
-      boardParticipation: [],
+      featuresFocus: [],
       commitRules: false,
-      commitCooperate: false,
-      commitShare: false,
-      commitGiveBack: false,
       message: "",
     },
   });
@@ -166,12 +110,12 @@ export const RegistrationForm = () => {
       // simulate delay
       await new Promise(resolve => setTimeout(resolve, 1500));
       
-      console.log("Mock Form Data:", data);
+      console.log("Form Data:", data);
       
       setSubmitted(true);
       toast({
         title: "Đăng ký thành công!",
-        description: "Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.",
+        description: "Yêu cầu tư vấn của bạn đã được ghi nhận.",
       });
     } catch {
       toast({
@@ -196,9 +140,9 @@ export const RegistrationForm = () => {
         </div>
         <h3 className="text-3xl font-bold text-gray-900 mb-4">Đăng Ký Thành Công!</h3>
         <p className="text-lg text-gray-600 mb-10 leading-relaxed max-w-xl mx-auto">
-          Cảm ơn bạn đã đăng ký chương trình CEO 4.0 - 2026.
+          Cảm ơn bạn đã đăng ký tư vấn giải pháp tin tức số từ MeU Solutions.
           <br />
-          Chúng tôi sẽ xem xét hồ sơ và liên hệ trong vòng 5 ngày làm việc.
+          Đội ngũ chuyên gia của chúng tôi sẽ liên hệ lại với bạn trong vòng 24 giờ làm việc.
         </p>
         <div className="flex items-center justify-center gap-4">
             <Button onClick={() => { setSubmitted(false); form.reset(); }} variant="outline" className="rounded-2xl px-6 py-6 font-semibold">
@@ -229,14 +173,14 @@ export const RegistrationForm = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                 <FormField control={form.control} name="companyName" render={({ field }) => (
                     <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Tên công ty *</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập tên công ty" {...field} /></FormControl>
+                    <FormLabel className="text-gray-900 font-semibold">Tên doanh nghiệp *</FormLabel>
+                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập tên doanh nghiệp" {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
                 )} />
                 <FormField control={form.control} name="taxCode" render={({ field }) => (
                     <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Mã số thuế (MST) *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Mã số thuế (nếu có)</FormLabel>
                     <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập MST" {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
@@ -245,7 +189,7 @@ export const RegistrationForm = () => {
 
                 <FormField control={form.control} name="companyAddress" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Địa chỉ công ty *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Địa chỉ doanh nghiệp *</FormLabel>
                     <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập địa chỉ trụ sở chính" {...field} /></FormControl>
                     <FormMessage />
                 </FormItem>
@@ -253,56 +197,19 @@ export const RegistrationForm = () => {
 
                 <FormField control={form.control} name="industry" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Ngành nghề *</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập ngành nghề hoạt động" {...field} /></FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                <FormField control={form.control} name="isVcciMember" render={({ field }) => (
-                <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Công ty bạn đã là Hội viên MEU chưa? *</FormLabel>
-                    <FormControl>
-                    <RadioGroup onValueChange={field.onChange} value={field.value} className="flex gap-8">
-                        <label className="flex items-center gap-3 cursor-pointer">
-                        <RadioGroupItem value="yes" className="w-5 h-5" />
-                        <span className="text-sm font-medium">Hội viên MEU</span>
-                        </label>
-                        <label className="flex items-center gap-3 cursor-pointer">
-                        <RadioGroupItem value="no" className="w-5 h-5"/>
-                        <span className="text-sm font-medium">Chưa gia nhập</span>
-                        </label>
-                    </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                {form.watch("isVcciMember") === "yes" && (
-                <FormField control={form.control} name="memberCode" render={({ field }) => (
-                    <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Mã số Hội Viên</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập mã số hội viên MEU" {...field} /></FormControl>
-                    <FormMessage />
-                    </FormItem>
-                )} />
-                )}
-
-                <FormField control={form.control} name="referralSource" render={({ field }) => (
-                <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Nguồn giới thiệu</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nguồn / Người / Hiệp hội giới thiệu (Nếu có)" {...field} /></FormControl>
+                    <FormLabel className="text-gray-900 font-semibold">Lĩnh vực hoạt động *</FormLabel>
+                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Ví dụ: Truyền thông, Bán lẻ, Giáo dục..." {...field} /></FormControl>
                     <FormMessage />
                 </FormItem>
                 )} />
 
                 {/* Personal Info */}
-                <SectionTitle>Thông Tin Cá Nhân</SectionTitle>
+                <SectionTitle>Thông Tin Liên Hệ</SectionTitle>
 
                 <div className="grid md:grid-cols-2 gap-6">
                 <FormField control={form.control} name="fullName" render={({ field }) => (
                     <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Họ tên người đăng ký *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Họ tên người liên hệ *</FormLabel>
                     <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Nhập họ và tên đầy đủ" {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
@@ -310,53 +217,13 @@ export const RegistrationForm = () => {
                 <FormField control={form.control} name="position" render={({ field }) => (
                     <FormItem>
                     <FormLabel className="text-gray-900 font-semibold">Chức vụ hiện tại *</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Tổng Giám Đốc, Giám Đốc..." {...field} /></FormControl>
+                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" placeholder="Tổng Giám Đốc, Giám Đốc, Quản lý..." {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
                 )} />
                 </div>
 
-                <FormField control={form.control} name="jobDescription" render={({ field }) => (
-                <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Mô tả công việc *</FormLabel>
-                    <FormControl><Textarea className="rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500 resize-none p-4" placeholder="Mở rộng công việc chính bạn đang đảm nhận" rows={4} {...field} /></FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                <FormField control={form.control} name="previousStudent" render={({ field }) => (
-                <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Bạn là cựu học viên các lớp CEO MEU trước đây? *</FormLabel>
-                    <FormControl>
-                    <RadioGroup onValueChange={field.onChange} value={field.value} className="space-y-4 mt-2">
-                        {previousStudentOptions.map((opt) => (
-                        <label key={opt} className="flex items-center gap-4 cursor-pointer p-2 -ml-2 rounded-xl hover:bg-gray-50 transition-colors">
-                            <RadioGroupItem value={opt} className="w-5 h-5"/>
-                            <span className="text-sm font-medium">{opt}</span>
-                        </label>
-                        ))}
-                    </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                <FormField control={form.control} name="successFailure" render={({ field }) => (
-                <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Thành công và thất bại lớn nhất của bạn *</FormLabel>
-                    <FormControl><Textarea className="rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500 resize-none p-4" placeholder="Hãy chia sẻ ngắn gọn về những trải nghiệm đáng nhớ nhất trên con đường kinh doanh của bạn." rows={4} {...field} /></FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                <div className="grid md:grid-cols-3 gap-6">
-                <FormField control={form.control} name="birthDate" render={({ field }) => (
-                    <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Ngày sinh *</FormLabel>
-                    <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" type="date" {...field} /></FormControl>
-                    <FormMessage />
-                    </FormItem>
-                )} />
+                <div className="grid md:grid-cols-2 gap-6">
                 <FormField control={form.control} name="mobile" render={({ field }) => (
                     <FormItem>
                     <FormLabel className="text-gray-900 font-semibold">Số điện thoại *</FormLabel>
@@ -366,69 +233,19 @@ export const RegistrationForm = () => {
                 )} />
                 <FormField control={form.control} name="email" render={({ field }) => (
                     <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Email *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold">Email liên hệ *</FormLabel>
                     <FormControl><Input className="h-12 rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500" type="email" placeholder="email@example.com" {...field} /></FormControl>
                     <FormMessage />
                     </FormItem>
                 )} />
                 </div>
 
-                {/* English */}
-                <SectionTitle>Trình Độ Anh Ngữ</SectionTitle>
-
-                <div className="grid md:grid-cols-2 gap-8">
-                <FormField control={form.control} name="englishLevel" render={({ field }) => (
-                    <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Trình độ Anh ngữ hiện tại</FormLabel>
-                    <FormControl>
-                        <RadioGroup onValueChange={field.onChange} value={field.value} className="flex gap-6">
-                        {["Tốt", "Trung bình", "Hạn chế"].map((opt) => (
-                            <label key={opt} className="flex items-center gap-3 cursor-pointer">
-                            <RadioGroupItem value={opt} className="w-5 h-5"/>
-                            <span className="text-sm font-medium">{opt}</span>
-                            </label>
-                        ))}
-                        </RadioGroup>
-                    </FormControl>
-                    </FormItem>
-                )} />
-                <FormField control={form.control} name="improveEnglish" render={({ field }) => (
-                    <FormItem className="space-y-4">
-                    <FormLabel className="text-gray-900 font-semibold">Muốn cải thiện tiếng Anh?</FormLabel>
-                    <FormControl>
-                        <RadioGroup onValueChange={field.onChange} value={field.value} className="flex gap-6">
-                        {["Có", "Không"].map((opt) => (
-                            <label key={opt} className="flex items-center gap-3 cursor-pointer">
-                            <RadioGroupItem value={opt} className="w-5 h-5"/>
-                            <span className="text-sm font-medium">{opt}</span>
-                            </label>
-                        ))}
-                        </RadioGroup>
-                    </FormControl>
-                    </FormItem>
-                )} />
-                </div>
-
-                {/* Commitments & Goals */}
-                <SectionTitle>Mục Tiêu & Cam Kết</SectionTitle>
-
-                <FormField control={form.control} name="commitAttendance" render={({ field }) => (
-                <FormItem>
-                    <label className="flex items-start gap-4 cursor-pointer p-6 rounded-2xl bg-yellow-50/50 border border-yellow-100 hover:bg-yellow-50 transition-colors">
-                    <FormControl>
-                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="mt-1 w-5 h-5" />
-                    </FormControl>
-                    <span className="text-sm text-gray-700 leading-relaxed pt-0.5">
-                        <strong>Cam kết học đầy đủ 70% khóa học</strong> và đóng sinh hoạt phí 3 triệu để trang trải chi phí chung: hội trường, teabreak, tài liệu, văn phòng phẩm, bồi dưỡng giảng viên… *
-                    </span>
-                    </label>
-                    <FormMessage />
-                </FormItem>
-                )} />
+                {/* Goals & Features */}
+                <SectionTitle>Nhu Cầu Giải Pháp</SectionTitle>
 
                 <FormField control={form.control} name="goals" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Mục tiêu khi tham gia khóa học *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Mục tiêu triển khai website tin tức của bạn *</FormLabel>
                     <FormControl>
                     <CheckboxGroup options={goalOptions} value={field.value} onChange={field.onChange} />
                     </FormControl>
@@ -436,64 +253,37 @@ export const RegistrationForm = () => {
                 </FormItem>
                 )} />
 
-                <FormField control={form.control} name="skillsFocus" render={({ field }) => (
+                <FormField control={form.control} name="featuresFocus" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Bạn muốn tập trung nâng cao kỹ năng/kiến thức nào? *</FormLabel>
+                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Những tính năng bạn đặc biệt quan tâm *</FormLabel>
                     <FormControl>
-                    <CheckboxGroup options={skillOptions} value={field.value} onChange={field.onChange} />
+                    <CheckboxGroup options={featureOptions} value={field.value} onChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
                 )} />
 
-                <FormField control={form.control} name="scholarshipReason" render={({ field }) => (
+                <FormField control={form.control} name="message" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Lý do để chúng tôi chọn bạn cấp học bổng *</FormLabel>
-                    <FormControl>
-                    <CheckboxGroup options={scholarshipReasonOptions} value={field.value} onChange={field.onChange} />
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-                )} />
-
-                <FormField control={form.control} name="boardParticipation" render={({ field }) => (
-                <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold mb-3 block">Bạn sẵn sàng tham gia hỗ trợ hoạt động nào? *</FormLabel>
-                    <FormControl>
-                    <CheckboxGroup options={boardOptions} value={field.value} onChange={field.onChange} />
-                    </FormControl>
+                    <FormLabel className="text-gray-900 font-semibold">Yêu cầu chi tiết hoặc câu hỏi khác</FormLabel>
+                    <FormControl><Textarea className="rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500 resize-none p-4" placeholder="Nhập thêm chi tiết về quy mô lượng truy cập mong muốn, ngân sách hoặc yêu cầu cụ thể..." rows={4} {...field} /></FormControl>
                     <FormMessage />
                 </FormItem>
                 )} />
 
                 {/* Final commitments */}
-                <SectionTitle>Cam Kết Cuối Cùng</SectionTitle>
+                <SectionTitle>Cam Kết Bảo Mật & Xác Nhận</SectionTitle>
 
-                <div className="space-y-4">
-                {[
-                    { name: "commitRules" as const, text: "Tôi cam kết đồng ý và tuân thủ các quy định của Lớp và Cộng Đồng CEO MEU (Tôn trọng, hòa đồng, không gây chia rẽ, lôi kéo, đa cấp…)" },
-                    { name: "commitCooperate" as const, text: "Tôi cam kết hợp tác và đồng hành cùng với các hoạt động (Tuân thủ theo các quy định, điều phối của Ban Điều Hành, hỗ trợ giúp đỡ các thành viên…)" },
-                    { name: "commitShare" as const, text: "Tôi cam kết sẵn sàng chia sẻ và đồng hành với Cộng Đồng (Hiểu biết, kiến thức, workshop, kinh nghiệm thành công hoặc thất bại...)" },
-                    { name: "commitGiveBack" as const, text: "Tôi sẵn sàng đáp đền tiếp nối cho Lớp và Cộng Đồng CEO MEU (Tham gia Ban Điều Hành, kết nối giao thương, chia sẻ hoặc hỗ trợ talkshow, workshop…)" },
-                ].map((item) => (
-                    <FormField key={item.name} control={form.control} name={item.name} render={({ field }) => (
-                    <FormItem>
-                        <label className="flex items-start gap-4 cursor-pointer p-5 rounded-2xl bg-gray-50 border border-gray-100 hover:bg-gray-100 transition-colors">
-                        <FormControl>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} className="mt-1 w-5 h-5 rounded" />
-                        </FormControl>
-                        <span className="text-sm text-gray-700 leading-relaxed font-medium pt-0.5">{item.text} *</span>
-                        </label>
-                        <FormMessage />
-                    </FormItem>
-                    )} />
-                ))}
-                </div>
-
-                <FormField control={form.control} name="message" render={({ field }) => (
+                <FormField control={form.control} name="commitRules" render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-gray-900 font-semibold">Nhắn nhủ với BTC</FormLabel>
-                    <FormControl><Textarea className="rounded-xl bg-gray-50 border-transparent focus-visible:ring-yellow-500 resize-none p-4" placeholder="Bạn có muốn chia sẻ hoặc có câu hỏi gì thêm cho ban tổ chức không?" rows={4} {...field} /></FormControl>
+                    <label className="flex items-start gap-4 cursor-pointer p-5 rounded-2xl bg-gray-50 border border-gray-100 hover:bg-gray-100 transition-colors">
+                    <FormControl>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="mt-1 w-5 h-5 rounded" />
+                    </FormControl>
+                    <span className="text-sm text-gray-700 leading-relaxed font-medium pt-0.5">
+                      Tôi cam kết các thông tin cung cấp ở trên là chính xác và đồng ý nhận thông tin tư vấn giải pháp từ MeU Solutions. *
+                    </span>
+                    </label>
                     <FormMessage />
                 </FormItem>
                 )} />
@@ -505,12 +295,11 @@ export const RegistrationForm = () => {
                     className="w-full h-12 rounded-2xl bg-yellow-500 text-gray-900 font-bold text-lg hover:bg-yellow-400 transition-all shadow-[0_8px_30px_rgb(234,179,8,0.2)] hover:shadow-[0_8px_30px_rgb(234,179,8,0.3)] flex items-center gap-3"
                     >
                     {isSubmitting ? (
-                        <><Loader2 size={24} className="animate-spin" /> Đang xử lý hồ sơ...</>
+                        <><Loader2 size={24} className="animate-spin" /> Đang gửi yêu cầu...</>
                     ) : (
-                        <><Send size={22} /> Gửi đăng ký</>
+                        <><Send size={22} /> Gửi yêu cầu tư vấn</>
                     )}
                     </Button>
-                    <p className="text-center text-xs text-gray-500 mt-4">Bằng việc nhấn Nộp Hồ Sơ, bạn xác nhận mọi thông tin trên là chính xác.</p>
                 </div>
             </form>
             </Form>

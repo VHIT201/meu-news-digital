@@ -4,7 +4,7 @@ import { getAssetPath, BASE_PATH } from "./assets";
 
 
 // ─── Site-wide constants ────────────────────────────────────────────────────
-export const SITE_NAME = "MeU Solutions - Giải pháp Doanh nghiệp";
+export const SITE_NAME = "MeU Solutions - Xây dựng nền tảng tin tức số";
 // SITE_URL = full URL including base path. NEXT_PUBLIC_FRONTEND_URL should already
 // include the base path on production (e.g. https://meucorp.com/tintucso).
 // Do NOT append NEXT_PUBLIC_BASE_PATH again to avoid duplication.
@@ -31,15 +31,14 @@ export const DEFAULT_VIEWPORT: Viewport = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "MeU Solutions cung cấp các giải pháp số hóa doanh nghiệp chuyên nghiệp, giúp tối ưu vận hành và nâng cao trải nghiệm khách hàng trong kỷ nguyên số.";
+  "MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao và dễ quản lý. Giúp bạn sở hữu website tin tức chuyên nghiệp, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.";
 
 const DEFAULT_KEYWORDS = [
   "MeU Solutions",
-  "giải pháp doanh nghiệp",
-  "số hóa quy trình",
-  "chuyển đổi số",
-  "tối ưu vận hành",
-  "quản trị thành viên",
+  "tin tức số",
+  "nền tảng tin tức số",
+  "xây dựng website tin tức",
+  "Chuyển đổi số",
 ];
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -75,11 +74,10 @@ export function constructMetadata({
   // exactly once, preventing double or missing base path issues.
   const imageUrl = image.startsWith("http")
     ? image
-    : `${SITE_ORIGIN}${
-        (BASE_PATH !== "" && image.startsWith(BASE_PATH))
-          ? image
-          : getAssetPath(image)
-      }`;
+    : `${SITE_ORIGIN}${(BASE_PATH !== "" && image.startsWith(BASE_PATH))
+      ? image
+      : getAssetPath(image)
+    }`;
 
   // For page URLs, use SITE_URL (which already includes base path)
   // and only append the relative page path (e.g. "/registration")
@@ -240,31 +238,32 @@ export function generateStructuredData(
 
     Organization: {
       "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      name: "Headline - Nền tảng kết nối Doanh nhân & Lãnh đạo",
-      alternateName: "Headline",
+      "@type": "Organization",
+      name: "MeU Solutions - Xây dựng nền tảng tin tức số chuyên nghiệp",
+      alternateName: "MeU Solutions",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+        url: `${SITE_URL}/imgs/meu-logo.png`,
         width: 300,
         height: 120,
       },
       sameAs: [
-        "https://www.facebook.com/vccihochiminh",
-        "https://vcci-hcm.org.vn",
+        "https://www.facebook.com/meusolutions",
+        "https://www.linkedin.com/company/meu-solutions",
+        "https://www.youtube.com/@meusolutions857"
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+84-28-3823-6678",
+        telephone: "+84-28-4109-9879",
         contactType: "customer service",
         areaServed: "VN",
         availableLanguage: ["Vietnamese"],
       },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "171 Võ Thị Sáu, Phường Võ Thị Sáu",
-        addressLocality: "Quận 3",
+        streetAddress: "03 Sông Thao, Phường 2",
+        addressLocality: "Quận Tân Bình",
         addressRegion: "TP. Hồ Chí Minh",
         addressCountry: "VN",
       },

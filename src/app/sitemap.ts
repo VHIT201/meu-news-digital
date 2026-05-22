@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE_URL = process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://vcci-showcase.meucorp.com';
+const BASE_URL = process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://meu-showcase.com.vn';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

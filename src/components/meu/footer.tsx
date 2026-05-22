@@ -1,9 +1,44 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { Facebook, Youtube, Linkedin, MapPin, Phone, Mail } from "lucide-react";
 
 export const MeUFooter = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const footerLinks = [
+    { label: "Giải pháp số", href: "#giai-phap" },
+    { label: "Về chúng tôi", href: "#ve-chung-toi" },
+    { label: "Liên hệ tư vấn", href: "#lien-he" }
+  ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const targetId = href.replace("#", "");
+      
+      if (pathname === "/") {
+        const element = document.getElementById(targetId);
+        if (element) {
+          const offset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.scrollY - offset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
+        }
+      } else {
+        router.push("/" + href);
+      }
+    }
+  };
+
   return (
     <footer className="relative pt-24 pb-12 overflow-hidden border-t border-slate-300/30" style={{ background: '#f2ede7' }}>
       <div className="container mx-auto px-6 relative z-10 max-w-6xl">
@@ -103,15 +138,14 @@ export const MeUFooter = () => {
             </div>
             
             <ul className="space-y-6">
-              {[
-                "Giải pháp số",
-                "Về chúng tôi",
-                "Liên hệ tư vấn",
-                "Đăng ký hội viên"
-              ].map((link, i) => (
+              {footerLinks.map((link, i) => (
                 <li key={i}>
-                  <Link href="#" className="text-[#2f312c]/85 text-sm font-bold hover:text-[#4e5e4e] transition-colors">
-                    {link}
+                  <Link 
+                    href={link.href} 
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className="text-[#2f312c]/85 text-sm font-bold hover:text-[#4e5e4e] transition-colors"
+                  >
+                    {link.label}
                   </Link>
                 </li>
               ))}

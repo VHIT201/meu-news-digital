@@ -1,4 +1,4 @@
-const backendHost = "smeq-dev.meucorp.com";
+const backendHost = "giangvien.org/ceovcci-backend";
 
 const links = {
   backendHost,

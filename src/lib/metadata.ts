@@ -21,7 +21,7 @@ export async function generateSEOMetadata(options?: {
   
   return constructMetadata({
     title: options?.title || 'MeU Solutions - Xây dựng nền tảng tin tức số chuyên nghiệp',
-    description: options?.description || 'MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.',
+    description: options?.description || 'MeU Solutions – Đối tác tin cậy chuyên xây dựng nền tảng tin tức số hiện đại, tốc độ cao và dễ quản lý. Giúp bạn sở hữu website tin tức chuyên nghiệp, tối ưu SEO và mang lại trải nghiệm đọc tốt nhất cho người dùng.',
     image: options?.image || DEFAULT_SOCIAL_IMAGE,
     url: options?.url,
     type: options?.type,
