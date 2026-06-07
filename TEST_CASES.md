@@ -1,68 +1,32 @@
 # Tài liệu Test Cases cho chức năng Điền Form
 
-Tài liệu này mô tả các kịch bản kiểm thử (test cases) cho hai chức năng điền form chính trong hệ thống: **Form Đăng Ký Tư Vấn** và **Form Đăng Nhập Admin**.
+Tài liệu này mô tả chi tiết các kịch bản kiểm thử cho chức năng điền form (Đăng ký và Đăng nhập) theo định dạng yêu cầu.
 
----
+## 1. Form Đăng Ký Tư Vấn (Registration Form) - /registration
 
-## 1. Form Đăng Ký Tư Vấn (Registration Form)
-**Đường dẫn:** `/registration`
+| ID | Test scenario | Title Bug | Pre-Condition | Data test | Test step | Expected Result | Actual Result | Sta 1 | Sta 2 | Priority | Severity | DEV | FE/BE | Tester | Date logged | EST |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REG_01 | Kiểm tra bỏ trống Tên doanh nghiệp | N/A | Truy cập trang /registration | Để trống trường "Tên doanh nghiệp" | 1. Để trống Tên doanh nghiệp. 2. Điền các trường khác hợp lệ. 3. Nhấn Gửi. | Hiển thị lỗi: "Vui lòng nhập tên công ty/doanh nghiệp" | | | | High | Major | | FE | | 22/05/2024 | 5m |
+| REG_02 | Kiểm tra độ dài Tên doanh nghiệp tối đa | N/A | Truy cập trang /registration | Chuỗi > 200 ký tự | 1. Nhập > 200 ký tự vào Tên doanh nghiệp. 2. Nhấn Gửi. | Báo lỗi hoặc không cho phép nhập quá 200 ký tự | | | | Medium | Minor | | FE | | 22/05/2024 | 5m |
+| REG_03 | Kiểm tra định dạng Email không hợp lệ | N/A | Truy cập trang /registration | "test@abc" | 1. Nhập "test@abc" vào trường Email. 2. Nhấn Gửi. | Hiển thị lỗi: "Email không hợp lệ" | | | | High | Major | | FE | | 22/05/2024 | 5m |
+| REG_04 | Kiểm tra bỏ trống Số điện thoại | N/A | Truy cập trang /registration | Để trống trường "Số điện thoại" | 1. Để trống SĐT. 2. Nhấn Gửi. | Hiển thị lỗi: "Vui lòng nhập số điện thoại" | | | | High | Major | | FE | | 22/05/2024 | 5m |
+| REG_05 | Kiểm tra chưa chọn Mục tiêu triển khai | N/A | Truy cập trang /registration | Không chọn checkbox nào | 1. Không chọn checkbox trong phần Mục tiêu. 2. Nhấn Gửi. | Hiển thị lỗi: "Vui lòng chọn ít nhất 1 mục tiêu" | | | | Medium | Minor | | FE | | 22/05/2024 | 5m |
+| REG_06 | Kiểm tra chưa đồng ý Cam kết bảo mật | N/A | Truy cập trang /registration | Không tích chọn checkbox cam kết | 1. Để trống checkbox cam kết. 2. Nhấn Gửi. | Hiển thị lỗi: "Bạn cần đồng ý với điều khoản này" | | | | High | Major | | FE | | 22/05/2024 | 5m |
+| REG_07 | Gửi form thành công | N/A | Truy cập trang /registration | Dữ liệu hợp lệ đầy đủ | 1. Điền đầy đủ thông tin hợp lệ. 2. Nhấn Gửi yêu cầu tư vấn. | 1. Hiển thị thông báo Đăng ký thành công. 2. Reset form hoặc chuyển trạng thái thành công. | | | | High | Block | | FE/BE | | 22/05/2024 | 10m |
+| REG_08 | Kiểm tra chức năng "Đăng ký thêm" | N/A | Đã đăng ký thành công | Click nút "Đăng ký thêm" | 1. Sau khi thành công, click "Đăng ký thêm". | Form được làm trống hoàn toàn để nhập mới. | | | | Low | Minor | | FE | | 22/05/2024 | 5m |
 
-### 1.1. Kiểm thử Ràng buộc & Validation (Field Validation)
+## 2. Form Đăng Nhập Admin (Login Form) - /login
 
-| ID | Trường dữ liệu | Hành động | Kết quả mong đợi |
-|---|---|---|---|
-| REG_01 | Tên doanh nghiệp | Để trống | Hiển thị lỗi: "Vui lòng nhập tên công ty/doanh nghiệp" |
-| REG_02 | Tên doanh nghiệp | Nhập > 200 ký tự | Form ngăn chặn hoặc báo lỗi vượt quá số ký tự cho phép |
-| REG_03 | Mã số thuế | Để trống | Hợp lệ (trường không bắt buộc) |
-| REG_04 | Địa chỉ doanh nghiệp | Để trống | Hiển thị lỗi: "Vui lòng nhập địa chỉ doanh nghiệp" |
-| REG_05 | Lĩnh vực hoạt động | Để trống | Hiển thị lỗi: "Vui lòng nhập lĩnh vực hoạt động" |
-| REG_06 | Họ tên người liên hệ | Để trống | Hiển thị lỗi: "Vui lòng nhập họ tên người liên hệ" |
-| REG_07 | Chức vụ | Để trống | Hiển thị lỗi: "Vui lòng nhập chức vụ" |
-| REG_08 | Số điện thoại | Để trống | Hiển thị lỗi: "Vui lòng nhập số điện thoại" |
-| REG_09 | Email | Để trống | Hiển thị lỗi: "Email không hợp lệ" |
-| REG_10 | Email | Nhập sai định dạng (vd: test@abc) | Hiển thị lỗi: "Email không hợp lệ" |
-| REG_11 | Mục tiêu triển khai | Không chọn mục nào | Hiển thị lỗi: "Vui lòng chọn ít nhất 1 mục tiêu" |
-| REG_12 | Tính năng quan tâm | Không chọn mục nào | Hiển thị lỗi: "Vui lòng chọn ít nhất 1 tính năng" |
-| REG_13 | Cam kết bảo mật | Không tích chọn | Hiển thị lỗi: "Bạn cần đồng ý với điều khoản này" |
+| ID | Test scenario | Title Bug | Pre-Condition | Data test | Test step | Expected Result | Actual Result | Sta 1 | Sta 2 | Priority | Severity | DEV | FE/BE | Tester | Date logged | EST |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LOG_01 | Kiểm tra bỏ trống Email/Password | N/A | Truy cập trang /login | Để trống input | 1. Để trống Email/Mật khẩu. 2. Nhấn Đăng nhập. | Trình duyệt hoặc hệ thống báo lỗi trường bắt buộc. | | | | High | Major | | FE | | 22/05/2024 | 5m |
+| LOG_02 | Đăng nhập với thông tin sai | N/A | Truy cập trang /login | "wrong@email.com", "123456" | 1. Nhập email/pass không tồn tại. 2. Nhấn Đăng nhập. | Hiển thị thông báo lỗi: "Email hoặc mật khẩu không chính xác" | | | | High | Major | | FE/BE | | 22/05/2024 | 5m |
+| LOG_03 | Đăng nhập thành công | N/A | Truy cập trang /login | Tài khoản admin hợp lệ | 1. Nhập đúng Email và Mật khẩu. 2. Nhấn Đăng nhập. | 1. Chuyển hướng sang Dashboard (/admin/tickets). 2. Toast thông báo thành công. | | | | High | Block | | FE/BE | | 22/05/2024 | 10m |
+| LOG_04 | Kiểm tra trạng thái Loading khi Login | N/A | Truy cập trang /login | Tài khoản hợp lệ | 1. Nhấn nút Đăng nhập. | Nút hiển thị icon xoay (loading) và không cho click liên tục. | | | | Medium | Minor | | FE | | 22/05/2024 | 5m |
 
-### 1.2. Kiểm thử Chức năng (Functional Testing)
+## 3. Kiểm thử Giao diện & Trải nghiệm (UI/UX)
 
-| ID | Kịch bản | Hành động | Kết quả mong đợi |
-|---|---|---|---|
-| REG_FUNC_01 | Gửi form thành công | Điền đầy đủ và đúng tất cả các trường bắt buộc và nhấn "Gửi yêu cầu tư vấn" | 1. Hiển thị trạng thái "Đang gửi yêu cầu..." <br> 2. Hiển thị màn hình thông báo "Đăng Ký Thành Công!" <br> 3. Hiển thị Toast thông báo thành công. |
-| REG_FUNC_02 | Gửi thêm yêu cầu | Sau khi đăng ký thành công, nhấn "Đăng ký thêm" | Form được reset về trạng thái trống ban đầu để người dùng nhập lại. |
-| REG_FUNC_03 | Quay về trang chủ | Sau khi đăng ký thành công, nhấn "Về trang chủ" | Chuyển hướng người dùng về trang `/`. |
-| REG_FUNC_04 | Kiểm tra Loading state | Nhấn nút Submit | Nút Submit hiển thị icon loading và text "Đang gửi yêu cầu..." trong khi chờ xử lý. |
-
----
-
-## 2. Form Đăng Nhập Admin (Login Form)
-**Đường dẫn:** `/login`
-
-### 2.1. Kiểm thử Ràng buộc & Validation
-
-| ID | Trường dữ liệu | Hành động | Kết quả mong đợi |
-|---|---|---|---|
-| LOG_01 | Email | Để trống | Trình duyệt báo lỗi trường bắt buộc (HTML5 validation) |
-| LOG_02 | Email | Nhập sai định dạng | Trình duyệt báo lỗi hoặc form không cho phép submit |
-| LOG_03 | Mật khẩu | Để trống | Trình duyệt báo lỗi trường bắt buộc |
-
-### 2.2. Kiểm thử Chức năng (Functional Testing)
-
-| ID | Kịch bản | Hành động | Kết quả mong đợi |
-|---|---|---|---|
-| LOG_FUNC_01 | Đăng nhập thành công | Nhập đúng Email và Mật khẩu admin | 1. Hiển thị Toast "Đăng nhập thành công" <br> 2. Chuyển hướng về trang `/admin/tickets`. <br> 3. Lưu Access Token vào Cookie. |
-| LOG_FUNC_02 | Đăng nhập sai mật khẩu | Nhập đúng Email nhưng sai Mật khẩu | Hiển thị Toast thông báo lỗi: "Email hoặc mật khẩu không chính xác" (hoặc lỗi từ server). |
-| LOG_FUNC_03 | Tài khoản không tồn tại | Nhập Email chưa đăng ký | Hiển thị Toast thông báo lỗi tương ứng. |
-| LOG_FUNC_04 | Kiểm tra Loading state | Nhấn nút "Đăng nhập" | Nút hiển thị icon loading và vô hiệu hóa click trong khi chờ API phản hồi. |
-
----
-
-## 3. Kiểm thử Giao diện & Trải nghiệm (UI/UX Testing)
-
-| ID | Kịch bản | Kết quả mong đợi |
-|---|---|---|
-| UI_01 | Kiểm tra Responsive | Form hiển thị tốt trên Mobile, Tablet và Desktop (không bị vỡ layout). |
-| UI_02 | Kiểm tra Tab order | Người dùng có thể dùng phím `Tab` để di chuyển qua các field theo thứ tự logic. |
-| UI_03 | Hiển thị thông báo lỗi | Các thông báo lỗi phải hiển thị ngay dưới field tương ứng với màu đỏ dễ nhận biết. |
-| UI_04 | Focus state | Các input field thay đổi màu viền (vd: sang màu vàng/xanh) khi được focus. |
+| ID | Test scenario | Title Bug | Pre-Condition | Data test | Test step | Expected Result | Actual Result | Sta 1 | Sta 2 | Priority | Severity | DEV | FE/BE | Tester | Date logged | EST |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| UI_01 | Kiểm tra Responsive Mobile | N/A | Mở trình duyệt trên thiết bị di động | N/A | 1. Truy cập /registration bằng điện thoại. | Layout tự động co giãn, chữ không bị tràn, nút bấm dễ thao tác. | | | | High | Minor | | FE | | 22/05/2024 | 10m |
+| UI_02 | Kiểm tra Tab order | N/A | Trang form bất kỳ | N/A | 1. Dùng phím Tab để di chuyển qua các trường. | Con trỏ di chuyển tuần tự từ trên xuống dưới, trái sang phải. | | | | Low | Minor | | FE | | 22/05/2024 | 5m |
