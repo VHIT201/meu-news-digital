@@ -150,6 +150,10 @@ export const PartnersSection = () => {
         .animate-marquee {
           animation: marquee 50s linear infinite;
           width: fit-content;
+          /* Optimization: Enable GPU acceleration for the marquee animation.
+             By hinting the transform change, the browser can offload rendering to the GPU,
+             ensuring consistent performance and frame rates. */
+          will-change: transform;
         }
       `}</style>
     </section>

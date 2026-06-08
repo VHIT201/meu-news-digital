@@ -604,6 +604,10 @@ export default function HomePageClient() {
               animation: marquee 100s linear infinite;
               display: flex;
               width: max-content;
+              /* Optimization: Use will-change to promote the element to a new GPU layer.
+                 This reduces CPU usage and prevents jank during the infinite marquee animation.
+                 Expected impact: Smoother 60fps animation with lower main-thread load. */
+              will-change: transform;
             }
             .animate-marquee:hover {
               animation-play-state: paused;
