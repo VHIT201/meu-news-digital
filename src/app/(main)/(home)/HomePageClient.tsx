@@ -124,9 +124,18 @@ export default function HomePageClient() {
       {/* 1. HERO SECTION */}
       <section 
         id="trang-chu" 
-        className="relative pt-32 pb-24 px-4 overflow-hidden bg-cover bg-center flex items-center min-h-[650px] lg:min-h-[800px]" 
-        style={{ backgroundImage: "url('/images/hero.png')" }}
+        className="relative pt-32 pb-24 px-4 overflow-hidden flex items-center min-h-[650px] lg:min-h-[800px]"
       >
+        {/* Optimization: Replace CSS background-image with Next.js Image for LCP improvement */}
+        <Image
+          src={getAssetPath("/images/hero.png")}
+          alt="Hero Background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover -z-10"
+        />
+
         {/* Soft custom tinted overlay for readability and exact layout aesthetics */}
         <div className="absolute inset-0 bg-[#E3E8F0]/70 backdrop-blur-[0.5px] z-0" />
 
@@ -239,7 +248,7 @@ export default function HomePageClient() {
               >
                 <div className="relative w-full h-full transition-transform duration-500 hover:scale-105 cursor-pointer">
                   <Image 
-                    src="/images/sohoa.png" 
+                    src={getAssetPath("/images/sohoa.png")}
                     alt="Bài toán số hóa" 
                     fill 
                     className="object-contain filter drop-shadow-[0_15px_35px_rgba(0,0,0,0.12)]" 
@@ -604,6 +613,7 @@ export default function HomePageClient() {
               animation: marquee 100s linear infinite;
               display: flex;
               width: max-content;
+              will-change: transform; /* Optimization: Enable GPU acceleration for the marquee animation */
             }
             .animate-marquee:hover {
               animation-play-state: paused;
