@@ -1,0 +1,3 @@
+## 2026-06-18 - Isolated Form State and Marquee GPU Acceleration
+**Learning:** In large monolith components like `HomePageClient.tsx`, managing form state at the top level causes unnecessary full-page re-renders on every keystroke. Isolating this state into a sub-component significantly improves responsiveness. Additionally, adding `will-change: transform` to marquee animations ensures they run efficiently on the GPU.
+**Action:** Always look for isolated pieces of state (especially form inputs) in large components and extract them to prevent expensive re-renders. Use `will-change: transform` for continuous animations.
