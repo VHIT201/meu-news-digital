@@ -124,9 +124,17 @@ export default function HomePageClient() {
       {/* 1. HERO SECTION */}
       <section 
         id="trang-chu" 
-        className="relative pt-32 pb-24 px-4 overflow-hidden bg-cover bg-center flex items-center min-h-[650px] lg:min-h-[800px]" 
-        style={{ backgroundImage: "url('/images/hero.png')" }}
+        className="relative pt-32 pb-24 px-4 overflow-hidden flex items-center min-h-[650px] lg:min-h-[800px]"
       >
+        {/* Background Image Optimization: Use Next.js Image with priority for faster LCP */}
+        <Image
+          src={getAssetPath("/images/hero.png")}
+          alt="Hero background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10"
+        />
         {/* Soft custom tinted overlay for readability and exact layout aesthetics */}
         <div className="absolute inset-0 bg-[#E3E8F0]/70 backdrop-blur-[0.5px] z-0" />
 
