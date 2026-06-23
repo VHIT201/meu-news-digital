@@ -6,3 +6,4 @@ export { AboutUsSection } from "./AboutUsSection";
 export { PartnersSection } from "./PartnersSection";
 export { NewsSection } from "./NewsSection";
 export { ProjectsSection } from "./ProjectsSection";
+export { HomeContactForm } from "./HomeContactForm";
