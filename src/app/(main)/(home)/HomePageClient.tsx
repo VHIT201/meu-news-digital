@@ -3,9 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { MeUFooter } from "@/components/meu";
-import { Calendar, Folder, Users, MapPin, Phone, Mail, Loader2, ArrowRight, Layers, Newspaper, Maximize2, X, History, Lightbulb, Handshake } from "lucide-react";
+import { Calendar, Folder, Users, MapPin, Phone, Mail, Layers, Newspaper, Maximize2, X, History, Lightbulb, Handshake, ArrowRight } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
-import { useToast } from "@/hooks/use-toast";
+import { HomeContactForm } from "./components/HomeContactForm";
 
 const MEU_PARTNERS = [
   "https://meu.com.vn/wp-content/uploads/2025/07/anax-partner-02.png",
@@ -34,89 +34,7 @@ const MEU_PARTNERS = [
 ];
 
 export default function HomePageClient() {
-  const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [zoomImage, setZoomImage] = useState<string | null>(null);
-  const [formData, setFormData] = useState({
-
-    full_name: "",
-    phone_number: "",
-    email: "",
-    message: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!formData.full_name || !formData.phone_number || !formData.message) {
-      toast({
-        title: "Thiếu thông tin",
-        description: "Vui lòng điền đầy đủ các trường bắt buộc (*)",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://giangvien.org/ceovcci-backend";
-      const response = await fetch(`${baseUrl}/api/v1.0/ticket`, {
-
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          website: "tintucso",
-          full_name: formData.full_name,
-
-          phone_number: formData.phone_number,
-          email: formData.email,
-          message: formData.message,
-          status: "New",
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Gửi yêu cầu thất bại");
-      }
-
-      setSubmitted(true);
-      toast({
-        title: "Gửi thành công!",
-        description: "Chúng tôi sẽ liên hệ với bạn sớm nhất có thể.",
-      });
-
-
-      // Reset form
-      setFormData({
-        full_name: "",
-        phone_number: "",
-        email: "",
-        message: "",
-      });
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "Đã có lỗi xảy ra, vui lòng thử lại sau.";
-      toast({
-        title: "Lỗi",
-        description: errorMessage,
-        variant: "destructive",
-      });
-    } finally {
-
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="homepage font-sans bg-white text-gray-900 selection:bg-blue-500/20 overflow-hidden">
@@ -124,9 +42,17 @@ export default function HomePageClient() {
       {/* 1. HERO SECTION */}
       <section 
         id="trang-chu" 
-        className="relative pt-32 pb-24 px-4 overflow-hidden bg-cover bg-center flex items-center min-h-[650px] lg:min-h-[800px]" 
-        style={{ backgroundImage: "url('/images/hero.png')" }}
+        className="relative pt-32 pb-24 px-4 overflow-hidden bg-center flex items-center min-h-[650px] lg:min-h-[800px]"
       >
+        {/* Optimization: Replace CSS background-image with Next.js Image for priority loading and LCP improvement */}
+        <Image
+          src="/images/hero.png"
+          alt="MeU Solutions Hero Background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10"
+        />
         {/* Soft custom tinted overlay for readability and exact layout aesthetics */}
         <div className="absolute inset-0 bg-[#E3E8F0]/70 backdrop-blur-[0.5px] z-0" />
 
@@ -604,6 +530,8 @@ export default function HomePageClient() {
               animation: marquee 100s linear infinite;
               display: flex;
               width: max-content;
+              /* Optimization: Enable GPU acceleration for the marquee animation */
+              will-change: transform;
             }
             .animate-marquee:hover {
               animation-play-state: paused;
@@ -687,121 +615,8 @@ export default function HomePageClient() {
                 ))}
               </div>
 
-              {/* Right Column: Form in pure white */}
-              <div className="md:col-span-7 bg-white p-10 lg:p-14 flex flex-col justify-center text-left">
-                {submitted ? (
-                  <div className="space-y-6 text-center py-12 animate-in fade-in zoom-in duration-500">
-                    <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100">
-                      <svg className="w-10 h-10 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <h3 className="text-3xl font-bold text-[#2f312c]">Cảm ơn bạn!</h3>
-                    <p className="text-[#7e8482] text-base leading-relaxed">
-                      Yêu cầu của bạn đã được gửi thành công. <br />
-                      Chúng tôi sẽ liên hệ lại sớm nhất.
-                    </p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="text-[#2f312c] hover:text-[#4e5e4e] font-bold transition-all pt-4 flex items-center justify-center gap-2 mx-auto uppercase tracking-wider text-xs"
-                    >
-                      Gửi yêu cầu khác
-                      <ArrowRight className="w-4 h-4 text-[#2f312c]" />
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-8">
-                    
-                    {/* Form Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                      
-                      {/* Họ và tên */}
-                      <div className="space-y-2">
-                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Họ và tên</label>
-                        <input 
-                          type="text" 
-                          name="full_name"
-                          value={formData.full_name}
-                          onChange={handleChange}
-                          placeholder="Jane"
-                          required
-                          disabled={loading}
-                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
-                        />
-                      </div>
-
-                      {/* Số điện thoại */}
-                      <div className="space-y-2">
-                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Số điện thoại</label>
-                        <input 
-                          type="text" 
-                          name="phone_number"
-                          value={formData.phone_number}
-                          onChange={handleChange}
-                          placeholder="09xxxxxxxx"
-                          required
-                          disabled={loading}
-                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
-                        />
-                      </div>
-
-                      {/* Email */}
-                      <div className="space-y-2">
-                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Email</label>
-                        <input 
-                          type="email" 
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          placeholder="jane@example.com"
-                          disabled={loading}
-                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
-                        />
-                      </div>
-
-                      {/* Câu hỏi hoặc yêu cầu */}
-                      <div className="space-y-2">
-                        <label className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7e8482]">Câu hỏi hoặc yêu cầu</label>
-                        <input 
-                          type="text" 
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          placeholder="example"
-                          required
-                          disabled={loading}
-                          className="w-full border-b border-[#e5e5e5] pb-2 text-[13px] font-medium text-[#2f312c] placeholder:text-[#a0a5a3] bg-transparent outline-none transition-all focus:border-[#4e5e4e] disabled:opacity-50"
-                        />
-                      </div>
-
-                    </div>
-
-                    {/* Submit Button slanted */}
-                    <div className="pt-6">
-                      <button 
-                        type="submit" 
-                        disabled={loading}
-                        className="w-full py-4 bg-[#8fa492] hover:bg-[#7d9380] text-white font-bold text-[11px] tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-                        style={{
-                          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%)"
-                        }}
-                      >
-                        {loading ? (
-                          <>
-                            Đang gửi...
-                            <Loader2 className="w-4 h-4 animate-spin text-white" />
-                          </>
-                        ) : (
-                          <>
-                            Gửi yêu cầu
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                  </form>
-                )}
-              </div>
+              {/* Right Column: Isolated Form Component */}
+              <HomeContactForm />
 
             </div>
           </div>
