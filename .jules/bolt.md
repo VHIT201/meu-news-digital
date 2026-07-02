@@ -1,0 +1,3 @@
+## 2025-07-02 - Isolating High-Frequency State in Large Monoliths
+**Learning:** Large client-side components (e.g., 40KB+ files like `HomePageClient.tsx`) suffer significant performance degradation when managing high-frequency state (like form inputs) at the top level. Every keystroke triggers a full reconciliation of the entire massive component tree, leading to input lag and increased CPU usage.
+**Action:** Always isolate stateful interactive sections (forms, search inputs, active filters) into dedicated sub-components. This limits React's reconciliation work to the small leaf component, keeping the main application thread responsive.
