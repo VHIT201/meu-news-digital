@@ -1,0 +1,3 @@
+## 2025-07-04 - Optimize Hero Section LCP
+**Learning:** Using CSS `background-image` for hero sections is a common performance bottleneck as it prevents the browser from prioritizing the image download. Replacing it with a Next.js `Image` component using the `priority` prop significantly improves the Largest Contentful Paint (LCP) metric by allowing the browser's preload scanner to discover the image early and the framework to optimize its delivery.
+**Action:** Always prefer Next.js `Image` with `priority` for above-the-fold hero backgrounds. Ensure the image has `sizes="100vw"` for full-width elements and is positioned with `fill` and `-z-10` to maintain the original layout.

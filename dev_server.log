@@ -1,0 +1,17 @@
+
+> ceo-vcci-frontend@0.1.0 dev /app
+> next dev
+
+  ▲ Next.js 14.2.33
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.6s
+ ○ Compiling /src/middleware ...
+ ✓ Compiled /src/middleware in 571ms (72 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 18.1s (2107 modules)
+ GET / 200 in 20526ms
+ ✓ Compiled in 2.4s (979 modules)
+ ELIFECYCLE  Command failed.
+[?25h
