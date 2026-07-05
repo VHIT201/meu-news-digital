@@ -4,5 +4,6 @@ export { SolutionsSection } from "./SolutionsSection";
 export { FeaturesSection } from "./FeaturesSection";
 export { AboutUsSection } from "./AboutUsSection";
 export { PartnersSection } from "./PartnersSection";
+export { ContactFormSection } from "./ContactFormSection";
 export { NewsSection } from "./NewsSection";
 export { ProjectsSection } from "./ProjectsSection";

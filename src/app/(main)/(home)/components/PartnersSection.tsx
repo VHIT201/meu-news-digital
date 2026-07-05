@@ -150,6 +150,7 @@ export const PartnersSection = () => {
         .animate-marquee {
           animation: marquee 50s linear infinite;
           width: fit-content;
+          will-change: transform; /* Optimization: Enable GPU acceleration for the marquee animation */
         }
       `}</style>
     </section>
